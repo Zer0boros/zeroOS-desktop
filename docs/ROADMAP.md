@@ -1,6 +1,6 @@
-# zeroOS v0.2 · Build 223 plans
+# zeroOS v0.1 · Build 223 plans
 
-These are development targets. [v0.1](../KNOWN_ISSUES.md) is the published desktop source baseline. Each proposed improvement needs an end-to-end test before we can call it fixed.
+These are development targets. [Build 222](../KNOWN_ISSUES.md) is the private test baseline. We plan to release build 223 as v0.1 when its installer and source are ready. Each proposed improvement needs an end-to-end test before we can call it fixed.
 
 ## Before distributing an installer
 
@@ -16,9 +16,11 @@ Pick a local file or folder. Imagine should show which engine can open it, which
 - Test a previously unseen community model offline, render an image, restart, render again and check that changing a required file invalidates the prior approval. Test incomplete, incompatible and over-budget inputs as well.
 - Work toward per-model size choices and edits that save a new image while preserving the original. Keep future clients able to discover the server’s available options.
 
-We compiled a second engine with Metal support. In a controlled disk-image comparison the engine added about 23 MB compressed. That is an estimate for one component, not a measured v0.2 installer size. Compilation alone does not demonstrate image generation. Larger Klein packages, additional engines and image editing are still experimental. No weights are included. The target installer size is under 2 GB before user-supplied models.
+We compiled a second engine with Metal support. In a controlled disk-image comparison the engine added about 23 MB compressed. That is an estimate for one component. The size of the final v0.1 installer remains unmeasured. Compilation alone does not demonstrate image generation. Larger Klein packages, additional engines and image editing are still experimental. Users supply their own image weights. The target installer size is under 2 GB before user-supplied models.
 
 ## Other priorities
+
+The sidebar will show **Admin** alone when the Mac has confirmed administrator access. Sign-in and access warnings will still appear when needed.
 
 | Area | Change to test | Evidence needed |
 | --- | --- | --- |

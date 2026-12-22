@@ -1,6 +1,6 @@
-# zeroOS v0.1 · What worked and what did not
+# Private build 222 · What worked and what did not
 
-We tested desktop build **222** (macOS build number **69222**) on 22 December 2026. This source preview is available for inspection, development and feedback. We did not reach our target for a stable desktop release.
+We tested desktop build **222** (macOS build number **69222**) on 22 December 2026. These results apply only to the private test build. Build 223 will need its own test report before release as v0.1. We did not reach our target for a stable desktop release.
 
 | Installed desktop checks | Passed | Failed | Partial | Blocked | Untested |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -23,7 +23,7 @@ A partial result means only some scenarios passed or the evidence was incomplete
 | Qwen3.5 9B | Correct | Correct |
 | Qwen2.5 Coder 14B | Correct | Correct |
 
-Both verified Imagine packages rendered locally. Only one Vision package was available for switching tests. We have no results for a 256 GB machine. The two-model Imagine limit in v0.1 is a software restriction independent of RAM.
+Both verified Imagine packages rendered locally. Only one Vision package was available for switching tests. We have no results for a 256 GB machine. The two-model Imagine limit in 222 is a software restriction independent of RAM.
 
 ## Distribution
 
@@ -33,7 +33,7 @@ The signed test installer passed Apple’s checks. A later review found internal
 
 | Check | Observed behavior | What we tried and what helps |
 | --- | --- | --- |
-| 5 · Time to first use | Both apps took more than seven minutes to become usable. The installer ran for about 200 seconds. The full clock included manual inspection and pairing. | Measuring installation separately showed that copying and verification alone cannot explain the whole delay. No verification step was removed in v0.1. |
+| 5 · Time to first use | Both apps took more than seven minutes to become usable. The installer ran for about 200 seconds. The full clock included manual inspection and pairing. | Measuring installation separately showed that copying and verification alone cannot explain the whole delay. No verification step was removed in 222. |
 | 26 and 65 · Coding intent | Qwen2-VL 2B treated a JavaScript question as a request to build something. ZER0 asked for a project folder. This single issue affected two checks. | Explicitly asking for no files still triggered the prompt. Decline the folder request and try one of the other tested models. |
 | 30 · Conversation context | Asked to use two earlier answers, Chat returned 57 instead of 14 for one wording. Both replies were present. | Earlier work on resolving references did not cover this wording. Rephrasing worked. State the actual values when the result matters. |
 | 43 · ZER0 first use | A fresh install still required code comparison and a separate ZER0 approval. | The simpler zeroOS administrator prompt did not eliminate ZER0 enrollment. Pair only when the codes agree. The saved pairing survived subsequent app restarts and two Mac reboots. Use Reconnect on ordinary restarts. |
@@ -64,4 +64,4 @@ The signed test installer passed Apple’s checks. A later review found internal
 
 The complete engineering run across 574 test files recorded **6,365 passes, 3 failures, 5 skips and 1 pending**. All three failures require the same unavailable historical receipt. They remain visible. Rerunning current tests cannot recover that original evidence. The pending case belongs to phone testing.
 
-That run used internal fixtures. For this source distribution, use the [public checks](docs/BUILD.md#checking-a-public-source-build). See [the v0.2 roadmap](docs/ROADMAP.md) for how we intend to test the changes.
+That run used internal fixtures. For this source distribution, use the [public checks](docs/BUILD.md#checking-a-public-source-build). See [the v0.1 roadmap](docs/ROADMAP.md) for how we intend to test the changes.

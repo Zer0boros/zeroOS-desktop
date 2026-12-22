@@ -1,6 +1,6 @@
-## v0.1 · Desktop build 222
+## Unreleased · v0.1 planned for desktop build 223
 
-First public desktop source preview. See [known issues and tests](KNOWN_ISSUES.md) and the [v0.2 roadmap](docs/ROADMAP.md). Earlier entries describe development builds.
+Build 222 remains a private test build. No v0.1 installer or tag has been released. See [the 222 test results](KNOWN_ISSUES.md) and the [v0.1 roadmap](docs/ROADMAP.md). Earlier entries describe development builds.
 
 ## 2026-12-07 — Recall's built-in model: multilingual-e5-small on MLX (205 S6, engineering candidate)
 

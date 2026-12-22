@@ -1,6 +1,6 @@
 # Security and privacy
 
-[zeroOS v0.1](../README.md) · [Known issues](../KNOWN_ISSUES.md) · [Next release](ROADMAP.md)
+[zeroOS desktop](../README.md) · [Known issues](../KNOWN_ISSUES.md) · [Next release](ROADMAP.md)
 
 ## Where inference happens
 

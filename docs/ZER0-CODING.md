@@ -1,6 +1,6 @@
 # ZER0 Coding
 
-[zeroOS v0.1](../README.md) · [Known issues](../KNOWN_ISSUES.md) · [Next release](ROADMAP.md)
+[zeroOS desktop](../README.md) · [Known issues](../KNOWN_ISSUES.md) · [Next release](ROADMAP.md)
 
 ZER0 connects to zeroOS on the same Mac. **Chat** opens your general conversations. **Coding** keeps a separate conversation list and can work in a folder you choose. Quitting ZER0 leaves zeroOS running.
 

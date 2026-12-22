@@ -1,6 +1,6 @@
 # Choosing models
 
-[zeroOS v0.1](../README.md) · [Known issues](../KNOWN_ISSUES.md) · [Next release](ROADMAP.md)
+[zeroOS desktop](../README.md) · [Known issues](../KNOWN_ISSUES.md) · [Next release](ROADMAP.md)
 
 Open **Models**, choose a local folder and refresh it. Approve the package you intend to use, then select its role. A changed package may need fresh approval. Approval for Chat does not make a model an image generator.
 
@@ -18,4 +18,4 @@ More memory can help when several models are loaded. The working set includes mo
 
 The current image loader checks for exact package contents. A 256 GB Mac has the same package restrictions as a 24 GB Mac. A file ending in `.safetensors` does not tell you which model family, encoder, decoder or precision the file requires.
 
-For [v0.2](ROADMAP.md#bring-your-own-image-model), the goal is to recognize compatible local variants by their structure and check memory for the selected job. This remains experimental. No generative weights ship with zeroOS. Check the terms of each model you obtain.
+For [v0.1](ROADMAP.md#bring-your-own-image-model), the goal is to recognize compatible local variants by their structure and check memory for the selected job. This remains experimental. No generative weights ship with zeroOS. Check the terms of each model you obtain.

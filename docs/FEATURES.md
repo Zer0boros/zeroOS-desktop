@@ -1,6 +1,6 @@
 # What you can do
 
-[zeroOS v0.1](../README.md) · [Known issues](../KNOWN_ISSUES.md) · [Next release](ROADMAP.md)
+[zeroOS desktop](../README.md) · [Known issues](../KNOWN_ISSUES.md) · [Next release](ROADMAP.md)
 
 ## Chat and Recall
 

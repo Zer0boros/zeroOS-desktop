@@ -1,14 +1,14 @@
 # Build from source
 
-[zeroOS v0.1](../README.md) · [Known issues](../KNOWN_ISSUES.md) · [Next release](ROADMAP.md)
+[zeroOS desktop](../README.md) · [Known issues](../KNOWN_ISSUES.md) · [Next release](ROADMAP.md)
 
 ## Build the web interface
 
-Use an Apple silicon Mac with Git, Node.js 24.19.0 and npm. Use the **v0.1 source ZIP** from GitHub and open a terminal inside the extracted directory. Alternatively, start in a Git clone with the v0.1 tag and export the files into an empty directory. The source-package checks expect the included `.zeroos-source-package` marker and no `.git` directory.
+Use an Apple silicon Mac with Git, Node.js 24.19.0 and npm. Download the source ZIP from the main branch and open a terminal inside the extracted directory. Alternatively, run the following commands in a Git clone to export your current commit into an empty directory. The source-package checks expect the included `.zeroos-source-package` marker and no `.git` directory.
 
 ```sh
 preview=$(mktemp -d) &&
-  git archive --format=tar --output="$preview/source.tar" v0.1 &&
+  git archive --format=tar --output="$preview/source.tar" HEAD &&
   mkdir "$preview/src" &&
   tar -xf "$preview/source.tar" -C "$preview/src" &&
   cd "$preview/src"

@@ -1,6 +1,6 @@
 # Install and set up zeroOS
 
-[zeroOS v0.1](../README.md) · [Known issues](../KNOWN_ISSUES.md) · [Next release](ROADMAP.md)
+[zeroOS desktop](../README.md) · [Known issues](../KNOWN_ISSUES.md) · [Next release](ROADMAP.md)
 
 ## Before you start
 
@@ -10,7 +10,7 @@ Use an **Apple silicon Mac running macOS 26.2 or later**. We tested a MacBook Pr
 
 ## The installer
 
-**The v0.1 source preview has no public installer yet.** The tested 722 MB disk image passed Apple signature, notarization and Gatekeeper checks. During the additional public distribution review, we found internal planning documents and a development cache with local paths in the signed payload. We withheld that image. The public source excludes those files.
+**Build 222 is private. The first public installer is planned for build 223 (v0.1).** The tested 722 MB disk image passed Apple signature, notarization and Gatekeeper checks. During the additional public distribution review, we found internal planning documents and a development cache with local paths in the signed payload. We withheld that image. The separate source export excludes those files.
 
 The installer and the source archive used different exclusion lists. The installer tests wrongly required two internal documents to be copied. The prepared dependency folder also carried development output. A matching checksum confirmed the contents were unchanged, but could not tell us whether those files belonged in a public release.
 

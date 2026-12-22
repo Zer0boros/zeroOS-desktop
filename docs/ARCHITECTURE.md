@@ -1,6 +1,6 @@
 # How zeroOS works
 
-[zeroOS v0.1](../README.md) · [Known issues](../KNOWN_ISSUES.md) · [Next release](ROADMAP.md)
+[zeroOS desktop](../README.md) · [Known issues](../KNOWN_ISSUES.md) · [Next release](ROADMAP.md)
 
 The Mac controller starts and stops the local services. The browser and ZER0 communicate with the same Supervisor. Your Chat history can appear in both apps. Coding has its own history and project permissions.
 
