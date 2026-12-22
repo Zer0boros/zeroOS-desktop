@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {EventEmitter} from 'node:events';
+import {after,test} from 'node:test';
+import {coding,fixture} from './codingBuild.fixture.js';
+import type {RouteContext} from './routes/types.js';
+const conversations=await import('./conversations.js'),routes=await import('./routes/conversations.js');
+const {useZeroOS}=await import('../src/lib/zeroos/store/index.js');
+after(()=>coding.prepareForShutdown());
+/** Run 3.1 R3-1: the real lifecycle HTTP response keeps the zeroOS selection ordinary. Synthetic root only. */
+test('real archive route response keeps the ordinary selection while the shared currentId stays on Coding',async t=>{
+ await fixture();let w=(await conversations.loadWorkspace('user')).workspace;
+ const plain=await conversations.createConversation({version:1,operationId:'run31-ordinary',access:'user',expectedRevision:w.revision,experience:'zeroos',projectId:null});
+ w=(await conversations.loadWorkspace('user')).workspace;
+ w=await conversations.saveWorkspace('user',w.conversations.map(c=>({...c,messages:[{id:'run31-user',role:'user',content:'Synthetic discussion',createdAt:1}]})),plain.conversationId,w.revision);
+ const code=await conversations.createConversation({version:1,operationId:'run31-coding',access:'user',expectedRevision:w.revision,experience:'zer0',projectId:null});
+ assert.equal((await conversations.loadWorkspace('user')).workspace.currentId,code.conversationId);
+ t.mock.method(globalThis,'fetch',async(url:RequestInfo|URL,init:RequestInit={})=>{let response:Response|undefined;
+  const path = new URL(String(url)).pathname;
+  if(path==='/session')return new Response(null,{status:204});
+  if(path==='/health')return Response.json({ok:true,service:'zeroos-supervisor-api'});
+  if(path==='/identity/context')return Response.json({data:{status:'ready',context:{account:'studio',sessionId:'synthetic',writer:'ok',subcontexts:{content:true,admin:true}}}});
+  const handled=await routes.handle({req:Object.assign(new EventEmitter(),{method:init.method??'GET'}),res:new EventEmitter(),url:new URL(String(url)),readJson:async()=>JSON.parse(String(init.body)),sendJson:(_r:unknown,status:number,value:unknown)=>{response=new Response(JSON.stringify(value),{status});}} as unknown as RouteContext);
+  assert.equal(handled,true);return response!;});
+ const {revalidateStudioAccess,studioContentAllowed}=await import('../src/lib/zeroos/studioAccess.js');
+ await revalidateStudioAccess();
+ assert.equal(studioContentAllowed(),true);
+ useZeroOS.setState({access:'user',projects:[],conversations:[],currentId:'',workspaces:{...useZeroOS.getState().workspaces,user:{conversations:[],currentId:''}}});
+ assert.equal(await useZeroOS.getState().hydrateConversations('user'),true);
+ useZeroOS.getState().selectConversation(plain.conversationId);assert.equal(useZeroOS.getState().currentId,plain.conversationId);
+ assert.equal(await useZeroOS.getState().transitionConversation(plain.conversationId,'archived'),true);
+ const stored=(await conversations.loadWorkspace('user')).workspace;
+ assert.equal(useZeroOS.getState().currentId,plain.conversationId);
+ assert.equal(stored.currentId,code.conversationId,'the authoritative shared currentId is not rewritten');
+ assert.equal(stored.conversations.find(c=>c.id===plain.conversationId)?.state,'archived');
+ assert.equal((await coding.listStatus()).tasks.length,0);
+});

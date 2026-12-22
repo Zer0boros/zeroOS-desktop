@@ -1,0 +1,115 @@
+ObjC.import('Foundation');
+ObjC.import('AppKit');
+ObjC.import('PDFKit');
+ObjC.import('CoreGraphics');
+ObjC.import('Vision');
+
+function run(argv) {
+  var document = $.PDFDocument.alloc.initWithURL($.NSURL.fileURLWithPath(argv[0]));
+  if (!document || document.isEncrypted || document.isLocked) throw new Error('Encrypted or unreadable PDF.');
+  var count = Number(document.pageCount), limit = Number(argv[2]);
+  if (!Number.isSafeInteger(limit) || limit < 1 || limit > 8000000) throw new Error('Invalid PDF text limit.');
+  if (count < 1 || count > 128) throw new Error('Knowledge PDFs support up to 128 pages.');
+  if (argv[1] === 'text') {
+    var pages = [], chars = 0, graphicsBudget = {left: 32 * 1024 * 1024};
+    for (var i = 0; i < count; i++) {
+      var page = document.pageAtIndex(i);
+      var text = page ? String(ObjC.unwrap(page.string) || '').trim() : '';
+      chars += text.length;
+      if (chars > limit) throw new Error('PDF extraction exceeds its character limit.');
+      pages.push({text:text, graphics:page && text ? hasPageGraphics(page, graphicsBudget) : true});
+    }
+    return JSON.stringify(pages);
+  }
+  var n = Number(argv[1]);
+  if (!Number.isSafeInteger(n) || n < 1 || n > count) throw new Error('Invalid physical page.');
+  var selected = document.pageAtIndex(n - 1);
+  var result = selected ? recognize(selected) : '';
+  if (result.length > limit) throw new Error('PDF extraction exceeds its character limit.');
+  return JSON.stringify(result);
+}
+
+// A scan can carry an arbitrary electronic letterhead, footer or pasted paragraph.
+// PDFKit's text length alone cannot establish that the rest of that page was read.
+// Treat Forms as graphics too: their nested resources may contain the actual image.
+function hasPageGraphics(page, budget) {
+  if (containsPageObject(page)) return true;
+  // Inline images need no XObject in the input. Quartz exports them as image resources.
+  // Limit the total materialized bytes. Remaining ambiguous pages take the OCR path.
+  if (budget.left <= 0) return true;
+  var normalized = page.dataRepresentation;
+  if (!normalized) return true;
+  budget.left -= Number(normalized.length);
+  if (budget.left < 0) return true;
+  var document = $.PDFDocument.alloc.initWithData(normalized);
+  var first = document && document.pageAtIndex(0);
+  return !first || containsPageObject(first);
+}
+
+function containsPageObject(page) {
+  var dictionary = $.CGPDFPageGetDictionary(page.pageRef);
+  for (var depth=0; dictionary && depth<32; depth++) {
+    var resources=Ref(), objects=Ref();
+    if ($.CGPDFDictionaryGetDictionary(dictionary,'Resources',resources)) {
+      return Boolean($.CGPDFDictionaryGetDictionary(resources[0],'XObject',objects) && Number($.CGPDFDictionaryGetCount(objects[0])));
+    }
+    var parent=Ref();
+    if (!$.CGPDFDictionaryGetDictionary(dictionary,'Parent',parent)) break;
+    dictionary=parent[0];
+  }
+  return true;
+}
+
+// Each image page runs in a separate short-lived process to release its native raster and Vision state.
+function recognize(page) {
+  var bounds = page.boundsForBox(1);
+  if (!(bounds.size.width > 0 && bounds.size.height > 0)) return '';
+  var scale = Math.min(3, 2500 / Math.max(bounds.size.width, bounds.size.height));
+  var size = $.NSMakeSize(Math.max(1, Math.round(bounds.size.width * scale)), Math.max(1, Math.round(bounds.size.height * scale)));
+  var bitmap = page.thumbnailOfSizeForBox(size, 1);
+  if (!bitmap) return '';
+  var request = $.VNRecognizeTextRequest.alloc.init;
+  request.recognitionLevel = 0;
+  request.recognitionLanguages = $(['ro-RO', 'en-US']);
+  request.usesLanguageCorrection = true;
+  request.usesCPUOnly = true;
+  var handler = $.VNImageRequestHandler.alloc.initWithDataOptions(bitmap.TIFFRepresentation, $({}));
+  var error = Ref();
+  if (!handler.performRequestsError($([request]), error)) throw new Error('On-device text recognition unavailable.');
+  var lines = [], observations = request.results;
+  for (var i = 0; i < Number(observations.count); i++) {
+    var observation = observations.objectAtIndex(i);
+    var best = observation.topCandidates(1).firstObject;
+    if (best) {
+      var box = observation.boundingBox;
+      lines.push({text: ObjC.unwrap(best.string), x: box.origin.x, y: box.origin.y + box.size.height / 2, height: box.size.height});
+    }
+  }
+  return orderTableRows(lines).join('\n').trim();
+}
+
+// Vision can return every left cell before any right cell. Use physical row order only
+// for aligned numeric tables. Keep Vision's reading order for ordinary multi-column prose.
+function orderTableRows(lines) {
+  var rows = [];
+  lines.slice().sort(function(a,b) { return b.y - a.y || a.x - b.x; }).forEach(function(line) {
+    var row = rows[rows.length - 1];
+    if (!row || Math.abs(row.y - line.y) > Math.min(row.height, line.height) * 0.45) {
+      row = {y:line.y, height:line.height, cells:[]};
+      rows.push(row);
+    }
+    row.cells.push(line);
+  });
+  var tableRows = rows.filter(function(row) {
+    row.cells.sort(function(a,b) { return a.x - b.x; });
+    return row.cells.length > 1 && row.cells.slice(1).some(function(cell) { return /\d/.test(cell.text); });
+  });
+  var aligned = tableRows.some(function(row, index) {
+    var next = tableRows[index+1];
+    return next && next.cells.length === row.cells.length && row.cells.every(function(cell, i) {
+      return Math.abs(cell.x - next.cells[i].x) <= 0.06;
+    });
+  });
+  if (!aligned) return lines.map(function(line) { return line.text; });
+  return rows.map(function(row) { return row.cells.map(function(cell) { return cell.text; }).join(' | '); });
+}

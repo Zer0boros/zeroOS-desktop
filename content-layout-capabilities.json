@@ -1,0 +1,35 @@
+{
+  "version": 9,
+  "inventoryVersions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "layouts": [
+    1,
+    2
+  ],
+  "descriptorVersions": [
+    1,
+    2
+  ],
+  "profiles": [
+    "personal-text-projects-v1"
+  ],
+  "backupSchemas": [
+    2,
+    3,
+    4
+  ],
+  "promotionContracts": [
+    "zeroos-protected-checkpoint-v1",
+    "zeroos-protected-checkpoint-v2"
+  ]
+}

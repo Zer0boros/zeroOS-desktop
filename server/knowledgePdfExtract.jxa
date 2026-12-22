@@ -1,0 +1,31 @@
+ObjC.import('Foundation');
+ObjC.import('PDFKit');
+
+function run(argv) {
+  if (!argv || argv.length < 1) throw new Error('PDF path is required');
+  var input = argv[0];
+  var url = $.NSURL.fileURLWithPath(input);
+  var document = $.PDFDocument.alloc.initWithURL(url);
+  if (!document) throw new Error('PDFKit could not open the PDF');
+  var bounded = argv.length > 1;
+  var limit = bounded ? Number(argv[1]) : Infinity;
+  var pageLimit = bounded ? Number(argv[2]) : Infinity;
+  if (bounded && (document.isEncrypted || document.isLocked)) throw new Error('Encrypted PDFs are not supported');
+  var pages = Number(document.pageCount);
+  if (pages > pageLimit) throw new Error('PDF exceeds 128 pages');
+  var chars = 0;
+  var meaningful = false;
+  var output = [];
+  for (var i = 0; i < pages; i++) {
+    var page = document.pageAtIndex(i);
+    var value = page ? page.string : null;
+    var text = value ? ObjC.unwrap(value) : '';
+    if (text && text.trim()) meaningful = true;
+    var part = '--- PAGE ' + (i + 1) + ' ---\n' + (text || '');
+    chars += part.length + (i ? 2 : 0);
+    if (chars > limit) throw new Error('PDF extraction exceeds its character limit');
+    output.push(part);
+  }
+  if (bounded && !meaningful) throw new Error('PDF has no extractable text; OCR is not supported');
+  return output.join('\n\n');
+}

@@ -1,0 +1,19 @@
+{
+  "_comment": "RB3 L4 delta 7 golden vector for GET /enrollment/status (X review delta 6 L-2). Generated once with a throwaway test key (private half discarded, never stored). A client implementation must produce exactly `message` from `origin` and `proof` fields, and `signature` must verify over `message` with `proof.browserKey`. `header` is base64url(JSON.stringify({credentialId, browserKey, at, nonce, signature})) in that key order; the server accepts any key order. ECDSA signatures are randomized, so a client signing the same message gets a different but equally valid signature.",
+  "version": "zeroos-enrollment-status-v1",
+  "origin": "https://zeroos.home.arpa:8443",
+  "path": "/enrollment/status",
+  "method": "GET",
+  "proof": {
+    "credentialId": "EnlfbLwciyoRIjQB5Y5Jm-Q3AXkZMS4RyMBFD0-jh40",
+    "browserKey": "BAvO0IbgNVKl2TovsquVkDPT2BCYMWN5CDrSoux-gZrh4oQBP5Tb6uaQYwL4ORIef1rL-Fgz6zDoJNQQ-Rjx6KA",
+    "at": 1800000000000,
+    "nonce": "20Xw11ANuVBUEryKJhTQ6g",
+    "signature": "zdi96nixWnIx1yAJ_xI5CruOaR_k_Ly4N83rADkElIWdkscaRWKZ_ckxJIBBXSKcuLHx9mWt8Zo743SYJUPt5A"
+  },
+  "message": "zeroos-enrollment-status-v1\nGET\nhttps://zeroos.home.arpa:8443/enrollment/status\nEnlfbLwciyoRIjQB5Y5Jm-Q3AXkZMS4RyMBFD0-jh40\nBAvO0IbgNVKl2TovsquVkDPT2BCYMWN5CDrSoux-gZrh4oQBP5Tb6uaQYwL4ORIef1rL-Fgz6zDoJNQQ-Rjx6KA\n1800000000000\n20Xw11ANuVBUEryKJhTQ6g",
+  "messageSha256": "c8b40bf1c08c3cd21783295504f43ecec2de8f44f63f90066eda38a7d46465bd",
+  "browserDigest": "c6bd3c7f57c06886121bd0bb8136c575dcae3cd3e67f1d83c1b538b1044a6469",
+  "header": "eyJjcmVkZW50aWFsSWQiOiJFbmxmYkx3Y2l5b1JJalFCNVk1Sm0tUTNBWGtaTVM0UnlNQkZEMC1qaDQwIiwiYnJvd3NlcktleSI6IkJBdk8wSWJnTlZLbDJUb3ZzcXVWa0RQVDJCQ1lNV041Q0RyU291eC1nWnJoNG9RQlA1VGI2dWFRWXdMNE9SSWVmMXJMLUZnejZ6RG9KTlFRLVJqeDZLQSIsImF0IjoxODAwMDAwMDAwMDAwLCJub25jZSI6IjIwWHcxMUFOdVZCVUVyeUtKaFRRNmciLCJzaWduYXR1cmUiOiJ6ZGk5Nm5peFduSXgxeUFKX3hJNUNydU9hUl9rX0x5NE44M3JBRGtFbElXZGtzY2FSV0taX2NreEpJQkJYU0tjdUxIeDltV3Q4Wm83NDNTWUpVUHQ1QSJ9",
+  "serverNowForVector": 1800000000000
+}

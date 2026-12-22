@@ -1,0 +1,657 @@
+{
+ "formatVersion": 1,
+ "purpose": "205 S6 similarity floor set for the built-in Recall model (gate docs/architecture-gates/2026-12-07-205-recall-e5.md section 9). Synthetic text only; no Owner data.",
+ "embedding": "queries are embedded with the 'query: ' prefix and passages with 'passage: ' through the shipped Recall path; similarity is the dot product of the L2-normalised vectors",
+ "categories": {
+  "kind": [
+   "chat",
+   "document"
+  ],
+  "language": [
+   "english",
+   "other"
+  ]
+ },
+ "pairs": [
+  {
+   "id": "chat-en-01-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "What time does the bakery on Elm Street open on Saturdays?",
+   "passage": "The bakery on Elm Street opens at seven on Saturday mornings and closes at noon."
+  },
+  {
+   "id": "chat-en-01-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": true,
+   "query": "What time does the bakery on Elm Street open on Saturdays?",
+   "passage": "The butcher on Elm Street is closed on Saturdays while the shop is renovated."
+  },
+  {
+   "id": "chat-en-02-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Which dentist did I say I liked?",
+   "passage": "I really liked Dr. Moreno, the dentist near the train station; she was gentle and explained everything."
+  },
+  {
+   "id": "chat-en-02-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Which dentist did I say I liked?",
+   "passage": "The football match was postponed because of the storm."
+  },
+  {
+   "id": "chat-en-03-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "How much did the new bike cost?",
+   "passage": "Bought the new bike today, it was 640 euros including the lock."
+  },
+  {
+   "id": "chat-en-03-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": true,
+   "query": "How much did the new bike cost?",
+   "passage": "The bike shop said the repair of the old gears would take two weeks."
+  },
+  {
+   "id": "chat-en-04-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "When is my sister's flight landing?",
+   "passage": "My sister's flight from Lisbon lands at 21:40 on Friday, terminal 2."
+  },
+  {
+   "id": "chat-en-04-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": true,
+   "query": "When is my sister's flight landing?",
+   "passage": "My brother is taking the night train to Vienna next week."
+  },
+  {
+   "id": "chat-en-05-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "What did we decide about painting the kitchen?",
+   "passage": "We agreed to paint the kitchen a light sage green next month."
+  },
+  {
+   "id": "chat-en-05-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "What did we decide about painting the kitchen?",
+   "passage": "Remember to renew the car insurance before the end of March."
+  },
+  {
+   "id": "chat-en-06-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Recipe for the lemon cake we made",
+   "passage": "For the lemon cake: 200 g flour, 180 g sugar, three eggs, butter and the zest of two lemons, bake 40 minutes at 175 degrees."
+  },
+  {
+   "id": "chat-en-06-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Recipe for the lemon cake we made",
+   "passage": "The quarterly tax return is due on the fifteenth."
+  },
+  {
+   "id": "chat-en-07-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Where did I park the car at the airport?",
+   "passage": "Parked the car at the airport in garage P3, level 4, row K."
+  },
+  {
+   "id": "chat-en-07-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": true,
+   "query": "Where did I park the car at the airport?",
+   "passage": "The kids loved the playground at the park next to the airport, with a small plane to climb on."
+  },
+  {
+   "id": "chat-en-08-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Which plants need watering twice a week?",
+   "passage": "The basil and the tomato plants on the balcony need water twice a week; the cactus only once a month."
+  },
+  {
+   "id": "chat-en-08-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Which plants need watering twice a week?",
+   "passage": "I finished reading the mystery novel; the ending was a real surprise."
+  },
+  {
+   "id": "chat-other-01-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wann kommt der Handwerker für die Heizung?",
+   "passage": "Der Handwerker kommt am Dienstag zwischen acht und zehn Uhr, um die Heizung zu reparieren."
+  },
+  {
+   "id": "chat-other-01-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": true,
+   "query": "Wann kommt der Handwerker für die Heizung?",
+   "passage": "Die Heizung im Büro wurde letztes Jahr komplett erneuert."
+  },
+  {
+   "id": "chat-other-02-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie heißt das Restaurant, das uns so gut gefallen hat?",
+   "passage": "Das Restaurant „Zur Linde“ am Marktplatz hat uns wirklich gut gefallen, besonders der Fisch."
+  },
+  {
+   "id": "chat-other-02-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie heißt das Restaurant, das uns so gut gefallen hat?",
+   "passage": "Morgen soll es den ganzen Tag regnen."
+  },
+  {
+   "id": "chat-other-03-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "À quelle heure est le rendez-vous chez le médecin ?",
+   "passage": "Le rendez-vous chez le médecin est jeudi à 15 h 30, au cabinet de la rue Victor-Hugo."
+  },
+  {
+   "id": "chat-other-03-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": true,
+   "query": "À quelle heure est le rendez-vous chez le médecin ?",
+   "passage": "Le médecin a dit qu'il fallait boire plus d'eau pendant l'été."
+  },
+  {
+   "id": "chat-other-04-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Combien coûte l'abonnement à la salle de sport ?",
+   "passage": "L'abonnement à la salle de sport coûte 35 euros par mois, sans engagement."
+  },
+  {
+   "id": "chat-other-04-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Combien coûte l'abonnement à la salle de sport ?",
+   "passage": "Le train pour Lyon part à 9 h 12 du quai B."
+  },
+  {
+   "id": "chat-other-05-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Qué día es el cumpleaños de Lucía?",
+   "passage": "El cumpleaños de Lucía es el 14 de mayo; le gustaría un libro de cocina."
+  },
+  {
+   "id": "chat-other-05-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": true,
+   "query": "¿Qué día es el cumpleaños de Lucía?",
+   "passage": "Lucía empezó a trabajar en una librería el año pasado."
+  },
+  {
+   "id": "chat-other-06-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Dónde dejé las llaves del trastero?",
+   "passage": "Las llaves del trastero están en el cajón de la entrada, debajo de los guantes."
+  },
+  {
+   "id": "chat-other-06-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Dónde dejé las llaves del trastero?",
+   "passage": "La película de anoche fue bastante aburrida."
+  },
+  {
+   "id": "chat-other-07-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Wanneer moet het oud papier buiten staan?",
+   "passage": "Het oud papier wordt elke tweede woensdag van de maand opgehaald, zet het de avond ervoor buiten."
+  },
+  {
+   "id": "chat-other-07-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": true,
+   "query": "Wanneer moet het oud papier buiten staan?",
+   "passage": "Het papier voor de printer is bijna op, we moeten nieuw bestellen."
+  },
+  {
+   "id": "chat-other-08-rel",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "ja",
+   "hardNegative": false,
+   "query": "歯医者の予約はいつですか？",
+   "passage": "歯医者の予約は来週の月曜日、午前十時です。"
+  },
+  {
+   "id": "chat-other-08-irr",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "ja",
+   "hardNegative": false,
+   "query": "歯医者の予約はいつですか？",
+   "passage": "週末は友達と山に登る予定です。"
+  },
+  {
+   "id": "doc-en-01-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "What is the warranty period for the washing machine?",
+   "passage": "Warranty. The manufacturer guarantees this washing machine against defects in materials and workmanship for three years from the date of purchase. To make a claim, keep the original receipt and contact an authorised service centre. The warranty does not cover damage caused by incorrect installation, misuse or detergents that are not approved for front loaders. Parts replaced under warranty are covered for the rest of the original period."
+  },
+  {
+   "id": "doc-en-01-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": true,
+   "query": "What is the warranty period for the washing machine?",
+   "passage": "Installation. Place the washing machine on a firm, level floor and remove the four transport bolts from the back panel before first use. Connect the inlet hose to a cold water tap with a standard three-quarter inch thread. The drain hose must be hooked at a height between sixty and ninety centimetres. Leave at least two centimetres of space on each side so the cabinet can move during spinning."
+  },
+  {
+   "id": "doc-en-02-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "How many vacation days do employees get per year?",
+   "passage": "Annual leave. Full-time employees are entitled to twenty-six days of paid vacation per calendar year, in addition to public holidays. Part-time employees receive a proportional number of days. Unused days may be carried over to the following year up to a maximum of five days, which must be taken before the end of March. Requests for leave longer than two weeks should be submitted at least one month in advance."
+  },
+  {
+   "id": "doc-en-02-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": true,
+   "query": "How many vacation days do employees get per year?",
+   "passage": "Working hours. The standard working week is thirty-eight hours, normally worked between eight in the morning and six in the evening. Staff may agree flexible start times with their team lead. Overtime must be approved in advance and is compensated with time off within three months. Breaks of at least thirty minutes are required on days longer than six hours."
+  },
+  {
+   "id": "doc-en-03-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Am I allowed to keep a cat in the apartment?",
+   "passage": "Pets. The tenant may keep one cat or one small dog in the apartment with the landlord's written consent, which will not be refused without good reason. Any damage caused by the animal to floors, doors or walls is the tenant's responsibility. Birds and fish in an aquarium smaller than one hundred litres do not require consent. Animals must not be left alone on the balcony."
+  },
+  {
+   "id": "doc-en-03-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": true,
+   "query": "Am I allowed to keep a cat in the apartment?",
+   "passage": "Parking. One parking space in the underground garage is included in the rent and is marked with the apartment number. Visitors may use the spaces near the entrance for up to three hours. Trailers, caravans and unregistered vehicles may not be stored in the garage. The garage door code is changed every year in January and sent to all tenants by letter."
+  },
+  {
+   "id": "doc-en-04-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "How do I reset the router to factory settings?",
+   "passage": "Factory reset. To restore the router to its factory settings, keep it switched on and press the recessed reset button on the back with a paper clip for at least ten seconds, until the power light blinks orange. The router then restarts, which takes about three minutes. All your settings, including the wireless network name and password, are erased and replaced by the values printed on the label underneath."
+  },
+  {
+   "id": "doc-en-04-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "How do I reset the router to factory settings?",
+   "passage": "The town library was founded in 1887 by a group of local merchants who donated their private collections. It moved to the former customs house in 1932 and was extended with a reading garden in the 1970s. Today it holds about eighty thousand books, a small collection of historical maps and the archive of the local newspaper, which can be consulted on request."
+  },
+  {
+   "id": "doc-en-05-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "When is the rent due each month?",
+   "passage": "Payment of rent. The monthly rent of 1,150 euros is due in advance on the first working day of each month and must be transferred to the landlord's account stated in this agreement. If the payment is more than ten days late, a reminder fee of fifteen euros may be charged. Service charges are paid together with the rent and settled once a year."
+  },
+  {
+   "id": "doc-en-05-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": true,
+   "query": "When is the rent due each month?",
+   "passage": "Security deposit. Before moving in, the tenant pays a deposit equal to three months of basic rent. The landlord keeps it in a separate savings account and returns it with interest within six months after the end of the tenancy, minus any justified claims for repairs. The tenant may pay the deposit in three equal monthly instalments."
+  },
+  {
+   "id": "doc-en-06-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "What were the main findings of the soil survey?",
+   "passage": "Soil survey summary. Samples from twelve boreholes across the northern field show a clay loam topsoil of thirty to forty centimetres over compact sandy clay. Groundwater was found at a depth of 1.8 metres in the lower part of the field. The pH ranges from 6.4 to 7.1, and phosphorus levels are low in the eastern strip. The survey recommends drainage in the lower part before any building work."
+  },
+  {
+   "id": "doc-en-06-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "What were the main findings of the soil survey?",
+   "passage": "Tomato soup. Fry one chopped onion and two cloves of garlic in olive oil until soft. Add a kilogram of ripe tomatoes, cut into quarters, and half a litre of vegetable stock. Let everything simmer for twenty-five minutes, then blend until smooth. Season with salt, pepper and a pinch of sugar, and serve with fresh basil and a slice of toasted bread."
+  },
+  {
+   "id": "doc-en-07-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "How often should the sourdough starter be fed?",
+   "passage": "Feeding the starter. Keep the sourdough starter in a glass jar at room temperature. Once a day, discard all but about fifty grams and feed it with fifty grams of flour and fifty grams of lukewarm water, then stir well. It is ready to use when it has doubled in size within four to six hours. If you bake only once a week, store it in the fridge and feed it once a week instead."
+  },
+  {
+   "id": "doc-en-07-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": true,
+   "query": "How often should the sourdough starter be fed?",
+   "passage": "Storing bread. Keep baked loaves at room temperature in a linen bag or a bread box, never in the fridge, where they go stale faster. A sourdough loaf stays fresh for three to four days. For longer storage, slice the bread and freeze it in an airtight bag; frozen slices can be toasted directly without thawing."
+  },
+  {
+   "id": "doc-en-08-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "What is the deadline for submitting the grant proposal?",
+   "passage": "Call for proposals. Applications for the community innovation grant must be submitted through the online portal by 30 April at 17:00 local time. Late or incomplete applications will not be considered. Each proposal may request up to 40,000 euros for a project lasting no longer than eighteen months. Applicants will be informed of the decision by the end of June."
+  },
+  {
+   "id": "doc-en-08-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "What is the deadline for submitting the grant proposal?",
+   "passage": "The ridge trail starts at the car park behind the old mill and climbs gently through beech forest for about four kilometres. After the second bridge it follows the edge of the valley, with wide views over the lake. The full loop is eleven kilometres and takes about three and a half hours. Sturdy shoes are recommended, as the descent can be muddy after rain."
+  },
+  {
+   "id": "doc-other-01-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie viel kostet die Kilowattstunde Strom?",
+   "passage": "Stromvertrag. Der Grundpreis beträgt 12,50 Euro pro Monat, der Arbeitspreis 31 Cent pro Kilowattstunde. Der Vertrag läuft zunächst zwölf Monate und verlängert sich danach jeweils um einen Monat. Eine Kündigung ist mit einer Frist von vier Wochen zum Monatsende möglich. Preisänderungen werden mindestens sechs Wochen vorher schriftlich mitgeteilt."
+  },
+  {
+   "id": "doc-other-01-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie viel kostet die Kilowattstunde Strom?",
+   "passage": "Gartenpflege im Herbst. Schneiden Sie verblühte Stauden erst im Frühjahr zurück, damit Insekten in den Stängeln überwintern können. Laub kann unter Hecken liegen bleiben und schützt dort den Boden. Empfindliche Kübelpflanzen sollten vor dem ersten Frost an einen hellen, kühlen Ort gebracht werden. Der Rasen wird ein letztes Mal Ende Oktober gemäht."
+  },
+  {
+   "id": "doc-other-02-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Mit welcher Frist kann ich die Wohnung kündigen?",
+   "passage": "Kündigung durch den Mieter. Der Mieter kann das Mietverhältnis mit einer Frist von drei Monaten schriftlich kündigen. Die Kündigung muss spätestens am dritten Werktag eines Monats beim Vermieter eingehen. Bei der Rückgabe sind alle Schlüssel abzugeben, auch selbst nachgemachte. Die Wohnung ist besenrein zu übergeben."
+  },
+  {
+   "id": "doc-other-02-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Mit welcher Frist kann ich die Wohnung kündigen?",
+   "passage": "Die Geschichte der Stadt reicht bis ins zwölfte Jahrhundert zurück, als hier eine Brücke über den Fluss gebaut wurde. Im neunzehnten Jahrhundert wuchs der Ort durch die Textilindustrie schnell. Der Bahnhof wurde 1871 eröffnet und verband die Stadt mit den großen Häfen im Norden. Heute ist die Altstadt mit ihren Fachwerkhäusern ein beliebtes Ausflugsziel."
+  },
+  {
+   "id": "doc-other-03-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Dans quel délai faut-il déclarer un sinistre à l'assurance ?",
+   "passage": "Assurance habitation. Le contrat couvre les dégâts des eaux, l'incendie, le vol avec effraction et la responsabilité civile de tous les occupants du logement. En cas de sinistre, l'assuré doit déclarer les faits dans un délai de cinq jours ouvrés, ou de deux jours en cas de vol. Une franchise de 150 euros s'applique à chaque sinistre. Les objets de valeur doivent être déclarés séparément."
+  },
+  {
+   "id": "doc-other-03-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": true,
+   "query": "Dans quel délai faut-il déclarer un sinistre à l'assurance ?",
+   "passage": "Résiliation du contrat. L'assuré peut résilier le contrat à tout moment après la première année, par lettre ou par courriel, sans frais ni pénalité. La résiliation prend effet un mois après sa réception par l'assureur. La part de cotisation correspondant à la période restante est remboursée dans un délai de trente jours."
+  },
+  {
+   "id": "doc-other-04-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Tous les combien faut-il graisser la chaîne du vélo ?",
+   "passage": "Entretien du vélo. Vérifiez la pression des pneus chaque semaine et graissez la chaîne tous les trois cents kilomètres environ. Les plaquettes de frein doivent être remplacées lorsque leur épaisseur est inférieure à un millimètre et demi. Une révision complète chez un professionnel est conseillée une fois par an, de préférence avant le printemps."
+  },
+  {
+   "id": "doc-other-04-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Tous les combien faut-il graisser la chaîne du vélo ?",
+   "passage": "Le musée des beaux-arts présente une collection de peintures flamandes et françaises du seizième au dix-neuvième siècle. Il est installé dans un ancien couvent dont le cloître accueille des concerts en été. Une salle est consacrée aux gravures et aux dessins, exposés par roulement pour les protéger de la lumière."
+  },
+  {
+   "id": "doc-other-05-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Hasta qué fecha se puede solicitar la beca?",
+   "passage": "Convocatoria de becas. Pueden solicitar la beca los estudiantes matriculados en el primer curso de un grado universitario con una nota media mínima de siete. La ayuda cubre la matrícula y una cantidad de 1.200 euros para material y transporte. Las solicitudes se presentan en la sede electrónica hasta el 15 de octubre, acompañadas del certificado de notas."
+  },
+  {
+   "id": "doc-other-05-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Hasta qué fecha se puede solicitar la beca?",
+   "passage": "Tortilla de patatas. Pele y corte en láminas finas medio kilo de patatas y una cebolla. Fríalas a fuego lento en abundante aceite durante veinte minutos, sin que lleguen a dorarse. Escúrralas y mézclelas con seis huevos batidos y sal. Cuaje la tortilla en una sartén pequeña, dándole la vuelta con ayuda de un plato."
+  },
+  {
+   "id": "doc-other-06-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Op welke dag wordt het gft-afval opgehaald?",
+   "passage": "Afvalinzameling. Het gft-afval wordt elke week op maandag opgehaald, het restafval eens in de twee weken op donderdag. Zet de container voor half acht 's ochtends aan de straat, met de handgreep naar de woning gericht. Grof vuil kunt u gratis wegbrengen naar de milieustraat aan de Industrieweg, op vertoon van uw pasje."
+  },
+  {
+   "id": "doc-other-06-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": true,
+   "query": "Op welke dag wordt het gft-afval opgehaald?",
+   "passage": "Fietsenstalling. Bewoners kunnen hun fiets kosteloos stallen in de afgesloten ruimte onder het gebouw. Elke fiets moet voorzien zijn van een sticker met het huisnummer. Weesfietsen zonder sticker worden twee keer per jaar verwijderd na een aankondiging in de hal. Scooters en elektrische motoren zijn in de stalling niet toegestaan."
+  },
+  {
+   "id": "doc-other-07-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "it",
+   "hardNegative": false,
+   "query": "Quanto rimborso spetta se il treno ritarda di più di un'ora?",
+   "passage": "Rimborso del biglietto. Se il treno arriva con un ritardo superiore a sessanta minuti, il passeggero ha diritto a un rimborso del venticinque per cento del prezzo del biglietto; oltre centoventi minuti il rimborso sale al cinquanta per cento. La richiesta va presentata entro dodici mesi tramite il modulo online, allegando il numero del biglietto."
+  },
+  {
+   "id": "doc-other-07-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "it",
+   "hardNegative": true,
+   "query": "Quanto rimborso spetta se il treno ritarda di più di un'ora?",
+   "passage": "Bagagli. Ogni passeggero può portare con sé gratuitamente due bagagli a mano e un bagaglio di grandi dimensioni, purché non ostacolino il passaggio nel corridoio. Le biciclette pieghevoli sono ammesse se chiuse in una sacca. Gli animali di piccola taglia viaggiano gratuitamente in un trasportino."
+  },
+  {
+   "id": "doc-other-08-rel",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "ja",
+   "hardNegative": false,
+   "query": "健康診断の前日は何時から食事をしてはいけませんか？",
+   "passage": "健康診断のお知らせ。今年の定期健康診断は十月一日から十五日まで、本社三階の会議室で行います。前日の夜九時以降は食事をとらないでください。水は飲んでも構いません。都合が悪い場合は、総務部に連絡して別の日程を予約してください。"
+  },
+  {
+   "id": "doc-other-08-irr",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "ja",
+   "hardNegative": true,
+   "query": "健康診断の前日は何時から食事をしてはいけませんか？",
+   "passage": "会議室の利用について。会議室は社員であれば誰でも予約できます。予約は社内システムから二週間前まで可能で、一回の利用は最大三時間までです。使用後は机と椅子を元の位置に戻し、ホワイトボードを消してください。飲み物の持ち込みは可能ですが、食事はできません。"
+  }
+ ]
+}

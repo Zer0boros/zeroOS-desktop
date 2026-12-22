@@ -1,0 +1,81 @@
+import {BUILD_HTML_PREVIEW_DISABLED} from '../../../shared/buildObservation';
+import {useEffect,useRef} from 'react';
+import type {BuildController,BuildState,BuildAction} from '../state/buildController';
+import {GATES_COPY} from '../gates/gatesCopy';
+import {buildRunLabel} from '../state/buildController';
+import {DETAILS_COPY} from '../chat/timelineCopy';
+import {runConfirmed} from '../chat/BuildTimeline';
+import {BuildReadLines} from './BuildReadLines';
+import {ForeignFolderOkSheet} from './ForeignFolderOkSheet';
+import {BUILD_NOTICE_COPY} from '../state/buildNoticeCopy';
+import type {ContextTab} from '../presentation';
+const actionNames:Record<BuildAction,string>={create:'Create Project',stop:'Stop task',dispose:'Close this interrupted task?',continue:'Continue in a new task','continue-more-steps':'Continue with more steps',retire:'Retire RUN',review:'Approve reviewed changes',apply:'Apply approved changes',discard:'Discard candidate',preview:'Preview unavailable',undo:'Undo','undo-resume':'Resume undo','undo-abandon':'Abandon undo'};
+export function BuildWorkspace({controller,state}:{controller:BuildController;state:BuildState}){
+ const task=state.task,project=state.projects.find(row=>row.id===state.projectId);const disabled=!controller.canAct();
+ return <section className="zer0-build-workspace" aria-label="Build workspace">
+  <div className="zer0-build-toolbar"><label>Build Project<select value={state.projectId??''} disabled={state.busy} onChange={event=>controller.selectProject(event.target.value)}><option value="">Select a Project</option>{state.projects.map(row=><option key={row.id} value={row.id}>{row.name}</option>)}</select></label><button type="button" disabled={state.catalogLoading} onClick={()=>void controller.loadCatalog()}>Refresh Build Projects</button></div>
+  {project&&<p className="zer0-source-caption">{project.path} · Scope: {project.allowedRoots.join(', ')} · {state.task?.localVersion?'Scoped project: explicit Apply saves a local version.':project.createdByBuild?'ZER0-created: Apply saves a local version.':'Imported: Apply changes files without saving a commit. Keep the primary clean before follow-up.'}</p>}
+  <ForeignFolderOkSheet controller={controller} state={state}/>
+  <details className="zer0-build-create"><summary>Create a Build Project</summary><p>Choose an existing destination and a new project name. Creation grants only the app/ scope after your confirmation.</p><label>Destination folder<input value={state.destination} disabled={state.busy} onChange={event=>controller.setDestination(event.target.value)}/></label><button type="button" disabled={disabled} onClick={()=>void controller.browseDestination()}>Choose destination folder…</button><label>Project name<input value={state.name} disabled={state.busy} onChange={event=>controller.setName(event.target.value)}/></label><p>New folder: {state.destination}/{state.name||'project-name'} · grant scope: app/</p><button type="button" disabled={disabled||!state.destination||!state.name.trim()||!!state.uncertain} onClick={()=>controller.prepareCreate()}>Review creation</button></details>
+  {state.tasks.length>0&&<div className="zer0-build-task-list" aria-label="Build tasks">{state.tasks.filter(row=>!state.projectId||row.projectId===state.projectId).map(row=><button type="button" key={row.id} aria-pressed={row.id===state.taskId} disabled={state.busy} onClick={()=>void controller.selectTask(row.id)}>{row.title} <small>{row.status}</small></button>)}</div>}
+  {state.catalogCursor&&<button type="button" disabled={state.catalogLoading} onClick={()=>void controller.loadCatalog(true)}>Load more Build tasks</button>}
+  <BuildReadLines state={state} stale={BUILD_NOTICE_COPY.staleBuild}/>{state.notice&&<p className="zer0-read-status" role="status">{state.notice}</p>}
+  {state.uncertain&&<div className="zer0-read-status"><p>{state.uncertain.action} outcome is uncertain. Read status and select the backend task before any new action. No action is automatically retried.</p><button type="button" disabled={state.loading||state.catalogLoading} onClick={()=>{void controller.loadCatalog();void controller.refresh();}}>Reconcile status</button></div>}
+  {task&&<>
+   <article className="zer0-build-request"><span className="zer0-eyebrow">Your request</span><p>{task.prompt}</p></article>
+   <div className="zer0-build-status"><strong>{task.status}</strong><span>{task.budget.steps}/{task.budget.maxSteps} steps · {task.budget.chargedTokens.toLocaleString()}/{task.budget.maxTokens.toLocaleString()} charged tokens · {task.budget.elapsedUnconfirmed?'Elapsed unavailable':`${Math.round(task.budget.elapsedMs/1000)}/${Math.round(task.budget.maxWallMs/1000)} seconds`}</span></div>
+   {task.omissions?.length&&<p role="status">Observation omissions: {task.omissions.join('; ')}. Canonical task and RUN records are unchanged.</p>}
+   {task.interruptionReason&&<p role="status">Interruption: {task.interruptionReason}</p>}{task.interruption&&<p>Task disposed after interruption. Historical execution has not been declared successful.</p>}{task.stopReason&&<p>Build stop reason: {task.stopReason}</p>}
+   {task.error&&<div className="zer0-read-error" role="alert"><p>{task.error.what}</p><p>{task.error.why}</p><p>{task.error.change}</p><p>{task.error.verify}</p></div>}
+   <ol className="zer0-build-activity" aria-label="Verified Build activity">{state.steps.map(step=><li key={step.n} data-outcome={step.outcome}><div><strong>{step.n}. {step.action}</strong>{step.path&&<code>{step.path}</code>}<span>{step.outcome==='unknown'?'UNKNOWN · effect not confirmed':step.outcome}</span></div><p>{step.summary}</p>{step.modelNote!==undefined&&<aside className="zer0-build-model-note"><small>Model-authored note</small><p>{step.modelNote}</p></aside>}</li>)}</ol>
+   {state.cursor&&<button type="button" disabled={state.loading} onClick={()=>void controller.refresh()}>Load more activity</button>}
+   {task.finalSummary!==undefined&&<section className="zer0-build-model-note" aria-label="Model-authored final summary"><h2>Model-authored final summary</h2><p>{task.finalSummary}</p><small>Separate from verified completion and test evidence.</small></section>}
+   {task.successors.length>0&&<section aria-label="Continuation successors"><h2>Continuation already exists</h2>{task.successors.map(row=><button key={row.id} type="button" disabled={state.busy} onClick={()=>void controller.selectTask(row.id)}>{row.title} · {row.status} · Open successor</button>)}</section>}
+   {task.continuedFrom&&<button type="button" disabled={state.busy} onClick={()=>void controller.selectTask(task.continuedFrom!)}>View interrupted predecessor</button>}
+   <div className="zer0-build-controls">
+    {task.active&&<button type="button" disabled={!controller.canStop()} onClick={()=>controller.prepareAction('stop')}>Stop task</button>}
+    {task.dispositionAvailable&&!task.interruption&&<button type="button" disabled={disabled||!!state.uncertain} onClick={()=>controller.prepareAction('dispose')}>Review interruption disposition</button>}
+    {task.interruption&&<button type="button" disabled={!controller.canContinue()} onClick={()=>controller.prepareAction('continue')}>Continue</button>}
+    {task.status==='review_ready'&&task.save?.state!=='unknown'&&<button type="button" disabled={disabled||!!state.uncertain} onClick={()=>controller.prepareAction('review')}>Review changes</button>}
+    {task.status==='approved'&&<button type="button" disabled={disabled||!!state.uncertain} onClick={()=>controller.prepareAction('apply')}>Review Apply</button>}
+    {!task.active&&task.status!=='discarded'&&task.save?.state!=='saved'&&<button type="button" disabled={disabled||!!state.uncertain} onClick={()=>controller.prepareAction('discard')}>Review Discard</button>}
+   </div>
+   {task.savedVersion&&<section aria-label="Saved version"><h2>Saved version</h2><code>{task.savedVersion.commit}</code><p>{task.save?.state==='saved'?'Saved automatically under your standing automatic-save choice. Saving does not mean tests passed.':task.localVersion?'Apply saved the approved candidate as a local Git version in this project.':'Apply saved the approved candidate in this ZER0-created Project.'}</p></section>}
+   {task.status==='merged'&&<button type="button" disabled={state.busy} onClick={()=>controller.followUp()}>Follow-up Build</button>}
+   {(task.interruption||task.dispositionAvailable)&&<p className="zer0-source-caption">Backend limitations: disposition may replace an earlier failure/cancellation explanation (F2); repeated cleanup may replace a cleanup failure with refusal (F3). These states remain unsuccessful.</p>}
+  </>}
+  {!task&&<p className="zer0-build-empty">Describe what you want to build, then create or select a Project. Build edits an isolated candidate and runs bounded local tests. Apply remains your decision.</p>}
+  <div className="zer0-build-composer"><label htmlFor="zer0-build-request">{task?'Next Build request':'Build request'}</label><textarea id="zer0-build-request" rows={3} value={state.draft} disabled={state.busy} onChange={event=>controller.setDraft(event.target.value)} placeholder="Describe the result you want…"/><button type="button" className="zer0-principal" disabled={!controller.canSubmit()} onClick={()=>void controller.submit()}>{state.busy?'Waiting for Coding…':'Build'}</button></div>
+  {state.loading&&<p role="status">Reading bounded Build activity…</p>}
+ </section>;
+}
+export function BuildReviewDialog({controller,state,exclude=[]}:{controller:BuildController;state:BuildState;exclude?:readonly BuildAction[]}){
+ const dialog=useRef<HTMLDialogElement>(null),review=state.review&&!exclude.includes(state.review.action)?state.review:null;
+ const moreSteps=review?.action==='continue-more-steps'?review.moreSteps:undefined;
+ const title=review?.action==='continue-more-steps'&&Number.isSafeInteger(moreSteps)?GATES_COPY.continueWithMoreStepsConfirm(moreSteps!):review?actionNames[review.action]:'';
+ const confirmLabel=review?.action==='dispose'?'Confirm closing this task':review?.action==='continue-more-steps'&&Number.isSafeInteger(moreSteps)?GATES_COPY.continueWithMoreSteps(moreSteps!):review?`Confirm ${actionNames[review.action]}`:'';
+ useEffect(()=>{if(review&&!dialog.current?.open)dialog.current?.showModal();},[review]);
+ if(!review)return null;const project=state.projects.find(row=>row.id===state.projectId);
+ return <dialog ref={dialog} className="zer0-project-review zer0-build-review" aria-label={title} onCancel={event=>{event.preventDefault();controller.dismissReview();}}>
+  <h2>{title}</h2>
+  {review.discardRefusal ? <>
+   <p role="alert">{review.discardRefusal}</p>
+   <button type="button" autoFocus onClick={controller.dismissReview}>Close</button>
+  </> : <>
+  {review.action==='create'?<><p>Destination: {review.destination}/{review.name}</p><p>This creates a new Git Project and grants Build access only to app/.</p></>:<><p>Task: {review.id}</p>{review.action==='review'&&<>{state.task?.localVersion&&<p>Approval authorizes these exact file changes and one local Git version commit on the current named branch. No push, branch switch, merge or rebase.</p>}<p>Inspect the candidate diff and evidence before approving this exact candidate.</p><button type="button" disabled={state.diffLoading} onClick={()=>void controller.loadDiff()}>Read candidate diff</button><pre className="zer0-build-output">{state.diff}</pre>{state.diffCursor&&<button type="button" disabled={state.diffLoading} onClick={()=>void controller.loadDiff(true)}>Load more diff</button>}</>}{review.digest&&<p>Candidate binding: <code>{review.digest}</code></p>}
+  <p>{review.action==='apply'?project?.createdByBuild||state.task?.localVersion?'Apply changes the Project and saves one local version. Partial Apply remains a failure and cannot be blindly retried.':'Apply changes this imported Project without automatically committing a saved version.':review.action==='continue'?'Continue creates a fresh task from verified retained content. It never replays old actions. Existing successors block this UI action.':review.action==='continue-more-steps'?'':review.action==='stop'?'Stop cancels this Coding task; zeroOS remains running.':review.action==='dispose'?'This asks ZER0 to close the interrupted task. It does not restart the request or mark it successful. If ZER0 cannot verify that earlier work has stopped, Continue may remain unavailable.':review.action==='retire'?'Retire uses the existing identity-bound RUN control and reports cleanup separately. It does not turn the historical result into success.':review.action==='discard'?'Discard asks Coding to remove this isolated candidate. Backend cleanup refusal remains visible.':review.action==='preview'?BUILD_HTML_PREVIEW_DISABLED:''}</p></>}
+  <div><button type="button" disabled={state.busy} onClick={controller.dismissReview}>Cancel</button><button type="button" className="zer0-principal" disabled={review.action==='preview'||!controller.canAct()} onClick={()=>void controller.confirmAction()}>{state.busy?'Confirming…':confirmLabel}</button></div>
+  </>}
+ </dialog>;
+}
+export function BuildContextRail({controller,state,tab,onSelectTab,overlay,onClose}:{controller:BuildController;state:BuildState;tab:ContextTab;onSelectTab:(tab:ContextTab)=>void;overlay:boolean;onClose:()=>void}){
+ const task=state.task;return <aside id="zer0-context" className={`zer0-context ${overlay?'is-overlay':''}`} role={overlay?'dialog':undefined} aria-modal={overlay?true:undefined} aria-label="Build context" tabIndex={-1}>
+  <div className="zer0-context-heading"><div className="zer0-context-tabs" role="tablist" aria-label="Build context views">{(['Context','Changes','Tests','Preview'] as const).map(value=><button type="button" role="tab" key={value} aria-selected={tab===value} onClick={()=>onSelectTab(value)}>{value}</button>)}</div>{overlay&&<button type="button" onClick={onClose}>Close context</button>}</div>
+  <div className="zer0-context-scroll">
+   {tab==='Context'?<><section className="zer0-context-card"><h3>Goal</h3><p>{task?.prompt??'Select a Build task.'}</p></section><section className="zer0-context-card"><h3>Budget usage</h3><p>{task?`${task.budget.steps}/${task.budget.maxSteps} steps · ${task.budget.chargedTokens}/${task.budget.maxTokens} charged tokens`:'No task observation.'}</p><span>Backend facts; no estimated percentage completion.</span></section>{task?.savedVersion&&<section className="zer0-context-card"><h3>Saved version</h3><code>{task.savedVersion.commit}</code></section>}</>
+   :tab==='Changes'?<section className="zer0-context-card"><h3>{task?.status==='failed'?'Retained failed changes':'Candidate diff'}</h3>{task?.status==='failed'&&<p>FAILED / UNVALIDATED / NOT APPLICABLE — read-only source inspection.</p>}<button type="button" disabled={!task||state.diffLoading} onClick={()=>void controller.loadDiff()}>Read changes</button><pre className="zer0-build-output">{state.diff||'No candidate diff read.'}</pre>{state.diffCursor&&<button type="button" disabled={state.diffLoading} onClick={()=>void controller.loadDiff(true)}>Load more diff</button>}</section>
+   :tab==='Tests'?<><section className="zer0-context-card"><h3>Verified final evidence</h3>{task?.evidence.length?task.evidence.map((row,index)=><div key={index}><strong>{row.ok?'PASS':'FAIL'} · {row.label}</strong><p>{row.detail}</p></div>):<p>Test status unknown; no final evidence supplied.</p>}</section>{state.runs.map(run=><section className="zer0-context-card" key={run.id}><h3>RUN · {buildRunLabel(run)}</h3><code>{run.argv.join(' ')}</code>{run.result&&<><p>{DETAILS_COPY.exit(run.result.exitCode,runConfirmed(run),run.result.durationMs)}</p><pre className="zer0-build-output">{run.result.stdout}</pre><pre className="zer0-build-output">{run.result.stderr}</pre></>}{run.cleanup&&<p>Cleanup: {run.cleanup.status}</p>}{['unknown','released'].includes(run.state)&&<p>Historical result cannot support successful RUN evidence.</p>}{task?.dispositionAvailable&&run.state!=='settled'&&<button type="button" disabled={!controller.canAct()||!!state.uncertain} onClick={()=>controller.prepareAction('retire',run.id)}>{DETAILS_COPY.retire}</button>}</section>)}</>
+   :<section className="zer0-context-card"><h3>Preview unavailable</h3><p>{BUILD_HTML_PREVIEW_DISABLED}</p></section>}
+  </div>
+ </aside>;
+}

@@ -1,0 +1,32 @@
+/* B7 foreign-folder OK sheet — token-only; no hex/rgb/hsl. */
+.zer0-foreign-folder-ok {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--zer0-border);
+  border-radius: 10px;
+  background: var(--zer0-surface);
+}
+.zer0-foreign-folder-ok h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.zer0-foreign-folder-ok p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--zer0-secondary);
+}
+.zer0-foreign-folder-ok code {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.zer0-foreign-folder-ok-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.zer0-foreign-folder-ok [role="alert"] {
+  color: var(--zer0-secondary);
+}

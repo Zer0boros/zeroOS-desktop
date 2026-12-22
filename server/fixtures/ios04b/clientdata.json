@@ -1,0 +1,924 @@
+{
+ "_meta": {
+  "synthetic": true,
+  "generator": "z-04b-r02/gen-fixtures.mjs",
+  "task": "W62-r02",
+  "decisions": "PROJECT-LEDGER.md Step 04b decisions D04b-1..7 (A, 2026-10-29 12:01 CET)",
+  "note": "Synthetic/dummy values only. Not keys, not accounts, not team IDs. PC1/PC7(a)/excludeCredentials: pending 04b (W62). AASA: pending W61.",
+  "sources": [
+   "dc29146:server/webauthn.ts:16-21",
+   "8b2e52b:server/webauthn.ts:12-17",
+   "server/webauthn.fixture.ts:18 (client() accepts an extra override incl. origin)"
+  ]
+ },
+ "rpId": "zeroos.home.arpa",
+ "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+ "otherChallenge": "NObZSiUg84ZVwxXuSB43emhub7tIIe2a3a1RISbu_nc",
+ "expectedChallengeFor": "challenge",
+ "variants": [
+  {
+   "id": "REG-O-WEB",
+   "type": "webauthn.create",
+   "expect04b": "accept",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa:8443",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYTo4NDQzIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "REG-O-NATIVE",
+   "type": "webauthn.create",
+   "expect04b": "accept",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "REG-O-NATIVE-443",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa:443",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYTo0NDMiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "REG-O-NATIVE-SLASH",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa/",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYS8iLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "REG-O-WEB-SLASH",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa:8443/",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYTo4NDQzLyIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "REG-O-NATIVE-PATH",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa/personal",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYS9wZXJzb25hbCIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "REG-O-NATIVE-QUERY",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa?x=1",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYT94PTEiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "REG-O-NATIVE-HASH",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa#x",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSN4IiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "REG-O-HTTP-NATIVE",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "http://zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHA6Ly96ZXJvb3MuaG9tZS5hcnBhIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "REG-O-HTTP-WEB",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "http://zeroos.home.arpa:8443",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHA6Ly96ZXJvb3MuaG9tZS5hcnBhOjg0NDMiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "REG-O-PORT-8444",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa:8444",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYTo4NDQ0IiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "REG-O-PORT-80",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa:80",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYTo4MCIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "REG-O-PORT-0",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa:0",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYTowIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "REG-O-UPPER-HOST",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://ZEROOS.HOME.ARPA",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vWkVST09TLkhPTUUuQVJQQSIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "REG-O-MIXED-HOST",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://Zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vWmVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "REG-O-UPPER-SCHEME",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "HTTPS://zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6IkhUVFBTOi8vemVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "REG-O-TRAILING-DOT",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa.",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYS4iLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "REG-O-SUBDOMAIN",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://evil.zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vZXZpbC56ZXJvb3MuaG9tZS5hcnBhIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "REG-O-PARENT",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vaG9tZS5hcnBhIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "REG-O-SUFFIX-HOST",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa.evil.example",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYS5ldmlsLmV4YW1wbGUiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "REG-O-FOREIGN",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://evil.example",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vZXZpbC5leGFtcGxlIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "REG-O-USERINFO",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://user@zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vdXNlckB6ZXJvb3MuaG9tZS5hcnBhIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "REG-O-LEADING-SPACE",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": " https://zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6IiBodHRwczovL3plcm9vcy5ob21lLmFycGEiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "REG-O-TRAILING-SPACE",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa ",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSAiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "REG-O-IPV4",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://127.0.0.1",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vMTI3LjAuMC4xIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "REG-O-EMPTY",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6IiIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "REG-O-NULL-STRING",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "null",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Im51bGwiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "REG-O-MISSING",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "REG-O-JSON-NULL",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "crossOrigin": false,
+    "origin": null
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3JpZ2luIjpudWxsfQ"
+  },
+  {
+   "id": "REG-O-NUMBER",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "crossOrigin": false,
+    "origin": 443
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3JpZ2luIjo0NDN9"
+  },
+  {
+   "id": "REG-O-ARRAY",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "crossOrigin": false,
+    "origin": [
+     "https://zeroos.home.arpa"
+    ]
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3JpZ2luIjpbImh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSJdfQ"
+  },
+  {
+   "id": "REG-NATIVE-NO-CROSSORIGIN",
+   "type": "webauthn.create",
+   "expect04b": "accept",
+   "why": "crossOrigin absent is allowed (webauthn.ts:20 at dc29146)",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa"
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSJ9"
+  },
+  {
+   "id": "REG-NATIVE-CROSSORIGIN-TRUE",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "why": "crossOrigin true",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa",
+    "crossOrigin": true
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjp0cnVlfQ"
+  },
+  {
+   "id": "REG-NATIVE-TOPORIGIN",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "why": "topOrigin present (U2)",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa",
+    "crossOrigin": false,
+    "topOrigin": "https://zeroos.home.arpa"
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjpmYWxzZSwidG9wT3JpZ2luIjoiaHR0cHM6Ly96ZXJvb3MuaG9tZS5hcnBhIn0"
+  },
+  {
+   "id": "REG-NATIVE-TOPORIGIN-WEB",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "why": "topOrigin present",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa",
+    "crossOrigin": false,
+    "topOrigin": "https://zeroos.home.arpa:8443"
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjpmYWxzZSwidG9wT3JpZ2luIjoiaHR0cHM6Ly96ZXJvb3MuaG9tZS5hcnBhOjg0NDMifQ"
+  },
+  {
+   "id": "REG-NATIVE-WRONG-CHALLENGE",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "why": "challenge mismatch",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "NObZSiUg84ZVwxXuSB43emhub7tIIe2a3a1RISbu_nc",
+    "origin": "https://zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiTk9iWlNpVWc4NFpWd3hYdVNCNDNlbWh1Yjd0SUllMmEzYTFSSVNidV9uYyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "REG-NATIVE-WRONG-TYPE",
+   "type": "webauthn.create",
+   "expect04b": "refuse",
+   "why": "type mismatch",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "AUTH-O-WEB",
+   "type": "webauthn.get",
+   "expect04b": "accept",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa:8443",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYTo4NDQzIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "AUTH-O-NATIVE",
+   "type": "webauthn.get",
+   "expect04b": "accept",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "AUTH-O-NATIVE-443",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa:443",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYTo0NDMiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "AUTH-O-NATIVE-SLASH",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa/",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYS8iLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "AUTH-O-WEB-SLASH",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa:8443/",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYTo4NDQzLyIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "AUTH-O-NATIVE-PATH",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa/personal",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYS9wZXJzb25hbCIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "AUTH-O-NATIVE-QUERY",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa?x=1",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYT94PTEiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "AUTH-O-NATIVE-HASH",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa#x",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSN4IiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "AUTH-O-HTTP-NATIVE",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "http://zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHA6Ly96ZXJvb3MuaG9tZS5hcnBhIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "AUTH-O-HTTP-WEB",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "http://zeroos.home.arpa:8443",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHA6Ly96ZXJvb3MuaG9tZS5hcnBhOjg0NDMiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "AUTH-O-PORT-8444",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa:8444",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYTo4NDQ0IiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "AUTH-O-PORT-80",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa:80",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYTo4MCIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "AUTH-O-PORT-0",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa:0",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYTowIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "AUTH-O-UPPER-HOST",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://ZEROOS.HOME.ARPA",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vWkVST09TLkhPTUUuQVJQQSIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "AUTH-O-MIXED-HOST",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://Zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vWmVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "AUTH-O-UPPER-SCHEME",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "HTTPS://zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6IkhUVFBTOi8vemVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "AUTH-O-TRAILING-DOT",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa.",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYS4iLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "AUTH-O-SUBDOMAIN",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://evil.zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vZXZpbC56ZXJvb3MuaG9tZS5hcnBhIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "AUTH-O-PARENT",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vaG9tZS5hcnBhIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "AUTH-O-SUFFIX-HOST",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa.evil.example",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYS5ldmlsLmV4YW1wbGUiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "AUTH-O-FOREIGN",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://evil.example",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vZXZpbC5leGFtcGxlIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "AUTH-O-USERINFO",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://user@zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vdXNlckB6ZXJvb3MuaG9tZS5hcnBhIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "AUTH-O-LEADING-SPACE",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": " https://zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6IiBodHRwczovL3plcm9vcy5ob21lLmFycGEiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "AUTH-O-TRAILING-SPACE",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa ",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSAiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "AUTH-O-IPV4",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://127.0.0.1",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vMTI3LjAuMC4xIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ"
+  },
+  {
+   "id": "AUTH-O-EMPTY",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6IiIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "AUTH-O-NULL-STRING",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "null",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Im51bGwiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  {
+   "id": "AUTH-O-MISSING",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "AUTH-O-JSON-NULL",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "crossOrigin": false,
+    "origin": null
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3JpZ2luIjpudWxsfQ"
+  },
+  {
+   "id": "AUTH-O-NUMBER",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "crossOrigin": false,
+    "origin": 443
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3JpZ2luIjo0NDN9"
+  },
+  {
+   "id": "AUTH-O-ARRAY",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "crossOrigin": false,
+    "origin": [
+     "https://zeroos.home.arpa"
+    ]
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3JpZ2luIjpbImh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSJdfQ"
+  },
+  {
+   "id": "AUTH-NATIVE-NO-CROSSORIGIN",
+   "type": "webauthn.get",
+   "expect04b": "accept",
+   "why": "crossOrigin absent is allowed (webauthn.ts:20 at dc29146)",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa"
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSJ9"
+  },
+  {
+   "id": "AUTH-NATIVE-CROSSORIGIN-TRUE",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "why": "crossOrigin true",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa",
+    "crossOrigin": true
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjp0cnVlfQ"
+  },
+  {
+   "id": "AUTH-NATIVE-TOPORIGIN",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "why": "topOrigin present (U2)",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa",
+    "crossOrigin": false,
+    "topOrigin": "https://zeroos.home.arpa"
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjpmYWxzZSwidG9wT3JpZ2luIjoiaHR0cHM6Ly96ZXJvb3MuaG9tZS5hcnBhIn0"
+  },
+  {
+   "id": "AUTH-NATIVE-TOPORIGIN-WEB",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "why": "topOrigin present",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa",
+    "crossOrigin": false,
+    "topOrigin": "https://zeroos.home.arpa:8443"
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjpmYWxzZSwidG9wT3JpZ2luIjoiaHR0cHM6Ly96ZXJvb3MuaG9tZS5hcnBhOjg0NDMifQ"
+  },
+  {
+   "id": "AUTH-NATIVE-WRONG-CHALLENGE",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "why": "challenge mismatch",
+   "decoded": {
+    "type": "webauthn.get",
+    "challenge": "NObZSiUg84ZVwxXuSB43emhub7tIIe2a3a1RISbu_nc",
+    "origin": "https://zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTk9iWlNpVWc4NFpWd3hYdVNCNDNlbWh1Yjd0SUllMmEzYTFSSVNidV9uYyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  },
+  {
+   "id": "AUTH-NATIVE-WRONG-TYPE",
+   "type": "webauthn.get",
+   "expect04b": "refuse",
+   "why": "type mismatch",
+   "decoded": {
+    "type": "webauthn.create",
+    "challenge": "iv414fRd6Ox0l0awtSzqRnfhAdOMm1zhdeoO8dCCTpg",
+    "origin": "https://zeroos.home.arpa",
+    "crossOrigin": false
+   },
+   "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiaXY0MTRmUmQ2T3gwbDBhd3RTenFSbmZoQWRPTW0xemhkZW9POGRDQ1RwZyIsIm9yaWdpbiI6Imh0dHBzOi8vemVyb29zLmhvbWUuYXJwYSIsImNyb3NzT3JpZ2luIjpmYWxzZX0"
+  }
+ ]
+}

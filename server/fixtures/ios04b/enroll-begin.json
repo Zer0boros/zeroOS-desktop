@@ -1,0 +1,100 @@
+{
+ "_meta": {
+  "synthetic": true,
+  "generator": "z-04b-r02/gen-fixtures.mjs",
+  "task": "W62-r02",
+  "decisions": "PROJECT-LEDGER.md Step 04b decisions D04b-1..7 (A, 2026-10-29 12:01 CET)",
+  "note": "Synthetic/dummy values only. Not keys, not accounts, not team IDs. PC1/PC7(a)/excludeCredentials: pending 04b (W62). AASA: pending W61.",
+  "sources": [
+   "8b2e52b:server/identity.ts:729-736 createRemoteChallenge",
+   "dc29146:server/identity.ts:746-753",
+   "intake docs/AUTH-DESIGN.md:469,502-505",
+   "iOS ZeroOSKit/API/Models.swift:3-19 (5a02540) tolerant of extra keys"
+  ]
+ },
+ "request": {
+  "fields": [
+   "invitation",
+   "browserKey"
+  ],
+  "browserKey": "synthetic: generate with the existing P-256 test helper at run time; never a fixed real key"
+ },
+ "responseKeysToday": [
+  "id",
+  "challenge",
+  "rpId",
+  "origin",
+  "userHandle",
+  "expiresAt"
+ ],
+ "responseKeys04bWithLive": [
+  "id",
+  "challenge",
+  "rpId",
+  "origin",
+  "userHandle",
+  "expiresAt",
+  "excludeCredentials"
+ ],
+ "responseKeys04bEmpty": [
+  "id",
+  "challenge",
+  "rpId",
+  "origin",
+  "userHandle",
+  "expiresAt"
+ ],
+ "responseKeys04bNote": "DECIDED D04b-6: top-level excludeCredentials, standard WebAuthn shape [{type:\"public-key\",id:<base64url>}]; the key is omitted when the list is empty; lists only live credentials of the account being enrolled, never other accounts; omitted entirely for a new-account invitation.",
+ "excludeCredentialsEntry": {
+  "keys": [
+   "id",
+   "type"
+  ],
+  "type": "public-key",
+  "idEncoding": "base64url (canonical, no padding)",
+  "note": "r02 pins exactly these two keys (ledger shape); transports would need a ledger change"
+ },
+ "newAccountInvitation": {
+  "definition": "AMBIGUOUS-lean (r02): no code term exists. Interpreted as an invitation whose target registered account has lifecycle \"pending-confirmation\" (provisioned, never approved: identity.ts 8b2e52b remoteEffective/approveCredential). Owner and active registered accounts are existing accounts.",
+  "expect": "excludeCredentials key absent, even when the account already has a live pending credential"
+ },
+ "values": {
+  "rpId": "zeroos.home.arpa",
+  "origin": "https://zeroos.home.arpa:8443",
+  "originNote": "begin keeps advertising the configured web origin (dc29146 identity.ts:752 uses privateAuthority.origin); iOS compares it to its profile (AUTH-DESIGN.md:469-470)",
+  "challengeBytes": 32,
+  "expiresAtMaxMs": 120000,
+  "userHandleBytes": 32
+ },
+ "userHandle04b": {
+  "decision": "D04b-4",
+  "fresh": true,
+  "bytes": 32,
+  "globallyUnique": true,
+  "distinctFrom": [
+   "every existing credential userHandle in the account",
+   "the envelope userHandle",
+   "the handle of any other begin (same or other account)"
+  ],
+  "sameAccountTwoBegins": "different",
+  "crossAccount": "different"
+ },
+ "excludeCredentialsFromFixture": "credentials-derived-status.json#expectedExcludeCredentialIds04b",
+ "reEnrollNeverOverwrites": {
+  "scenario": "account holds C-active; second invitation; begin+finish with a new synthetic authenticator",
+  "expect": [
+   "C-active record byte-identical after finish (id, publicKey, userHandle, counter, state)",
+   "new pending credential appended with its own userHandle",
+   "finish with an existing credential id is refused (403 generic), store unchanged"
+  ]
+ },
+ "refusal": {
+  "status": 403,
+  "body": {
+   "ok": false,
+   "error": {
+    "message": "Personal request unavailable."
+   }
+  }
+ }
+}

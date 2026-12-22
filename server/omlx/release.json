@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "version": "0.8.2",
+  "upstreamCommit": "5eeec7757f83bfc99eeb87abe49686d00a0bba1f",
+  "license": "Apache-2.0",
+  "artifact": "oMLX-0.8.2-macos26-27.dmg",
+  "artifactSha256": "6316ad32cde3248bcf23abece8b9222847f7ae8e594cea1b378a34049252df78",
+  "platform": "darwin",
+  "arch": "arm64",
+  "defaultApp": "/Applications/oMLX.app",
+  "bundleIdentifier": "app.omlx",
+  "codeDirectoryHash": "dcb06ac7746748fe1355c597a33e333c741841ac",
+  "codeResourcesBytes": 18276192,
+  "codeResourcesSha256": "f68456305a2b001d631b2a9cdeed0adee0027228f83bc95b6b186b219a0d3965",
+  "infoSha256": "c6cfe596c815b8116323468087d5ff5241f15dc81a92ad8ebfc68670dc53b5a9",
+  "bootstrapPythonSha256": "bcf4423b6485ec4fd21376dc6bdebfc9706c3dc1f78b2fe9660ef1cff5f22bee",
+  "resourceRoots": [
+    "Python",
+    "omlx",
+    "omlx_web"
+  ],
+  "resourceEntries": 51601,
+  "resourceBytes": 1619177819,
+  "resourceSha256": "accca4b17a16636e03596bf17d8987d169706f93447f44116d0cd4b5c0c1e053",
+  "interpreter": "Python/cpython-3.11/bin/python3.11",
+  "helperSha256": {
+    "launch-bound.py": "5dc51436ec9a7d0813693e3263883235467c230566f5df42951ed92399a10549",
+    "managedService.py": "3cb0d5ebf8e98908f2aaab9aa6f3bacde29f2d7c48b58342197eab75e0947731",
+    "managedService.sb": "916751402893230352c0d6cb251e2cc170d56687417b004519860e98b111675a",
+    "managedGrammar.py": "e27a258cf5ace6dfd0bbdf77a4d16d23dbf133b8fcae76a39d74211ca7c04002",
+    "modelPin.py": "14db618f888f3f1d4a259ad24e57331e1c6ce5b42f194b86462b6e0e93fc9018"
+  }
+}

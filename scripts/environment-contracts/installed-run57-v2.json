@@ -1,0 +1,89 @@
+{
+  "anchors": {
+    "provenance": {
+      "checksums": {
+        "name": "ZER0-Autonomous-Coding-v1-Run8-Release-20261011-evidence/package-hashes.json",
+        "sha256": "6e2f03bf393f3cf0c02e2befa62e7026a0884a2e5372a53387c35b775ed58caa"
+      },
+      "inventoryArtifact": "zeroOS-Autonomous-Build-v1-Run8-RC-20261011/payload/release-inventory.json",
+      "kind": "staged-release-evidence",
+      "packageManifest": {
+        "name": "zeroOS-Autonomous-Build-v1-Run8-RC-20261011/payload/installation-package.json",
+        "sha256": "6ecc0bda81591c3c4761e691d3882eb2c139964508b452ab0ff37b92ffd14ebb"
+      },
+      "releaseID": "zeroos-run57-20261011",
+      "report": {
+        "name": "ZER0-Autonomous-Coding-v1-Run8-Release-20261011-evidence/package-qualification.json",
+        "sha256": "1cc0f3572af49bedc0c7b0932067e3dbb85fb93f590a22484db0095ccc385a7d"
+      }
+    },
+    "runtimeInventorySha256": "37ccf402cecd9cb178abc65d749fdc13d421d9027dda290bdec01dc74bbfdb22"
+  },
+  "launchProfile": "packaged-desktop",
+  "notes": "Source-only candidate identity; staged evidence, not installed Owner acceptance. Proof metadata follows the product checkpoint and is not embedded in its inventory. No model/grammar or lifecycle health claim.",
+  "optionalResources": [
+    "mlx-runtime",
+    "models"
+  ],
+  "profile": "installed",
+  "releaseID": "zeroos-run57-20261011",
+  "schema": 2,
+  "sources": {
+    "controllerBuilder": {
+      "path": "native/zeroos/build-paired.py",
+      "sha256": "0cd9fe929012ed60cbd5599d29bb67092f5e90c4c5c7ce4185d3fae4fbfa5d20"
+    },
+    "controllerIntents": {
+      "path": "scripts/controller_intents.py",
+      "sha256": "6a9265a02408beff5543ca4778ec5e924aeaea682b00463edfc0c85080dbcb0b"
+    },
+    "controllerRelease": {
+      "path": "native/zeroos/ControllerRelease.swift",
+      "sha256": "2f23340ca8e0369654bbf74d6de7f84aae7f77a2467fe81f7e9a9f8f7c19bde7"
+    },
+    "dependencies": {
+      "path": "package-lock.json",
+      "sha256": "6d3fba9b7dff777377e05a88e4a0c4dced318c65cc938d5acc7bc23e5b487b01"
+    },
+    "desktopRelease": {
+      "path": "scripts/desktop_release.py",
+      "sha256": "82ecab0639a54d6804769552017896d90c6e710b5c218d347eb33cb3cbec0715"
+    },
+    "installationProfile": {
+      "path": "scripts/installation-profiles/application-support-run57-20261011.json",
+      "sha256": "08e5c99a5a7dface9a306d9a90ef2eeb7a6b75476a837c6e7e1fd6ad3fee3323"
+    },
+    "installationTool": {
+      "path": "scripts/native_installation.py",
+      "sha256": "12b7ba349ca1b43e54c85f1a6dee3a238f6ae6f2b61df2afe397103b6c869ea4"
+    },
+    "launchProfiles": {
+      "path": "scripts/launch_profiles.py",
+      "sha256": "53a7fb3e83baf18e0fb98f82a7f5447720a8ab4ea803bf4746068dfc12255c6f"
+    },
+    "launcher": {
+      "path": "scripts/launcher.py",
+      "sha256": "d7bbf32d6e26ba2b3d17da38719456bde8a067f30e7064b9e1ef58d26b174a1b"
+    },
+    "package": {
+      "path": "package.json",
+      "sha256": "2c666703ce007e25838947d84bf57e7aeddcab1280117b952570309395faa827"
+    },
+    "pythonPins": {
+      "path": "scripts/rollback_python.py",
+      "sha256": "a620531af54ec65ea149c60759ce9977d8943114b0b22fbec77d81e9b1e1e4c8"
+    },
+    "releaseProfile": {
+      "path": "scripts/release-profiles/zeroos-run57-20261011.json",
+      "sha256": "506d4f1fb083366fbca59ea6d70af61923570d43b8e0a59cad7e85433674d75f"
+    },
+    "runtimeManifest": {
+      "path": "runtime-manifest.json",
+      "sha256": "a837e4bc2c00f9adc9b024cbf2b52d338dd6adbd8e4889b2f7afec8161fe1e04"
+    },
+    "viewerBuilder": {
+      "path": "native/zer0/build-release.py",
+      "sha256": "da8e4ffafbb93deb81ea0947108a9fd31baabbc93a69dc63bf78eb4d2a42f3b0"
+    }
+  }
+}

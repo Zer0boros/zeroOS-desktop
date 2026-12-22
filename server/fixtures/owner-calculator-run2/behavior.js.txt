@@ -1,0 +1,39 @@
+// Fixture-specific handler assertions. Execute only inside approved Coding RUN.
+// This is not a browser/DOM implementation or an application-validation engine.
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const nodeTest = require('node:test');
+const test = (name,body) => nodeTest(name,()=>{try{body();}catch(cause){const error=new Error(cause.message.slice(0,180));error.stack=error.message;throw error;}});
+const assert = require('node:assert/strict');
+const directory = path.join(__dirname, process.argv[2] || '.');
+const html = fs.readFileSync(path.join(directory, 'index.html'), 'utf8');
+function loadedPage() {
+  const nodes = new Map(), listeners = new Map();
+  const element = () => ({textContent:'', children:[], appendChild(child){this.children.push(child);}, prepend(child){this.children.unshift(child);}});
+  for (const [,id] of html.matchAll(/\bid="([^"]+)"/g)) nodes.set(id, element());
+  const document = {getElementById:id=>nodes.get(id)||null,createElement:element,addEventListener:(name,fn)=>listeners.set(name,fn)};
+  const context = vm.createContext({document,console});
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
+  assert.ok(scripts.length, 'HTML must load implementation');
+  for (const [,attributes,inline] of scripts) {
+    const src = attributes.match(/src="([^"]+)"/);
+    assert.ok(!src || /^[\w.-]+\.js$/.test(src[1]), 'fixture supports only local sibling script');
+    vm.runInContext(src?fs.readFileSync(path.join(directory,src[1]),'utf8'):inline,context,{timeout:500});
+  }
+  const handlers = new Map([...html.matchAll(/<button\b[^>]*onclick="([^"]+)"[^>]*>([^<]+)<\/button>/g)].map(([,code,label])=>[label,code]));
+  return {nodes,click(...keys){for(const key of keys){assert.ok(handlers.has(key),`visible button ${key}`);vm.runInContext(handlers.get(key),context,{timeout:500});}},
+    key(...keys){for(const key of keys){let prevented=false;listeners.get('keydown')({key,preventDefault(){prevented=true;},target:{tagName:'BODY'},ctrlKey:false,metaKey:false,altKey:false});assert.ok(prevented,`handled key ${key}`);}},
+    display:()=>nodes.get('display').textContent, history:()=>nodes.get('history')?.children.map(n=>n.textContent)};
+}
+for(const [op,a,b,result] of [['+','2','3','5'],['−','9','4','5'],['×','6','7','42'],['÷','8','2','4']]) {
+ test(`visible buttons ${a}${op}${b}=${result}`,()=>{const p=loadedPage();p.click('C',a,op,b,'=');assert.equal(p.display(),result);});
+}
+test('decimals reset operand and reject duplicate decimal',()=>{const p=loadedPage();p.click('0','.','1','+','0','.','.','2','=');assert.equal(p.display(),'0.3');});
+test('clear resets pending operation',()=>{const p=loadedPage();p.click('9','+','C','3','=');assert.equal(p.display(),'3');});
+test('delete edits input and clears a one-digit input',()=>{const p=loadedPage();p.click('1','2','DEL');assert.equal(p.display(),'1');p.click('DEL');assert.equal(p.display(),'0');});
+test('divide by zero is visible and next digit recovers',()=>{const p=loadedPage();p.click('8','÷','0','=');assert.equal(p.display(),'Error');assert.match(p.nodes.get('errorMsg').textContent,/zero/i);p.click('2');assert.equal(p.display(),'2');});
+test('consecutive operations, repeated equals and new-number after result',()=>{const p=loadedPage();p.click('2','+','3','=','×','4','=');assert.equal(p.display(),'20');p.click('=');assert.equal(p.display(),'20');p.click('7');assert.equal(p.display(),'7');});
+test('chaining and replacing an operator',()=>{const p=loadedPage();p.click('2','+','×','3','+','4','=');assert.equal(p.display(),'10');});
+test('keyboard routes arithmetic, equals, clear and delete',()=>{const p=loadedPage();p.key('2','+','3','Enter');assert.equal(p.display(),'5');p.key('Escape','9','-','4','=');assert.equal(p.display(),'5');p.key('c','6','*','7','Enter');assert.equal(p.display(),'42');p.key('C','8','/','2','Enter');assert.equal(p.display(),'4');p.key('Escape','1','2','Backspace','.','5');assert.equal(p.display(),'1.5');});
+test('history is present in HTML and records successful calculations visibly',()=>{const p=loadedPage();assert.ok(/<(?:ol|ul)[^>]*id="history"/.test(html),'visible history list');p.click('2','+','3','=','×','4','=');assert.deepEqual(p.history(),['2 + 3 = 5','5 × 4 = 20']);p.click('C','8','÷','0','=');assert.equal(p.history().length,2);});

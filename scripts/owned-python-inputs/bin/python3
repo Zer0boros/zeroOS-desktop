@@ -1,0 +1,2 @@
+#!/bin/bash -p
+exec "${BASH_SOURCE[0]%/*}/zeroos-python" -I -B "$@"

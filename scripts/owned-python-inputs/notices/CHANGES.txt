@@ -1,0 +1,1 @@
+CPython 3.12.14 from the pinned Homebrew build. zeroOS selected the runtime modules, removed development tools, test modules and app icons, relocated native library references, and packages the retained code for signing by the zeroOS release team. The issuer includes frozen CPython bytecode and a subset of the same native libraries.

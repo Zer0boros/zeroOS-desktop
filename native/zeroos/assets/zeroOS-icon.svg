@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <title>zeroOS — reflective system core</title>
+  <desc>The established upright zero and short internal accent on a softly reflected rounded-square core. A distinct system silhouette, related to but different from ZER0's circular orb.</desc>
+  <defs>
+    <linearGradient id="core" x1="140" y1="90" x2="865" y2="940" gradientUnits="userSpaceOnUse"><stop stop-color="#29443b"/><stop offset=".30" stop-color="#122820"/><stop offset=".66" stop-color="#07110f"/><stop offset="1" stop-color="#1a3229"/></linearGradient>
+    <linearGradient id="reflection" x1="150" y1="140" x2="850" y2="860" gradientUnits="userSpaceOnUse"><stop stop-color="#e8fff3" stop-opacity=".18"/><stop offset=".28" stop-color="#e8fff3" stop-opacity=".025"/><stop offset=".62" stop-color="#b4e8ce" stop-opacity=".025"/><stop offset=".88" stop-color="#a7e6c7" stop-opacity=".24"/><stop offset="1" stop-color="#a7e6c7" stop-opacity=".06"/></linearGradient>
+    <radialGradient id="specular" cx=".26" cy=".15" r=".72"><stop stop-color="#f1fff7" stop-opacity=".18"/><stop offset=".30" stop-color="#d9ffea" stop-opacity=".055"/><stop offset="1" stop-color="#d9ffea" stop-opacity="0"/></radialGradient>
+    <linearGradient id="edge" x1="100" y1="70" x2="890" y2="950" gradientUnits="userSpaceOnUse"><stop stop-color="#b1f1d1" stop-opacity=".50"/><stop offset=".35" stop-color="#72ae92" stop-opacity=".10"/><stop offset=".70" stop-color="#72ae92" stop-opacity=".12"/><stop offset="1" stop-color="#98d8b7" stop-opacity=".45"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#b9efcf"/><stop offset=".5" stop-color="#f4fff8"/><stop offset="1" stop-color="#93dab6"/></linearGradient>
+  </defs>
+  <rect x="60" y="76" width="904" height="904" rx="202" fill="#000000" fill-opacity=".22"/>
+  <rect id="core-silhouette" x="60" y="60" width="904" height="904" rx="202" fill="url(#core)"/>
+  <rect x="78" y="78" width="868" height="868" rx="187" fill="url(#reflection)"/>
+  <rect x="78" y="78" width="868" height="868" rx="187" fill="url(#specular)"/>
+  <rect x="61" y="61" width="902" height="902" rx="201" stroke="url(#edge)" stroke-width="2"/>
+  <path d="M 147 152 C 177 97 225 68 288 68 L 681 68" stroke="#d0f9e4" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+  <!-- Unchanged normal Mark 30×42 geometry; CSS scaleX(.82). Larger system-core engraving for Dock legibility. -->
+  <g transform="translate(512 512) scale(.82 1) translate(-202.5 -283.5) scale(13.5)">
+    <ellipse id="mark-oval" cx="15" cy="21" rx="13.5" ry="19.5" stroke="#f5fff8" stroke-width="3"/>
+    <rect id="mark-accent" x="10" y="19.5" width="10" height="3" rx="1.5" transform="rotate(-32 15 21)" fill="url(#accent)"/>
+  </g>
+</svg>

@@ -1,0 +1,1 @@
+The MPL-2.0 source for colored 3.1.1 and option-ext 0.2.0 is available at https://crates.io/crates/colored/3.1.1 and https://crates.io/crates/option-ext/0.2.0, respectively.

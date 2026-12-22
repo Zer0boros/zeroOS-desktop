@@ -1,0 +1,60 @@
+--- a/mflux/models/z_image/__init__.py
++++ b/mflux/models/z_image/__init__.py
+@@ -1,5 +1,10 @@
+ from mflux.models.z_image.variants import ZImage, ZImageTurbo
+-from mflux.models.z_image.variants.controlnet import ZImageTurboControlnet
+ from mflux.models.z_image.z_image_initializer import ZImageInitializer
+ 
+ __all__ = ["ZImage", "ZImageTurbo", "ZImageTurboControlnet", "ZImageInitializer"]
++
++def __getattr__(name):
++    if name == "ZImageTurboControlnet":
++        from mflux.models.z_image.variants.controlnet import ZImageTurboControlnet
++        return ZImageTurboControlnet
++    raise AttributeError(name)
+--- a/mflux/models/z_image/variants/__init__.py
++++ b/mflux/models/z_image/variants/__init__.py
+@@ -1,6 +1,11 @@
+-from mflux.models.z_image.variants.controlnet import ZImageTurboControlnet
+ from mflux.models.z_image.variants.z_image import ZImage
+ 
+ ZImageTurbo = ZImage
+ 
+ __all__ = ["ZImage", "ZImageTurbo", "ZImageTurboControlnet"]
++
++def __getattr__(name):
++    if name == "ZImageTurboControlnet":
++        from mflux.models.z_image.variants.controlnet import ZImageTurboControlnet
++        return ZImageTurboControlnet
++    raise AttributeError(name)
+--- a/mflux/models/z_image/variants/controlnet/__init__.py
++++ b/mflux/models/z_image/variants/controlnet/__init__.py
+@@ -1,4 +1,9 @@
+ from mflux.models.z_image.variants.controlnet.control_types import ControlSpec, ControlType
+-from mflux.models.z_image.variants.controlnet.z_image_turbo_controlnet import ZImageTurboControlnet
+ 
+ __all__ = ["ControlSpec", "ControlType", "ZImageTurboControlnet"]
++
++def __getattr__(name):
++    if name == "ZImageTurboControlnet":
++        from mflux.models.z_image.variants.controlnet.z_image_turbo_controlnet import ZImageTurboControlnet
++        return ZImageTurboControlnet
++    raise AttributeError(name)
+--- a/mflux/models/z_image/variants/z_image.py
++++ b/mflux/models/z_image/variants/z_image.py
+@@ -7,7 +7,6 @@
+ from mflux.models.common.config.config import Config
+ from mflux.models.common.config.model_config import ModelConfig
+ from mflux.models.common.latent_creator.latent_creator import Img2Img, LatentCreator
+-from mflux.models.common.pid_decoder.pid_decoder import pid_decode_latents
+ from mflux.models.common.vae.vae_util import VAEUtil
+ from mflux.models.common.weights.saving.model_saver import ModelSaver
+ from mflux.models.z_image.latent_creator import ZImageLatentCreator
+@@ -196,6 +195,7 @@
+     ) -> mx.array:
+         unpacked = ZImageLatentCreator.unpack_latents(latents, config.height, config.width)
+         if pid_decode:
++            from mflux.models.common.pid_decoder.pid_decoder import pid_decode_latents
+             return pid_decode_latents(
+                 vae=self.vae, latent=unpacked, caption=prompt, seed=seed, degrade_sigma=degrade_sigma
+             )

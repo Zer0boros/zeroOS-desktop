@@ -1,0 +1,1 @@
+export function isWorkspaceRecoveryRoute(method:string|undefined,url:URL) {return method==='POST'&&!url.search&&['/coding/recovery/check','/coding/recovery/confirm','/coding/recovery/check-job/check','/coding/recovery/check-job/confirm','/coding/recovery/caller/check','/coding/recovery/caller/confirm'].includes(url.pathname);}

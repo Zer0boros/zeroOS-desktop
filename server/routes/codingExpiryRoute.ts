@@ -1,0 +1,1 @@
+export function isThreadExpiryRoute(method:string|undefined,url:URL){return method==='POST'&&!url.search&&['/api/coding/history/expiry/preview','/api/coding/history/expiry/confirm','/api/coding/history/expiry/retry'].includes(url.pathname);}

@@ -1,0 +1,32 @@
+.zero-frontend-release-notice {
+  position: fixed;
+  z-index: 60;
+  inset-block-start: max(4rem, env(safe-area-inset-top));
+  inset-inline-end: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-inline-size: calc(100% - 2rem);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--zero-theme-border-strong);
+  border-radius: 0.5rem;
+  background: var(--zero-theme-elevated);
+  color: var(--zero-theme-fg);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.zero-frontend-release-notice button {
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--zero-theme-border-strong);
+  border-radius: 0.25rem;
+  background: var(--zero-theme-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.zero-frontend-release-notice button:focus-visible {
+  outline: 2px solid var(--zero-theme-accent);
+  outline-offset: 2px;
+}

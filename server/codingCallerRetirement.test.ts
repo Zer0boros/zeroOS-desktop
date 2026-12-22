@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {WorkerChannel} from './mlxWorkerChannel.js';
+import {createModelProvider} from './modelProvider.js';
+test('positive exited worker settles only non-effect generation/count cancellation through provider',async()=>{for(const op of ['chat','count_tokens']){const child=spawn(process.execPath,['-e',"process.stdin.once('data',()=>process.exit(9))"],{stdio:['pipe','pipe','pipe']});const channel=new WorkerChannel(child,()=>{});await assert.rejects(channel.request({op,mode:'coding'},5000),e=>{assert.equal((e as {workerRetired?:boolean}).workerRetired,true);assert.equal((e as {cancelled?:boolean}).cancelled,undefined);return true;});assert.equal(channel.terminated,true);assert.equal(channel.pendingCount,0);}
+ const abort=new AbortController();abort.abort();const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:['pipe','pipe','pipe']});const channel=new WorkerChannel(child,()=>{});try{await assert.rejects(channel.request({op:'count_tokens'},5000,abort.signal),e=>{assert.equal((e as {notStarted?:boolean}).notStarted,true);return true;});}finally{await channel.retire(new Error('fixture done'));}
+ const provider=createModelProvider({getAIRuntimeStatus:()=>({loaded:true,state:'ready',model:'synthetic',runtime:'mlx-lm'}),countCallerPromptTokens:async()=>{throw Object.assign(new Error('positive retirement'),{workerRetired:true});}} as never);await assert.rejects(provider.countCallerTokens!([],{provider:'local-mlx',model:'synthetic',runtime:'mlx-lm',mode:'coding',temperature:0,maxTokens:256}),e=>{assert.equal((e as {workerRetired?:boolean}).workerRetired,true);return true;});});

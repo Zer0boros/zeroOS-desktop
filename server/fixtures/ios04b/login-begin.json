@@ -1,0 +1,68 @@
+{
+ "_meta": {
+  "synthetic": true,
+  "generator": "z-04b-r02/gen-fixtures.mjs",
+  "task": "W62-r02",
+  "decisions": "PROJECT-LEDGER.md Step 04b decisions D04b-1..7 (A, 2026-10-29 12:01 CET)",
+  "note": "Synthetic/dummy values only. Not keys, not accounts, not team IDs. PC1/PC7(a)/excludeCredentials: pending 04b (W62). AASA: pending W61.",
+  "sources": [
+   "8b2e52b:server/identity.ts:807-811 beginRemoteAuthentication",
+   "dc29146:server/identity.ts:746-753 createRemoteChallenge",
+   "dc29146:server/webauthn.ts:40 userHandle compare"
+  ]
+ },
+ "request": {
+  "fields": [
+   "credentialId",
+   "browserKey"
+  ],
+  "credentialIdOptional": true
+ },
+ "responseKeysToday": {
+  "discoverable": [
+   "id",
+   "challenge",
+   "rpId",
+   "origin",
+   "expiresAt"
+  ],
+  "withCredentialId": [
+   "id",
+   "challenge",
+   "rpId",
+   "origin",
+   "userHandle",
+   "expiresAt"
+  ]
+ },
+ "responseKeys04b": [
+  "id",
+  "challenge",
+  "rpId",
+  "origin",
+  "expiresAt"
+ ],
+ "responseKeys04bAlsoAllowed": [
+  "id",
+  "challenge",
+  "rpId",
+  "origin",
+  "expiresAt",
+  "allowCredentials"
+ ],
+ "allowCredentials04b": {
+  "absentOr": [],
+  "note": "AMBIGUOUS-lean (r02): the ledger says \"empty allowCredentials\"; tests accept the key absent or exactly [] and never a non-empty list"
+ },
+ "userHandle04b": "absent for both request forms (discoverable credentials)",
+ "excludeCredentials04b": "absent",
+ "refusal": {
+  "status": 403,
+  "body": {
+   "ok": false,
+   "error": {
+    "message": "Personal request unavailable."
+   }
+  }
+ }
+}

@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';import {mock} from 'node:test';
+const [parent,root,capText,want]=process.argv.slice(2);for(const p of [parent,root])assert.match(p,/^\/private\/tmp\/zer0-run1[67]\./);
+const forms=await import(path.join(parent,'server/codingWorkspaceForms.ts')),limit=Number(capText);mock.module(new URL('file://'+path.join(parent,'server/codingWorkspaceForms.ts')).href,{namedExports:{...forms,WORKSPACE_LIMITS:{...forms.WORKSPACE_LIMITS,canonicalBytes:limit}}});
+const coding=await import(path.join(parent,'server/codingAgent.ts')),workspace=await import(path.join(parent,'server/codingWorkspace.ts'));const text=await fs.readFile(path.join(root,'coding/store.json'),'utf8');
+const result:Record<string,string>={};for(const [name,action] of [['parser',()=>coding.parseCodingStore(JSON.parse(text))],['integrityCapacityConsumer',()=>workspace.validateWorkspaceArtifacts(root)]] as const){try{await action();result[name]='fit';}catch(error){result[name]=String(error);}}
+if(want==='fit')assert.deepEqual(result,{parser:'fit',integrityCapacityConsumer:'fit'});else for(const reason of Object.values(result)){assert.match(reason,/capacity/);assert.doesNotMatch(reason,/closed workspace|completion|source changed|integrity validation/);}
+console.log(JSON.stringify({kind:'R20_OLD_FACTLESS_CAPACITY',cap:limit,want,result,runtime:{path:process.execPath,version:process.version},root}));

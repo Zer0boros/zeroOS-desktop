@@ -1,0 +1,20 @@
+/** Opens and rewrites synthetic forward tasks with the exact accepted old writer. */
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { mock } from 'node:test';
+const [base,root,home]=process.argv.slice(2);
+mock.module('node:os',{namedExports:{...os,homedir:()=>home},defaultExport:{...os,homedir:()=>home}});
+const url=(name:string)=>pathToFileURL(path.join(base,'server',name+'.ts')).href;
+mock.module(url('supervisor'),{namedExports:{canAcceptAIRequests:()=>true,beginAIRequest:()=>true,endAIRequest:()=>{},status:()=>({lifecycle:'ready'})}});
+mock.module(url('modelProvider'),{namedExports:{localMlxProvider:{chat:()=>{throw new Error('No model in old-reader test');}}}});
+mock.module(url('ramPolice'),{namedExports:{sample:async()=>({pressureLevel:'normal'})}});
+const coding=await import(url('codingAgent')) as typeof import('./codingAgent.js');
+const before=await fs.readFile(path.join(root,'coding/store.json'),'utf8');
+const original=JSON.parse(before).tasks[0].build;
+await coding.readCodingWorkspaceStore(root);
+await coding.mutateCodingWorkspaceStore(root,store=>{store.savedAt+=1;});
+const after=JSON.parse(await fs.readFile(path.join(root,'coding/store.json'),'utf8'));
+if(JSON.stringify(after.tasks[0].build)!==JSON.stringify(original))throw new Error('Old writer discarded Build history');
+console.log('Old reader/writer preserves Build fields.');

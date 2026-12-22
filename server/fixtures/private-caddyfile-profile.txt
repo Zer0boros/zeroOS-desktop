@@ -1,0 +1,39 @@
+{
+ admin off
+ persist_config off
+ auto_https off
+ ocsp_stapling off
+ skip_install_trust
+ grace_period 5s
+ storage file_system {
+  root /private/tmp/example/tls
+ }
+ log default {
+  output discard
+ }
+ servers {
+  protocols h1 h2
+  strict_sni_host on
+  max_header_size 8KB
+  timeouts {
+   read_header 10s
+   read_body 15s
+   write 20s
+   idle 5s
+  }
+ }
+}
+https://alpha.example.test:8443 {
+ bind 100.64.12.3
+ tls /srv/c/leaf.pem /srv/c/key.pem
+ request_body {
+  max_size 1048576
+ }
+ reverse_proxy unix//private/tmp/example/control/api.sock {
+  request_buffers 1048577
+  header_up -X-Forwarded-For
+  header_up -X-Forwarded-Host
+  header_up -X-Forwarded-Proto
+  header_up X-ZeroOS-Client-Addr {remote_host}
+ }
+}

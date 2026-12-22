@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';import os from 'node:os';import {spawn} from 'node:child_process';
+for(const [mode,original]of [['import','M'],['monitoring','L']])test('real CHECK recovery control, seal/capture/restore/relocation '+mode,{skip:process.platform!=='darwin',timeout:120000},async()=>{
+ const root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'run33-native-lifecycle-'+mode+'-')));
+ const run=async(file:string,arg:string)=>{const child=spawn(process.execPath,['--experimental-test-module-mocks','--import',process.execArgv[process.execArgv.indexOf('--import')+1],new URL(file,import.meta.url).pathname,root,arg],{detached:true,env:{...process.env,HOME:root+'-lifecycle-home',ZEROOS_DJOB_RECOVERY_CASE:mode},stdio:['ignore','pipe','pipe']});let output='';child.stdout.on('data',b=>output+=b);child.stderr.on('data',b=>output+=b);assert.equal(await new Promise(r=>child.once('close',r)),0,output);console.log(output);};
+ await run('./codingDjob.worker.ts',original);const evidence=await fs.readFile(root+'-evidence.json','utf8');await run('./codingDjobRecoveryLifecycle.worker.ts',mode);assert.equal(await fs.readFile(root+'-evidence.json','utf8'),evidence,'original native execution count cannot change during recovery/lifecycle');
+});

@@ -1,0 +1,717 @@
+{
+ "_meta": {
+  "proposal": "native-auth/c09/CONTRACT-PROPOSAL-r2.md section 3 (supersedes http-cases.json for W61 tests; r1 kept unchanged)",
+  "synthetic": true,
+  "note": "DUMMYTEAM0.local.zeroos.phone is the single fixture app ID (coordinator answer OQ-9). It is never a provisioned app. Tests keep the dummy.",
+  "planIds": "D1-D14 = compat/z-04b-r02/TEST-PLAN-04b.md section D and server/ios04bAasa.test.ts; w0-w6 = infra/h03 lib/checks.mjs aasaLeg",
+  "decisions": "Coordinator answers (A, 2026-10-29 14:57 CET, PROJECT-LEDGER.md:308), NOT Owner decisions: OQ-4 Node route; OQ-5 typed app-ID slot in the host profile config; OQ-6 GET only, HEAD refused, Host exactly zeroos.home.arpa, explicit :443 refused; OQ-7 Cache-Control no-store; OQ-9 one dummy ID. OQ-1, OQ-2, OQ-3, OQ-8 stay open (Owner sheet)."
+ },
+ "rpId": "zeroos.home.arpa",
+ "path": "/.well-known/apple-app-site-association",
+ "configuredAppIds": [
+  "DUMMYTEAM0.local.zeroos.phone"
+ ],
+ "positive": {
+  "id": "P-AASA-GET",
+  "planIds": [
+   "D1",
+   "D2",
+   "D3",
+   "D4"
+  ],
+  "h03": [
+   "w1",
+   "w2",
+   "w3",
+   "w4"
+  ],
+  "request": {
+   "method": "GET",
+   "scheme": "https",
+   "port": 443,
+   "sni": "zeroos.home.arpa",
+   "hostHeader": "zeroos.home.arpa",
+   "target": "/.well-known/apple-app-site-association",
+   "cookie": false
+  },
+  "response": {
+   "status": 200,
+   "headersExact": {
+    "content-type": "application/json",
+    "content-length": "61",
+    "cache-control": "no-store",
+    "x-content-type-options": "nosniff"
+   },
+   "headersRequired": [
+    "content-security-policy"
+   ],
+   "headersForbidden": [
+    "location",
+    "set-cookie",
+    "www-authenticate",
+    "content-encoding",
+    "access-control-allow-origin",
+    "refresh"
+   ],
+   "bodyFile": "aasa-dummy.json",
+   "bodySha256": "d7d8a8f0f063c86612d8bfe048b347080430e97c79d6070668c9c8294d8714e6",
+   "bodyMaxBytes": 131072,
+   "headersSameAsPrivateSecurityHeaders": [
+    "cache-control",
+    "content-security-policy",
+    "x-content-type-options",
+    "referrer-policy",
+    "x-frame-options",
+    "permissions-policy"
+   ]
+  }
+ },
+ "serverMustRefuse": [
+  {
+   "id": "N-PORT-WEB",
+   "planIds": [
+    "D5"
+   ],
+   "h03": [
+    "w5"
+   ],
+   "request": {
+    "port": 8443,
+    "hostHeader": "zeroos.home.arpa:8443"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   }
+  },
+  {
+   "id": "N-HTTP",
+   "planIds": [
+    "D6"
+   ],
+   "request": {
+    "scheme": "http",
+    "port": 80
+   },
+   "expect": "no listener; never a 3xx"
+  },
+  {
+   "id": "N-HOST-FOREIGN",
+   "planIds": [
+    "D7"
+   ],
+   "request": {
+    "hostHeader": "evil.example"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   }
+  },
+  {
+   "id": "N-HOST-UPPER",
+   "planIds": [
+    "D7"
+   ],
+   "request": {
+    "hostHeader": "ZEROOS.HOME.ARPA"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   }
+  },
+  {
+   "id": "N-HOST-443",
+   "planIds": [
+    "D8"
+   ],
+   "request": {
+    "hostHeader": "zeroos.home.arpa:443"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   },
+   "decidedBy": "coordinator OQ-6 (not Owner)"
+  },
+  {
+   "id": "N-HOST-TRAILING-DOT",
+   "request": {
+    "hostHeader": "zeroos.home.arpa."
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   }
+  },
+  {
+   "id": "N-HOST-WEB-PORT-OTHER",
+   "planIds": [
+    "D7"
+   ],
+   "request": {
+    "hostHeader": "zeroos.home.arpa:8080"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   },
+   "addedIn": "r2"
+  },
+  {
+   "id": "N-HOST-SUBDOMAIN",
+   "planIds": [
+    "D7"
+   ],
+   "request": {
+    "hostHeader": "www.zeroos.home.arpa"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   },
+   "addedIn": "r2"
+  },
+  {
+   "id": "N-SNI-MISMATCH",
+   "request": {
+    "sni": "other.zeroos.home.arpa",
+    "hostHeader": "zeroos.home.arpa"
+   },
+   "expect": "TLS or HTTP refusal (strict_sni_host on in the global servers block); never 200"
+  },
+  {
+   "id": "N-POST",
+   "planIds": [
+    "D9"
+   ],
+   "request": {
+    "method": "POST"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   }
+  },
+  {
+   "id": "N-HEAD",
+   "planIds": [
+    "D9"
+   ],
+   "request": {
+    "method": "HEAD"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   },
+   "decidedBy": "coordinator OQ-6 (not Owner)"
+  },
+  {
+   "id": "N-PUT",
+   "planIds": [
+    "D9"
+   ],
+   "request": {
+    "method": "PUT"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   },
+   "addedIn": "r2"
+  },
+  {
+   "id": "N-OPTIONS",
+   "planIds": [
+    "D9"
+   ],
+   "request": {
+    "method": "OPTIONS"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   },
+   "addedIn": "r2",
+   "note": "no CORS preflight answer"
+  },
+  {
+   "id": "N-GET-LOWERCASE-METHOD",
+   "planIds": [
+    "D9"
+   ],
+   "request": {
+    "method": "get"
+   },
+   "expect": "never 200 (Node rejects a lowercase method with 400 before any handler; the guard compares method exactly)",
+   "addedIn": "r2"
+  },
+  {
+   "id": "N-QUERY",
+   "planIds": [
+    "D10"
+   ],
+   "request": {
+    "target": "/.well-known/apple-app-site-association?x=1"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   }
+  },
+  {
+   "id": "N-SLASH",
+   "planIds": [
+    "D10"
+   ],
+   "request": {
+    "target": "/.well-known/apple-app-site-association/"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    },
+    "noLocation": true
+   }
+  },
+  {
+   "id": "N-JSON-SUFFIX",
+   "planIds": [
+    "D10"
+   ],
+   "request": {
+    "target": "/.well-known/apple-app-site-association.json"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   }
+  },
+  {
+   "id": "N-ROOT-LEGACY",
+   "planIds": [
+    "D10"
+   ],
+   "request": {
+    "target": "/apple-app-site-association"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   }
+  },
+  {
+   "id": "N-CASE-PATH",
+   "request": {
+    "target": "/.well-known/Apple-App-Site-Association"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   }
+  },
+  {
+   "id": "N-ENCODED-PATH",
+   "request": {
+    "target": "/.well-known/apple%2Dapp-site-association"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   }
+  },
+  {
+   "id": "N-OTHER-WELLKNOWN",
+   "request": {
+    "target": "/.well-known/assetlinks.json"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   }
+  },
+  {
+   "id": "N-GENERAL-API-ON-443",
+   "request": {
+    "method": "GET",
+    "target": "/context"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   },
+   "note": "port profile: the 443 site carries no general API"
+  },
+  {
+   "id": "N-AUTH-UNCHANGED",
+   "request": {
+    "method": "POST",
+    "target": "/login/finish",
+    "originHeader": "https://zeroos.home.arpa"
+   },
+   "expect": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "error": {
+      "message": "Personal request unavailable."
+     }
+    }
+   },
+   "note": "auth refusal unchanged (D04b-2); see 04b FIXTURES 01-origin.json loginFinishPort443Refused"
+  },
+  {
+   "id": "N-XFF",
+   "planIds": [
+    "D12"
+   ],
+   "request": {
+    "headers": {
+     "x-forwarded-for": "203.0.113.10",
+     "x-forwarded-host": "zeroos.home.arpa"
+    }
+   },
+   "expect": "outcome identical to P-AASA-GET"
+  },
+  {
+   "id": "N-COOKIE",
+   "planIds": [
+    "D4"
+   ],
+   "request": {
+    "cookie": true
+   },
+   "expect": "outcome identical to P-AASA-GET; no session lookup; no Set-Cookie"
+  },
+  {
+   "id": "N-PUBLIC-BIND",
+   "planIds": [
+    "D11"
+   ],
+   "config": {
+    "bindAddress": "203.0.113.10"
+   },
+   "expect": "transport refuses to start (assertProfileBind)"
+  },
+  {
+   "id": "N-PORT-BUSY",
+   "config": {
+    "port443": "occupied"
+   },
+   "expect": "start fails closed; no fallback port; no partial 443 site"
+  }
+ ],
+ "configMustRefuse": [
+  {
+   "id": "C-EMPTY",
+   "appIds": [],
+   "expect": "refuse (fail closed); never an empty apps list"
+  },
+  {
+   "id": "C-SHORT-TEAMID",
+   "appIds": [
+    "TEAMID.bundle"
+   ],
+   "expect": "refuse"
+  },
+  {
+   "id": "C-WILDCARD",
+   "appIds": [
+    "DUMMYTEAM0.*"
+   ],
+   "expect": "refuse"
+  },
+  {
+   "id": "C-DUPLICATE",
+   "appIds": [
+    "DUMMYTEAM0.local.zeroos.phone",
+    "DUMMYTEAM0.local.zeroos.phone"
+   ],
+   "expect": "refuse"
+  },
+  {
+   "id": "C-NON-STRING",
+   "appIds": [
+    42
+   ],
+   "expect": "refuse"
+  },
+  {
+   "id": "C-TOO-MANY",
+   "appIds": "9 distinct ids derived at test time from the single dummy (no other literal app ID)",
+   "expect": "refuse (maxItems 8)"
+  },
+  {
+   "id": "C-APPLINKS",
+   "extraKey": "applinks",
+   "expect": "refuse; there is no config field for applinks"
+  },
+  {
+   "id": "C-UNKNOWN-KEY",
+   "extraKey": "comment",
+   "expect": "refuse (closed key set)"
+  },
+  {
+   "id": "C-NOT-ARRAY",
+   "appIds": "DUMMYTEAM0.local.zeroos.phone",
+   "expect": "refuse (a bare string is not a list)",
+   "addedIn": "r2"
+  },
+  {
+   "id": "C-TOO-LONG",
+   "appIds": "one id longer than 160 characters, derived at test time",
+   "expect": "refuse (maxLength 160)",
+   "addedIn": "r2"
+  },
+  {
+   "id": "C-PROPOSAL-CARRIES-SLOT",
+   "where": "parsePrivateConnection(value,false) (host-UI proposal path)",
+   "expect": "refuse: the app-ID slot is read from the host file only, never from a proposal",
+   "addedIn": "r2"
+  }
+ ],
+ "evaluatorMustReject": [
+  {
+   "id": "E-CTYPE-TEXT",
+   "response": {
+    "status": 200,
+    "contentType": "text/plain",
+    "bodyFile": "aasa-dummy.json"
+   },
+   "failField": "contentType"
+  },
+  {
+   "id": "E-CTYPE-OCTET",
+   "response": {
+    "status": 200,
+    "contentType": "application/octet-stream",
+    "bodyFile": "aasa-dummy.json"
+   },
+   "failField": "contentType"
+  },
+  {
+   "id": "E-CTYPE-CHARSET",
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "bodyFile": "aasa-dummy.json"
+   },
+   "failField": "contentType"
+  },
+  {
+   "id": "E-CTYPE-CASE",
+   "response": {
+    "status": 200,
+    "contentType": "Application/JSON",
+    "bodyFile": "aasa-dummy.json"
+   },
+   "failField": "contentType"
+  },
+  {
+   "id": "E-REDIRECT",
+   "response": {
+    "status": 301,
+    "location": "https://zeroos.home.arpa/.well-known/apple-app-site-association/"
+   },
+   "failField": "noRedirect"
+  },
+  {
+   "id": "E-SET-COOKIE",
+   "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "setCookie": "a=b",
+    "bodyFile": "aasa-dummy.json"
+   },
+   "failField": "noSetCookie (not in h03 today)"
+  },
+  {
+   "id": "E-OVERSIZE",
+   "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bodyBytes": 131073
+   },
+   "failField": "size (not in h03 today)"
+  },
+  {
+   "id": "E-GZIP",
+   "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "contentEncoding": "gzip"
+   },
+   "failField": "encoding (not in h03 today)"
+  },
+  {
+   "id": "E-APPLINKS",
+   "bodyFile": "negative/neg-applinks.json",
+   "failField": "applinks"
+  },
+  {
+   "id": "E-APPCLIPS",
+   "bodyFile": "negative/neg-appclips.json",
+   "failField": "closed keys (not in h03 today)"
+  },
+  {
+   "id": "E-WRONG-TEAM",
+   "bodyFile": "negative/neg-wrong-team.json",
+   "failField": "appIds"
+  },
+  {
+   "id": "E-WRONG-BUNDLE",
+   "bodyFile": "negative/neg-wrong-bundle.json",
+   "failField": "appIds"
+  },
+  {
+   "id": "E-MISSING-ENTRY",
+   "bodyFile": "negative/neg-missing-entry.json",
+   "failField": "webcredentials"
+  },
+  {
+   "id": "E-MISSING-WEBCREDENTIALS",
+   "bodyFile": "negative/neg-missing-webcredentials.json",
+   "failField": "webcredentials"
+  },
+  {
+   "id": "E-EXTRA-ENTRY",
+   "bodyFile": "negative/neg-extra-entry.json",
+   "failField": "appIds"
+  },
+  {
+   "id": "E-DUPLICATE",
+   "bodyFile": "negative/neg-duplicate.json",
+   "failField": "uniqueItems (h03 de-duplicates today)"
+  },
+  {
+   "id": "E-SHORT-TEAMID",
+   "bodyFile": "negative/neg-short-teamid.json",
+   "failField": "schema pattern (h03 DUMMY uses this form today)"
+  },
+  {
+   "id": "E-WILDCARD",
+   "bodyFile": "negative/neg-wildcard.json",
+   "failField": "schema pattern"
+  },
+  {
+   "id": "E-EXTRA-KEY",
+   "bodyFile": "negative/neg-extra-key.json",
+   "failField": "closed keys (not in h03 today)"
+  },
+  {
+   "id": "E-NOT-OBJECT",
+   "bodyFile": "negative/neg-not-object.json",
+   "failField": "json"
+  },
+  {
+   "id": "E-NOT-JSON",
+   "bodyFile": "negative/neg-not-json.txt",
+   "failField": "json"
+  }
+ ],
+ "route": {
+  "emitter": "Node route behind the existing private socket (coordinator OQ-4); Caddy proxies, it never answers with respond",
+  "guard": "distinct exact guard; privateRequestGuard.ts unchanged"
+ },
+ "configSlot": {
+  "location": "stored private connection profile (config.json privateConnection.associatedApps.webcredentials), coordinator OQ-5",
+  "editableFromBrowserProposal": false,
+  "absent": "no AASA route and no 443 site"
+ }
+}

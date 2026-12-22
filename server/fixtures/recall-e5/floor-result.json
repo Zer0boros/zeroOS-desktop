@@ -1,0 +1,935 @@
+{
+  "formatVersion": 1,
+  "gate": "docs/architecture-gates/2026-12-07-205-recall-e5.md section 9 (Implementation record, option E)",
+  "rule": "option E: fixed 0.811 accepted on a held-out set (relevant pass >= 90 %, unrelated leak <= 10 %)",
+  "decidedBy": "lead 26",
+  "decidedOn": "2026-12-07",
+  "ruleChangedAfterMeasuring": {
+    "statement": "The section 9 rule and then option A were each measured on a frozen set and each ended in STOP. Lead 26 then changed the rule, after seeing those numbers, to option E: the fixed floor 0.811, accepted only on a third set frozen before it was measured.",
+    "sets": [
+      {
+        "file": "server/fixtures/recall-e5/floor-set.json",
+        "commit": "d7cc774",
+        "sha256": "2458534edc7350e406e121c974a8497d0a69f855d157361dc7c55a983f4d3f10",
+        "freeze": "2026-12-07 08:51:32 CET, SHA-256 in the lead log before measurement",
+        "rule": "section 9 step 4 (midpoint if Rmin - Imax >= 0.02, else precision step with >= 90 % relevant kept)",
+        "outcome": "STOP",
+        "Rmin": 0.8246,
+        "Imax": 0.8706,
+        "detail": "precision step 0.875 keeps 22 of 32 relevant pairs"
+      },
+      {
+        "file": "server/fixtures/recall-e5/floor-unrelated-set.json",
+        "commit": "bbc58ea",
+        "sha256": "0aac8c512836cf09b1ccbd96cec58297980942ec81d94a769782a81e02b720cd",
+        "freeze": "2026-12-07 09:15:42 CET, SHA-256 in the lead log before measurement; 48 unrelated pairs",
+        "rule": "option A (midpoint between the lowest relevant pair of floor-set.json and the highest unrelated pair, gap >= 0.02, all relevant kept)",
+        "outcome": "STOP",
+        "Rmin": 0.8246,
+        "Imax": 0.868,
+        "detail": "gap -0.0434; highest unrelated pair unr-chat-zh-01"
+      }
+    ]
+  },
+  "floor": 0.811,
+  "thresholds": {
+    "relevantPassMin": 0.9,
+    "unrelatedLeakMax": 0.1
+  },
+  "heldoutSet": {
+    "file": "server/fixtures/recall-e5/floor-heldout-set.json",
+    "sha256": "584de7ecec13acd5413478885525b1b4cb7a189774c999d562480c64f68a6d82",
+    "commit": "49131aa",
+    "freeze": "2026-12-07 10:49:34 CET (commit 49131aa and the lead log), before any measurement"
+  },
+  "measurement": {
+    "measuredAt": "2026-12-07T09:50:38.335Z",
+    "path": "shipped Recall path: queries 'query: ', passages 'passage: ', dot product of the returned L2-normalised vectors",
+    "source": "git archive of 49131aa",
+    "evidence": "~/Downloads/zeroOS-205-S6-evidence/floor/heldout-measurement.json",
+    "evidenceSha256": "a66f4ae12074a2fe7874a37f5b777d1435c789af209609f8b2d499824b254506"
+  },
+  "model": {
+    "modelId": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "weightsSha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+    "dimension": 384,
+    "maxSeqLength": 512,
+    "pooling": "attention-mask mean",
+    "normalization": "L2",
+    "queryPrefix": "query: ",
+    "passagePrefix": "passage: ",
+    "encoder": "zeroos-mlx-bert-v1"
+  },
+  "components": {
+    "semanticRecallWorker.py": "e3c35a5e5f9c1c72978d30ce02e8d97dabe5cc7ee3eee72b6a9dee4790b00565",
+    "semanticRecallEncoder.py": "c05780bc773f4dd816b7c8020555aed63d564e6fc712378ddc20e6281bbda3a8",
+    "mlx-offline-component.json": "11494ec008dbe4b2a502825129ba93386ae1f8ac984f26419382577d3aeff7c6"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "mlx": "0.32.4",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5",
+    "safetensors": "0.8.0",
+    "device": "Device(gpu, 0)"
+  },
+  "lengthClass": "short = passage of at most 100 characters (Unicode code points), or at most 30 characters for Chinese and Japanese (zh, ja); long otherwise",
+  "pairs": [
+    {
+      "id": "hold-rel-chat-english-01",
+      "label": "relevant",
+      "kind": "chat",
+      "language": "english",
+      "lang": "en",
+      "passageChars": 62,
+      "lengthClass": "short",
+      "similarity": 0.8125
+    },
+    {
+      "id": "hold-rel-document-english-01",
+      "label": "relevant",
+      "kind": "document",
+      "language": "english",
+      "lang": "en",
+      "passageChars": 306,
+      "lengthClass": "long",
+      "similarity": 0.8899
+    },
+    {
+      "id": "hold-rel-document-english-02",
+      "label": "relevant",
+      "kind": "document",
+      "language": "english",
+      "lang": "en",
+      "passageChars": 918,
+      "lengthClass": "long",
+      "similarity": 0.906
+    },
+    {
+      "id": "hold-rel-chat-french-01",
+      "label": "relevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "fr",
+      "passageChars": 177,
+      "lengthClass": "long",
+      "similarity": 0.9152
+    },
+    {
+      "id": "hold-rel-document-french-01",
+      "label": "relevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "fr",
+      "passageChars": 837,
+      "lengthClass": "long",
+      "similarity": 0.8969
+    },
+    {
+      "id": "hold-rel-chat-french-02",
+      "label": "relevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "fr",
+      "passageChars": 56,
+      "lengthClass": "short",
+      "similarity": 0.8073
+    },
+    {
+      "id": "hold-rel-document-german-01",
+      "label": "relevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "de",
+      "passageChars": 245,
+      "lengthClass": "long",
+      "similarity": 0.9011
+    },
+    {
+      "id": "hold-rel-chat-german-01",
+      "label": "relevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "de",
+      "passageChars": 61,
+      "lengthClass": "short",
+      "similarity": 0.8508
+    },
+    {
+      "id": "hold-rel-document-german-02",
+      "label": "relevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "de",
+      "passageChars": 752,
+      "lengthClass": "long",
+      "similarity": 0.8882
+    },
+    {
+      "id": "hold-rel-chat-dutch-01",
+      "label": "relevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "nl",
+      "passageChars": 178,
+      "lengthClass": "long",
+      "similarity": 0.8659
+    },
+    {
+      "id": "hold-rel-document-dutch-01",
+      "label": "relevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "nl",
+      "passageChars": 69,
+      "lengthClass": "short",
+      "similarity": 0.8736
+    },
+    {
+      "id": "hold-rel-document-dutch-02",
+      "label": "relevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "nl",
+      "passageChars": 331,
+      "lengthClass": "long",
+      "similarity": 0.9004
+    },
+    {
+      "id": "hold-rel-document-spanish-01",
+      "label": "relevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "es",
+      "passageChars": 795,
+      "lengthClass": "long",
+      "similarity": 0.8938
+    },
+    {
+      "id": "hold-rel-chat-spanish-01",
+      "label": "relevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "es",
+      "passageChars": 54,
+      "lengthClass": "short",
+      "similarity": 0.9251
+    },
+    {
+      "id": "hold-rel-chat-spanish-02",
+      "label": "relevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "es",
+      "passageChars": 239,
+      "lengthClass": "long",
+      "similarity": 0.8374
+    },
+    {
+      "id": "hold-rel-chat-italian-01",
+      "label": "relevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "it",
+      "passageChars": 239,
+      "lengthClass": "long",
+      "similarity": 0.8558
+    },
+    {
+      "id": "hold-rel-document-italian-01",
+      "label": "relevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "it",
+      "passageChars": 83,
+      "lengthClass": "short",
+      "similarity": 0.9086
+    },
+    {
+      "id": "hold-rel-document-italian-02",
+      "label": "relevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "it",
+      "passageChars": 257,
+      "lengthClass": "long",
+      "similarity": 0.8539
+    },
+    {
+      "id": "hold-rel-chat-chinese-01",
+      "label": "relevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "zh",
+      "passageChars": 23,
+      "lengthClass": "short",
+      "similarity": 0.9151
+    },
+    {
+      "id": "hold-rel-document-chinese-01",
+      "label": "relevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "zh",
+      "passageChars": 91,
+      "lengthClass": "long",
+      "similarity": 0.9187
+    },
+    {
+      "id": "hold-rel-chat-chinese-02",
+      "label": "relevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "zh",
+      "passageChars": 90,
+      "lengthClass": "long",
+      "similarity": 0.905
+    },
+    {
+      "id": "hold-rel-document-japanese-01",
+      "label": "relevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "ja",
+      "passageChars": 142,
+      "lengthClass": "long",
+      "similarity": 0.8907
+    },
+    {
+      "id": "hold-rel-chat-japanese-01",
+      "label": "relevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "ja",
+      "passageChars": 24,
+      "lengthClass": "short",
+      "similarity": 0.8983
+    },
+    {
+      "id": "hold-rel-document-japanese-02",
+      "label": "relevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "ja",
+      "passageChars": 270,
+      "lengthClass": "long",
+      "similarity": 0.8967
+    },
+    {
+      "id": "hold-rel-chat-portuguese-01",
+      "label": "relevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "pt",
+      "passageChars": 180,
+      "lengthClass": "long",
+      "similarity": 0.9235
+    },
+    {
+      "id": "hold-rel-document-portuguese-01",
+      "label": "relevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "pt",
+      "passageChars": 66,
+      "lengthClass": "short",
+      "similarity": 0.8568
+    },
+    {
+      "id": "hold-rel-document-portuguese-02",
+      "label": "relevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "pt",
+      "passageChars": 248,
+      "lengthClass": "long",
+      "similarity": 0.9115
+    },
+    {
+      "id": "hold-unr-chat-english-01",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "english",
+      "lang": "en",
+      "passageChars": 57,
+      "lengthClass": "short",
+      "similarity": 0.6821
+    },
+    {
+      "id": "hold-unr-document-english-01",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "english",
+      "lang": "en",
+      "passageChars": 51,
+      "lengthClass": "short",
+      "similarity": 0.7287
+    },
+    {
+      "id": "hold-unr-chat-english-02",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "english",
+      "lang": "en",
+      "passageChars": 226,
+      "lengthClass": "long",
+      "similarity": 0.7339
+    },
+    {
+      "id": "hold-unr-document-english-02",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "english",
+      "lang": "en",
+      "passageChars": 225,
+      "lengthClass": "long",
+      "similarity": 0.7693
+    },
+    {
+      "id": "hold-unr-chat-english-03",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "english",
+      "lang": "en",
+      "passageChars": 208,
+      "lengthClass": "long",
+      "similarity": 0.7415
+    },
+    {
+      "id": "hold-unr-document-english-03",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "english",
+      "lang": "en",
+      "passageChars": 738,
+      "lengthClass": "long",
+      "similarity": 0.736
+    },
+    {
+      "id": "hold-unr-chat-french-01",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "fr",
+      "passageChars": 44,
+      "lengthClass": "short",
+      "similarity": 0.7468
+    },
+    {
+      "id": "hold-unr-document-french-01",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "fr",
+      "passageChars": 43,
+      "lengthClass": "short",
+      "similarity": 0.7343
+    },
+    {
+      "id": "hold-unr-chat-french-02",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "fr",
+      "passageChars": 203,
+      "lengthClass": "long",
+      "similarity": 0.762
+    },
+    {
+      "id": "hold-unr-document-french-02",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "fr",
+      "passageChars": 193,
+      "lengthClass": "long",
+      "similarity": 0.7626
+    },
+    {
+      "id": "hold-unr-chat-french-03",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "fr",
+      "passageChars": 193,
+      "lengthClass": "long",
+      "similarity": 0.7378
+    },
+    {
+      "id": "hold-unr-document-french-03",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "fr",
+      "passageChars": 647,
+      "lengthClass": "long",
+      "similarity": 0.7316
+    },
+    {
+      "id": "hold-unr-chat-german-01",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "de",
+      "passageChars": 39,
+      "lengthClass": "short",
+      "similarity": 0.7505
+    },
+    {
+      "id": "hold-unr-document-german-01",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "de",
+      "passageChars": 63,
+      "lengthClass": "short",
+      "similarity": 0.6956
+    },
+    {
+      "id": "hold-unr-chat-german-02",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "de",
+      "passageChars": 186,
+      "lengthClass": "long",
+      "similarity": 0.7401
+    },
+    {
+      "id": "hold-unr-document-german-02",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "de",
+      "passageChars": 189,
+      "lengthClass": "long",
+      "similarity": 0.6966
+    },
+    {
+      "id": "hold-unr-chat-german-03",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "de",
+      "passageChars": 191,
+      "lengthClass": "long",
+      "similarity": 0.7374
+    },
+    {
+      "id": "hold-unr-document-german-03",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "de",
+      "passageChars": 183,
+      "lengthClass": "long",
+      "similarity": 0.7544
+    },
+    {
+      "id": "hold-unr-chat-dutch-01",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "nl",
+      "passageChars": 40,
+      "lengthClass": "short",
+      "similarity": 0.7279
+    },
+    {
+      "id": "hold-unr-document-dutch-01",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "nl",
+      "passageChars": 41,
+      "lengthClass": "short",
+      "similarity": 0.7611
+    },
+    {
+      "id": "hold-unr-chat-dutch-02",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "nl",
+      "passageChars": 152,
+      "lengthClass": "long",
+      "similarity": 0.7351
+    },
+    {
+      "id": "hold-unr-document-dutch-02",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "nl",
+      "passageChars": 183,
+      "lengthClass": "long",
+      "similarity": 0.7041
+    },
+    {
+      "id": "hold-unr-chat-dutch-03",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "nl",
+      "passageChars": 147,
+      "lengthClass": "long",
+      "similarity": 0.7466
+    },
+    {
+      "id": "hold-unr-document-dutch-03",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "nl",
+      "passageChars": 188,
+      "lengthClass": "long",
+      "similarity": 0.7299
+    },
+    {
+      "id": "hold-unr-chat-spanish-01",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "es",
+      "passageChars": 38,
+      "lengthClass": "short",
+      "similarity": 0.7473
+    },
+    {
+      "id": "hold-unr-document-spanish-01",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "es",
+      "passageChars": 41,
+      "lengthClass": "short",
+      "similarity": 0.724
+    },
+    {
+      "id": "hold-unr-chat-spanish-02",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "es",
+      "passageChars": 184,
+      "lengthClass": "long",
+      "similarity": 0.7295
+    },
+    {
+      "id": "hold-unr-document-spanish-02",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "es",
+      "passageChars": 216,
+      "lengthClass": "long",
+      "similarity": 0.7409
+    },
+    {
+      "id": "hold-unr-chat-spanish-03",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "es",
+      "passageChars": 642,
+      "lengthClass": "long",
+      "similarity": 0.7174
+    },
+    {
+      "id": "hold-unr-document-spanish-03",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "es",
+      "passageChars": 206,
+      "lengthClass": "long",
+      "similarity": 0.7602
+    },
+    {
+      "id": "hold-unr-chat-italian-01",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "it",
+      "passageChars": 43,
+      "lengthClass": "short",
+      "similarity": 0.7308
+    },
+    {
+      "id": "hold-unr-document-italian-01",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "it",
+      "passageChars": 36,
+      "lengthClass": "short",
+      "similarity": 0.7343
+    },
+    {
+      "id": "hold-unr-chat-italian-02",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "it",
+      "passageChars": 189,
+      "lengthClass": "long",
+      "similarity": 0.7434
+    },
+    {
+      "id": "hold-unr-document-italian-02",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "it",
+      "passageChars": 184,
+      "lengthClass": "long",
+      "similarity": 0.7599
+    },
+    {
+      "id": "hold-unr-chat-italian-03",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "it",
+      "passageChars": 156,
+      "lengthClass": "long",
+      "similarity": 0.7319
+    },
+    {
+      "id": "hold-unr-document-italian-03",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "it",
+      "passageChars": 219,
+      "lengthClass": "long",
+      "similarity": 0.7553
+    },
+    {
+      "id": "hold-unr-chat-chinese-01",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "zh",
+      "passageChars": 15,
+      "lengthClass": "short",
+      "similarity": 0.7713
+    },
+    {
+      "id": "hold-unr-document-chinese-01",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "zh",
+      "passageChars": 11,
+      "lengthClass": "short",
+      "similarity": 0.7964
+    },
+    {
+      "id": "hold-unr-chat-chinese-02",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "zh",
+      "passageChars": 57,
+      "lengthClass": "long",
+      "similarity": 0.7865
+    },
+    {
+      "id": "hold-unr-document-chinese-02",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "zh",
+      "passageChars": 58,
+      "lengthClass": "long",
+      "similarity": 0.7829
+    },
+    {
+      "id": "hold-unr-chat-chinese-03",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "zh",
+      "passageChars": 49,
+      "lengthClass": "long",
+      "similarity": 0.8232
+    },
+    {
+      "id": "hold-unr-document-chinese-03",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "zh",
+      "passageChars": 41,
+      "lengthClass": "long",
+      "similarity": 0.7938
+    },
+    {
+      "id": "hold-unr-chat-japanese-01",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "ja",
+      "passageChars": 16,
+      "lengthClass": "short",
+      "similarity": 0.7615
+    },
+    {
+      "id": "hold-unr-document-japanese-01",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "ja",
+      "passageChars": 19,
+      "lengthClass": "short",
+      "similarity": 0.7796
+    },
+    {
+      "id": "hold-unr-chat-japanese-02",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "ja",
+      "passageChars": 66,
+      "lengthClass": "long",
+      "similarity": 0.7509
+    },
+    {
+      "id": "hold-unr-document-japanese-02",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "ja",
+      "passageChars": 60,
+      "lengthClass": "long",
+      "similarity": 0.7406
+    },
+    {
+      "id": "hold-unr-chat-japanese-03",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "ja",
+      "passageChars": 51,
+      "lengthClass": "long",
+      "similarity": 0.7803
+    },
+    {
+      "id": "hold-unr-document-japanese-03",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "ja",
+      "passageChars": 183,
+      "lengthClass": "long",
+      "similarity": 0.7245
+    },
+    {
+      "id": "hold-unr-chat-portuguese-01",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "pt",
+      "passageChars": 42,
+      "lengthClass": "short",
+      "similarity": 0.785
+    },
+    {
+      "id": "hold-unr-document-portuguese-01",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "pt",
+      "passageChars": 40,
+      "lengthClass": "short",
+      "similarity": 0.8013
+    },
+    {
+      "id": "hold-unr-chat-portuguese-02",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "pt",
+      "passageChars": 160,
+      "lengthClass": "long",
+      "similarity": 0.7724
+    },
+    {
+      "id": "hold-unr-document-portuguese-02",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "pt",
+      "passageChars": 203,
+      "lengthClass": "long",
+      "similarity": 0.78
+    },
+    {
+      "id": "hold-unr-chat-portuguese-03",
+      "label": "irrelevant",
+      "kind": "chat",
+      "language": "other",
+      "lang": "pt",
+      "passageChars": 161,
+      "lengthClass": "long",
+      "similarity": 0.7657
+    },
+    {
+      "id": "hold-unr-document-portuguese-03",
+      "label": "irrelevant",
+      "kind": "document",
+      "language": "other",
+      "lang": "pt",
+      "passageChars": 191,
+      "lengthClass": "long",
+      "similarity": 0.7703
+    }
+  ],
+  "result": {
+    "relevant": {
+      "pass": 26,
+      "total": 27,
+      "failing": [
+        "hold-rel-chat-french-02"
+      ]
+    },
+    "unrelated": {
+      "leak": 1,
+      "total": 54,
+      "leaking": [
+        "hold-unr-chat-chinese-03"
+      ]
+    },
+    "verdict": "SHIP"
+  },
+  "perCategory": {
+    "CJK": {
+      "relevantPass": 6,
+      "relevantTotal": 6,
+      "unrelatedLeak": 1,
+      "unrelatedTotal": 12
+    },
+    "short": {
+      "relevantPass": 8,
+      "relevantTotal": 9,
+      "unrelatedLeak": 0,
+      "unrelatedTotal": 18
+    },
+    "non-CJK": {
+      "relevantPass": 20,
+      "relevantTotal": 21,
+      "unrelatedLeak": 0,
+      "unrelatedTotal": 42
+    },
+    "long": {
+      "relevantPass": 18,
+      "relevantTotal": 18,
+      "unrelatedLeak": 1,
+      "unrelatedTotal": 36
+    }
+  },
+  "knownLimit": "Short Chinese and Japanese texts score high with e5: the option A STOP pair (unr-chat-zh-01) was Chinese, and the one held-out leak (hold-unr-chat-chinese-03, 49 characters) is Chinese, 'long' only by the 30-character class above. A relative margin (option D, ranking-based) is a 206 candidate.",
+  "date": "2026-12-07"
+}

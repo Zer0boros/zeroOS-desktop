@@ -1,0 +1,20 @@
+ObjC.import('Foundation');
+ObjC.import('PDFKit');
+// Page numbers come from PDFKit page objects, never from parsed marker strings.
+function run(argv) {
+  var document = $.PDFDocument.alloc.initWithURL($.NSURL.fileURLWithPath(argv[0]));
+  if (!document) throw new Error('PDFKit could not open the PDF');
+  if (document.isEncrypted || document.isLocked) throw new Error('Encrypted PDFs are not supported');
+  var pages = Number(document.pageCount), chars = 0, meaningful = false, units = [];
+  if (pages > 128) throw new Error('PDF exceeds 128 pages');
+  for (var i = 0; i < pages; i++) {
+    var page = document.pageAtIndex(i), value = page ? page.string : null;
+    var text = value ? ObjC.unwrap(value) : '';
+    chars += text.length;
+    if (chars > 65536) throw new Error('PDF extraction exceeds its character limit');
+    if (text.trim()) meaningful = true;
+    units.push({number: i + 1, text: text});
+  }
+  if (!meaningful) throw new Error('PDF has no extractable text; OCR is not supported');
+  return JSON.stringify({kind:'pdf',version:1,units:units});
+}

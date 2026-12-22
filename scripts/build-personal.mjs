@@ -1,0 +1,176 @@
+import './offline-build-preload.mjs';
+import process from 'node:process';
+/** Isolated Personal bundle: no host UI entry or local-history store. */
+import {build} from 'esbuild';
+import {build as buildStyles} from 'vite';
+import tailwindcss from '@tailwindcss/vite';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const out=process.argv[2];if(!out||!path.isAbsolute(out))throw Error('Explicit absolute output directory required.');
+await fs.mkdir(out,{recursive:true});
+const result=await build({absWorkingDir:root,entryPoints:['personal/main.ts'],outfile:path.join(out,'personal.js'),bundle:true,format:'esm',platform:'browser',target:['safari17','chrome120'],metafile:true,preserveSymlinks:true,define:{'process.env.NODE_ENV':'"production"'}});
+const allowed = new Set([
+  'personal/main.ts',
+  'personal/ui/appearancePreferences.ts',
+  'src/lib/zeroos/chatTitle.ts',
+  'src/lib/zeroos/chatListPresentation.ts',
+  'src/lib/zeroos/appearance.ts',
+  'src/components/zeroos/presentation/Appearance.tsx',
+  'src/components/zeroos/presentation/CopyAnswer.tsx',
+  'src/components/zeroos/presentation/GeneratedImage.tsx',
+  'src/components/zeroos/presentation/useChatTailScroll.ts',
+  'src/components/zeroos/useChatReducedMotion.ts',
+  'personal/ui/sharedPresentation.tsx',
+  'personal/ui/personalRecovery.tsx',
+  'personal/ui/personalSystem.tsx',
+  'personal/ui/systemMonitor.ts',
+  'src/lib/zeroos/recoveryPresentation.ts',
+  'personal/ui/personalLibrary.tsx',
+  'personal/ui/personalMemory.tsx',
+  'personal/ui/personalImagine.tsx',
+  'personal/ui/personalImagineClient.ts',
+  'personal/ui/conversationRow.tsx',
+  'shared/contracts/personalImagine.ts',
+  'personal/ui/personalBioVault.tsx',
+  'personal/ui/usePersonalTool.ts',
+  'shared/contracts/personalBioVault.ts',
+  'shared/contracts/personalMemory.ts',
+  'shared/contracts/personalToolRoute.ts',
+  'shared/contracts/personalLibrary.ts',
+  'src/components/zeroos/presentation/Shell.tsx',
+  'src/components/zeroos/presentation/Chat.tsx',
+  'src/components/zeroos/presentation/composerLayout.ts',
+  'src/components/zeroos/Mark.tsx',
+  'src/components/zeroos/primitives.tsx',
+  'src/components/zeroos/MarkdownMessage.tsx',
+  'src/components/zeroos/CopyText.tsx',
+  'src/components/zeroos/OwnerStopControl.tsx',
+  'src/components/ui/button.tsx',
+  'src/components/ui/textarea.tsx',
+  'src/components/ui/badge.tsx',
+  'src/lib/utils.ts',
+  'shared/contracts/personalManagement.ts',
+  'src/lib/zeroos/personalUsersAccessApi.ts',
+  'src/lib/zeroos/personalUsersAccessView.ts',
+  'src/lib/zeroos/usersAccessIcons.ts',
+  'client/personalClient.ts',
+  'shared/contracts/identityProof.ts',
+  'shared/contracts/personalEnrollment.ts',
+  'shared/contracts/clientDevice.ts',
+  'shared/contracts/personalReply.ts',
+  'shared/contracts/personalSession.ts',
+  'shared/contracts/promptFilterFeedback.ts',
+  'shared/contracts/privateConnection.ts',
+  'shared/contracts/associatedDomains.ts',
+  'shared/contracts/registeredPrincipals.ts',
+  'src/lib/zeroos/product05ChatState.ts',
+  'personal/ui/accessViews.ts',
+  'personal/ui/capabilityView.ts',
+  'personal/ui/phoneLayout.ts',
+  'personal/ui/phoneShell.ts',
+  'personal/ui/approvalWait.ts',
+  'src/zer0/design/shellNav.ts',
+  'personal/ui/sharedKnowledge.ts',
+  'shared/contracts/enrollmentStatus.ts',
+  'src/components/ui/dialog.tsx',
+  'src/components/ui/dropdown-menu.tsx',
+  'src/components/ui/input.tsx',
+  'src/components/ui/protected-presentation.tsx',
+  'src/components/zeroos/biovault/Body.tsx',
+  'src/components/zeroos/biovault/BodyTab.tsx',
+  'src/components/zeroos/biovault/Charts.tsx',
+  'src/components/zeroos/biovault/bodyMath.ts',
+  'src/components/zeroos/presentation/Memory.tsx',
+  'src/components/zeroos/presentation/Library.tsx',
+  'src/lib/zeroos/libraryPresentation.ts',
+]);
+const packages = new Set([
+  'react',
+  'react-dom',
+  'scheduler',
+  'lucide-react',
+  '@radix-ui/react-slot',
+  '@radix-ui/react-compose-refs',
+  'class-variance-authority',
+  'clsx',
+  'tailwind-merge',
+  '@babel/runtime',
+  '@radix-ui/primitive',
+  '@radix-ui/react-context',
+  '@radix-ui/react-dialog',
+  '@floating-ui/core',
+  '@floating-ui/dom',
+  '@floating-ui/react-dom',
+  '@floating-ui/utils',
+  '@radix-ui/react-arrow',
+  '@radix-ui/react-collection',
+  '@radix-ui/react-direction',
+  '@radix-ui/react-dropdown-menu',
+  '@radix-ui/react-menu',
+  '@radix-ui/react-popper',
+  '@radix-ui/react-roving-focus',
+  '@radix-ui/react-use-is-hydrated',
+  '@radix-ui/react-use-size',
+
+  '@radix-ui/react-dismissable-layer',
+  '@radix-ui/react-focus-guards',
+  '@radix-ui/react-focus-scope',
+  '@radix-ui/react-id',
+  '@radix-ui/react-portal',
+  '@radix-ui/react-presence',
+  '@radix-ui/react-primitive',
+  '@radix-ui/react-use-callback-ref',
+  '@radix-ui/react-use-controllable-state',
+  '@radix-ui/react-use-effect-event',
+  '@radix-ui/react-use-layout-effect',
+  'aria-hidden',
+  'd3-array',
+  'd3-color',
+  'd3-format',
+  'd3-interpolate',
+  'd3-path',
+  'd3-scale',
+  'd3-shape',
+  'd3-time',
+  'd3-time-format',
+  'decimal.js-light',
+  'detect-node-es',
+  'dom-helpers',
+  'eventemitter3',
+  'fast-equals',
+  'get-nonce',
+  'internmap',
+  'lodash',
+  'prop-types',
+  'react-is',
+  'react-remove-scroll',
+  'react-remove-scroll-bar',
+  'react-smooth',
+  'react-style-singleton',
+  'react-transition-group',
+  'recharts',
+  'recharts-scale',
+  'tiny-invariant',
+  'tslib',
+  'use-callback-ref',
+  'use-sidecar',
+  'victory-vendor',
+]);
+function isAllowedPackageInput(input) {
+ const prefix = 'node_modules/';
+ if (!input.startsWith(prefix)) return false;
+ return input.slice(prefix.length).split('/node_modules/').every(entry => {
+  const [name, scopedName] = entry.split('/');
+  return packages.has(name.startsWith('@') ? name + '/' + scopedName : name);
+ });
+}
+const unexpected=Object.keys(result.metafile.inputs).filter(input=>!allowed.has(input)&&!isAllowedPackageInput(input));
+if(unexpected.length)throw Error('Unexpected Personal browser dependency: '+unexpected.slice(0,8).join(', '));
+if(Object.values(result.metafile.inputs).some(v=>v.imports.some(i=>i.external)))throw Error('External Personal import refused.');
+await fs.copyFile(path.join(root,'personal/index.html'),path.join(out,'index.html'));
+// Compile the actual current zeroOS CSS through the same installed Tailwind/Vite pipeline. No host JS entry.
+// Inline PostCSS options keep config discovery inside this authenticated build.
+await buildStyles({css:{postcss:{plugins:[]}},configFile:false,envFile:false,root,publicDir:false,logLevel:'error',plugins:[tailwindcss()],build:{outDir:out,emptyOutDir:false,cssCodeSplit:true,rollupOptions:{input:path.join(root,'personal/shared.css'),output:{assetFileNames:'personal.[ext]'}}}});
+await fs.writeFile(path.join(out,'metafile.json'),JSON.stringify(result.metafile,null,2));

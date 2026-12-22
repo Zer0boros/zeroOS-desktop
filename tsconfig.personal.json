@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.json","include":["personal/**/*.ts","personal/**/*.tsx","client/personalClient.ts","shared/contracts/identityProof.ts"]}

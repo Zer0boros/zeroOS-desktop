@@ -1,0 +1,6 @@
+# zeroOS MLX runtime pins (Owner GO 2026-11-19 via Coord)
+# Install into ~/ZeroOS/runtime/mlx (or data/runtime/mlx) with that venv's pip.
+# Python >= 3.11 required by mlx-lm 0.32.x (product qualified on 3.12).
+mlx==0.32.4
+mlx-lm==0.32.2
+transformers>=5.7

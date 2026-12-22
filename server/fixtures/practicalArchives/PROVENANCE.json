@@ -1,0 +1,174 @@
+[
+  {
+    "file": "test_read_format_rar_windows.rar",
+    "bytes": 814,
+    "sha256": "8d689455e9ecd92c19426604e2360b5ef8eb023890fe46aabbe2864260b70fc9",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_rar_windows.rar.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "test_read_format_rar_unicode.rar",
+    "bytes": 666,
+    "sha256": "3dc3d2a8f3f6cbfeeb6f45b3bb09fa7b2bf4b52e10e80df29217fdeaa9dbda45",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_rar_unicode.rar.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "test_read_format_rar5_stored.rar",
+    "bytes": 109,
+    "sha256": "35d75e315d164d2e329afc28f7d844f013271b4fcffd4ddd78efcdd114a383a7",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_rar5_stored.rar.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "test_read_format_rar5_compressed.rar",
+    "bytes": 436,
+    "sha256": "68f9d7e2662cd5bc5607ba9c6bf1edbf121cf3b08011a7d8643091791750a7c8",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_rar5_compressed.rar.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "test_read_format_rar5_solid.rar",
+    "bytes": 1050,
+    "sha256": "1149dda288494ab6c954d0e3f2a8831318aaf9c69e7da741729bb0c681f924b5",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_rar5_solid.rar.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "test_read_format_rar5_unicode.rar",
+    "bytes": 269,
+    "sha256": "062c77fb1d47efbd5a468609a9c283ecb0b4cae43b0f6778935c41a975cedee9",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_rar5_unicode.rar.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "test_read_format_rar4_encrypted.rar",
+    "bytes": 311,
+    "sha256": "c30dc6d10e59aaab1c863afa469d188c644a22d67d6e50ac7ca887e520f5fc8b",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_rar4_encrypted.rar.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "test_read_format_rar5_encrypted.rar",
+    "bytes": 391,
+    "sha256": "72b69a1d5f5757511e683a9207166c60e91ce0846ae446b8b332b085f9e0ba48",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_rar5_encrypted.rar.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "test_read_format_rar5_symlink.rar",
+    "bytes": 190,
+    "sha256": "a7336968564786ea5ff106fff2f6ef8dfd8ad5ecca86fbd1db3d63ba42bcd29a",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_rar5_symlink.rar.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "test_read_format_rar5_hardlink.rar",
+    "bytes": 122,
+    "sha256": "2a0494afad63dcf7a5522afd593bde0cb42f53744888397febf112c00853f3d0",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_rar5_hardlink.rar.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "test_rar_multivolume_single_file.part1.rar",
+    "bytes": 7000,
+    "sha256": "54769cdaa6aeac494b9ba580804598369ba240f61550620434e08350e4428ec2",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_rar_multivolume_single_file.part1.rar.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "test_read_format_rar5_multiarchive.part01.rar",
+    "bytes": 15360,
+    "sha256": "2f3894dc4b8a1bba90830ef1f89f457b0295b6f9030c70febd57283721bc2ce3",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_rar5_multiarchive.part01.rar.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "test_read_format_zip_zip64a.zip",
+    "bytes": 152,
+    "sha256": "115537400997d484f51a1c923154ec88fe96661c1127a90ea1674956033ad05f",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_zip_zip64a.zip.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "test_read_format_zip_7z_deflate.zip",
+    "bytes": 16075,
+    "sha256": "a4746189decd455d8d83e9148d632ecdbf2d60cdbec992524eda5d4bb636369e",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_zip_7z_deflate.zip.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "test_read_format_zip_winzip_aes256.zip",
+    "bytes": 2829,
+    "sha256": "447342e5b3b20d05d087e3bc3b89727879fb74734cd84556abc6c5126528dd9e",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_zip_winzip_aes256.zip.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  },
+  {
+    "file": "common-32.zip",
+    "bytes": 4182,
+    "sha256": "6761e4de5bbd9c5cc8a1943eaf6f202b6554117c56078e32eab598f1a7b25553",
+    "producer": "Python stdlib zipfile, standard Windows-compatible ZIP, deterministic timestamp; generated synthetic inputs, no owner data"
+  },
+  {
+    "file": "common-33.zip",
+    "bytes": 4312,
+    "sha256": "9bf7090c570b0a5a1fdfa0e3d5e849bbaa8931f6b73d9a4deec1864aca2954db",
+    "producer": "Python stdlib zipfile, standard Windows-compatible ZIP, deterministic timestamp; generated synthetic inputs, no owner data"
+  },
+  {
+    "file": "common-74.zip",
+    "bytes": 9642,
+    "sha256": "751cd253296a3e6f2c70d577eb8e08cb102c116e704825e48b5b39c2e8f144c4",
+    "producer": "Python stdlib zipfile, standard Windows-compatible ZIP, deterministic timestamp; generated synthetic inputs, no owner data"
+  },
+  {
+    "file": "common-75.zip",
+    "bytes": 9772,
+    "sha256": "3961ad35f0253c975cc3841c638a31cead9b9b42cb50b1f211b5af01ce916f21",
+    "producer": "Python stdlib zipfile, standard Windows-compatible ZIP, deterministic timestamp; generated synthetic inputs, no owner data"
+  },
+  {
+    "file": "common-256.zip",
+    "bytes": 33302,
+    "sha256": "f67467939455fd33590a2627807f081d278ab926da11efc82cec939eab4936cc",
+    "producer": "Python stdlib zipfile, standard Windows-compatible ZIP, deterministic timestamp; generated synthetic inputs, no owner data"
+  },
+  {
+    "file": "common-1000.zip",
+    "bytes": 130022,
+    "sha256": "b9bf1683412eb3a75a15791354b6c2747d1ca8fae8cc5e4dc2af5b58793838ed",
+    "producer": "Python stdlib zipfile, standard Windows-compatible ZIP, deterministic timestamp; generated synthetic inputs, no owner data"
+  },
+  {
+    "file": "common-1001.zip",
+    "bytes": 130152,
+    "sha256": "c4854efd220f30bc83c414c77414e8a6dba6e5c2b24308e1c96128759c34ed7b",
+    "producer": "Python stdlib zipfile, standard Windows-compatible ZIP, deterministic timestamp; generated synthetic inputs, no owner data"
+  },
+  {
+    "file": "regular.zip",
+    "bytes": 141,
+    "sha256": "690687757d12cc0a744a50ff7963cfe4829d087374a137656bdbb8109fa5a653",
+    "producer": "synthetic controlled Unix-mode ZIP pair preserved from previous S43 STOP type-boundary evidence; identical payload and name"
+  },
+  {
+    "file": "fifo.zip",
+    "bytes": 141,
+    "sha256": "d47e7a03512a2033c11c1dd7a0733825f5249c4ffc4891e1722507a5a0acdd0c",
+    "producer": "synthetic controlled Unix-mode ZIP pair preserved from previous S43 STOP type-boundary evidence; identical payload and name"
+  },
+  {
+    "file": "owner-class-74.zip",
+    "bytes": 136661,
+    "sha256": "edf0d1bf4e4ca57b048eb669aabf1a3f4d965ee9e8726426a577a67ab89a8032",
+    "producer": "deterministic synthetic Python zipfile, 74 entries, exactly 136661 bytes; two TXT and 72 unsupported PNG; no owner data"
+  },
+  {
+    "file": "test_read_format_rar_compress_normal.rar",
+    "bytes": 14617,
+    "sha256": "7d32e2ef511d0ade372345440838165df828197eff4d7816880dafde690cce03",
+    "upstream": "https://github.com/libarchive/libarchive/blob/v3.8.9/libarchive/test/test_read_format_rar_compress_normal.rar.uu",
+    "sourceArchiveSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde"
+  }
+]

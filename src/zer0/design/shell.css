@@ -1,0 +1,28 @@
+/* zeroOS shell design source (RB3 B1, A 19:50): ONE framework-free definition of the shell's sidebar and top bar,
+   shared by the Mac React shell (src/zer0/styles.css imports it) and the phone/tablet Personal bundle
+   (scripts/build-personal.mjs prepends it, after src/theme/room-tokens.css, to personal-dist/personal.css).
+   Colours come only from the shared room tokens (--zero-theme-*). Custom properties only: no selectors that style
+   anything, so neither app changes unless it reads a --zs-* value. No inline styles anywhere (phone CSP style-src 'self').
+   Responsive rule used by both apps: below --zs-wide the sidebar is an overlay drawer; at or above it, a fixed column. */
+:root {
+  --zs-wide: 768px;
+  --zs-topbar-h: 56px;
+  --zs-nav-w: 224px;
+  --zs-font: 14px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --zs-brand-size: 17px;
+  --zs-brand-track: .045em;
+  --zs-nav-pad: 24px 12px 12px;
+  --zs-nav-gap: 4px;
+  --zs-row-h: 40px;
+  --zs-row-pad: 8px 12px;
+  --zs-row-radius: 8px;
+  --zs-border: var(--zero-theme-border-strong);
+  --zs-ink: var(--zero-theme-fg);
+  --zs-ink-2: color-mix(in srgb, var(--zero-theme-muted) 80%, var(--zero-theme-fg));
+  --zs-accent-ink: color-mix(in srgb, var(--zero-theme-accent) 65%, var(--zero-theme-fg));
+  --zs-topbar-bg: linear-gradient(120deg, color-mix(in srgb, var(--zero-theme-elevated) 44%, transparent), color-mix(in srgb, var(--zero-theme-surface) 25%, transparent));
+  --zs-nav-bg: radial-gradient(ellipse 95% 26% at 50% 0%, var(--zero-theme-skin-dim), transparent 78%), linear-gradient(180deg, var(--zero-theme-surface), var(--zero-theme-bg) 45%);
+  --zs-row-hover: var(--zero-theme-elevated);
+  --zs-row-active: color-mix(in srgb, var(--zero-theme-accent) 6%, transparent);
+  --zs-row-active-edge: inset 2px 0 0 color-mix(in srgb, var(--zero-theme-accent) 65%, var(--zero-theme-fg));
+}

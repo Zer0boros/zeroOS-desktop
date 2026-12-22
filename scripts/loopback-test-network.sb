@@ -1,0 +1,9 @@
+(version 1)
+(allow default)
+(deny network*)
+(allow network-bind (local ip "localhost:*"))
+(allow network-inbound (local ip "localhost:*"))
+(allow network-outbound (remote ip "localhost:*"))
+; Native fixtures also communicate through private temporary Unix sockets.
+(allow network-bind network-inbound (local unix-socket (subpath "/private/tmp")))
+(allow network-outbound (remote unix-socket (subpath "/private/tmp")))

@@ -1,0 +1,8 @@
+{
+  "version": "3.8.9",
+  "sourceUrl": "https://github.com/libarchive/libarchive/releases/download/v3.8.9/libarchive-3.8.9.tar.xz",
+  "sourceSha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde",
+  "architecture": "arm64",
+  "helperSha256": "207633de3aeaace836073ccb40094f2a3aca3e67dc04352508c7817b28b3043a",
+  "librarySha256": "ddc0007bff66a7ca9062aa927be2d67723c69a7f980793cc540860b72313b570"
+}

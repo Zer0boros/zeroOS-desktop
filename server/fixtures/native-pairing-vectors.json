@@ -1,0 +1,14 @@
+{
+  "generator" : "native\/zer0\/tests\/PairingKeyTests.swift (CryptoKit P256, rawRepresentation)",
+  "publicKey" : "BNRy93wiyvKmd6swGnWPVI73I46iRp5z47ftQIfdUhWFOa87PlmYL6Cau7ENC-SZLuS32U9o6eiKF-5kwI2VewI",
+  "vectors" : [
+    {
+      "message" : "[\"zeroos-register-v1\",\"RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR\",\"BNRy93wiyvKmd6swGnWPVI73I46iRp5z47ftQIfdUhWFOa87PlmYL6Cau7ENC-SZLuS32U9o6eiKF-5kwI2VewI\"]",
+      "signature" : "48_zBCisiA3wGyao34EonpcOjuNnwdwWAWuFBXU-ZEwIy7H-kniHf28nSr6NvcrUkkUIxgdQQgo1KeNR_j0C5Q"
+    },
+    {
+      "message" : "[\"zeroos-request-v1\",\"s_mnopqrstuvwx\",\"GET\",\"http:\/\/127.0.0.1:8787\/identity\/context?scope=content\",1793000000000,\"AAAAAAAAAAAAAAAAAAAAAA\",\"\",\"\",\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"]",
+      "signature" : "3GJQv33_yAzjs713mVaHBuObg--09_M5ikldk3IgCuvIQ0eJTX93b2dsSpgf9_o88Jjwg33mqLdlhOsZ_YUHbQ"
+    }
+  ]
+}

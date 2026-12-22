@@ -1,0 +1,33 @@
+(version 1)
+(deny default)
+; Use the inherited pipes and exact bound IPv4 loopback listener.
+(allow network-inbound (require-all (local ip "localhost:*") (remote ip "localhost:*")))
+(deny network-outbound)
+(deny process-fork)
+(allow signal (target self))
+(allow process-exec (literal (param "OMLX_INTERPRETER")))
+
+; Allow the operating system loader and libraries, and the verified app's
+; Python and model engine. State, model and helper source have no executable maps.
+(allow file-read* file-map-executable
+    (subpath "/System/Library")
+    (subpath "/usr/lib")
+    (subpath (param "OMLX_RESOURCES")))
+; Darwin's interpreter startup reads the root directory entry itself.
+(allow file-read-data (literal "/"))
+(allow file-read*
+    (literal "/dev/null")
+    (literal "/dev/random")
+    (literal "/dev/urandom")
+    (subpath (param "OMLX_SERVICE"))
+    (subpath (param "OMLX_MODEL")))
+(allow file-read* file-write* (subpath (param "OMLX_STATE")))
+
+; MLX uses system memory, the Metal compiler and the GPU device.
+(allow sysctl-read)
+(allow mach-lookup (global-name "com.apple.MTLCompilerService"))
+(allow iokit-open
+    (iokit-user-client-class "AGXDeviceUserClient")
+    (iokit-user-client-class "IOGPUDeviceUserClient")
+    (iokit-user-client-class "IOSurfaceRootUserClient"))
+; The bootstrap appends exact, escaped metadata-ancestor and blob literals.

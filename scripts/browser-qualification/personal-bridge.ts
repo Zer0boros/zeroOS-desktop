@@ -1,0 +1,12 @@
+import {LEGACY_PRIVATE_ORIGIN} from '../../shared/contracts/privateConnection.js';
+/** Fixture-only transport/passkey bridge. Real browser key/IDB and shipped Personal UI remain in use.
+ * HTTP cookies stay in the disposable Node fixture: this is NOT TLS/cookie/native-passkey qualification. */
+import {browserIdentity,decode,base64url} from '../../client/personalClient';
+const networkFetch=globalThis.fetch.bind(globalThis),base=location.origin;
+const post=async(path:string,value:unknown)=>{const r=await networkFetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)});return r.json();};
+globalThis.fetch=async(input,init={})=>{const url=String(input);if(!url.startsWith('https://zeroos.home.arpa:8443/'))throw Error('Fixture blocks external destination');const r=await post('/__relay',{url,method:init.method??'GET',headers:Object.fromEntries(new Headers(init.headers).entries()),body:init.body??''});if(r.transportError)throw Error('Synthetic transport unavailable');return new Response(r.text,{status:r.status,headers:{'Content-Type':'application/json'}});};
+const credential=async(kind:string,options:CredentialRequestOptions)=>{const pk=options.publicKey!;const r=await post('/__auth',{kind,challenge:base64url(pk.challenge as ArrayBuffer)});const buffer=(value:string)=>decode(value).buffer;return {id:r.id,rawId:buffer(r.rawId),type:'public-key',getClientExtensionResults:()=>({}),response:{clientDataJSON:buffer(r.response.clientDataJSON),authenticatorData:buffer(r.response.authenticatorData),signature:buffer(r.response.signature),userHandle:buffer(r.response.userHandle)}};};
+Object.defineProperty(navigator,'credentials',{configurable:true,value:{get:(options:CredentialRequestOptions)=>credential('get',options),create:()=>{throw Error('Enrollment not part of this synthetic browser ceremony');}}});
+const identity=await browserIdentity(LEGACY_PRIVATE_ORIGIN);const config=await(await networkFetch(base+'/__config')).json();await identity.saveCredential(config.credentialId);
+Object.assign(window,{__browserFixture:{async keyInfo(){const id=await browserIdentity(LEGACY_PRIVATE_ORIGIN);let privateExportRefused=false;try{await crypto.subtle.exportKey('jwk',id.key.privateKey);}catch{privateExportRefused=true;}return {extractable:id.key.privateKey.extractable,privateExportRefused,publicKey:base64url(await crypto.subtle.exportKey('raw',id.key.publicKey)),resume:await id.readResume()};}}});
+await import('../../personal/main');

@@ -1,0 +1,179 @@
+{
+  "fixture": "SYNTHETIC PUBLIC TEST MATERIAL. Never use these keys or identifiers at runtime.",
+  "version": 1,
+  "provenance": "Independent fixture construction using node:crypto; production codecs are not imported.",
+  "passphrases": [
+    {
+      "hex": "00000000000000000000000000000000",
+      "text": "00000-00000-00000-00000-000000"
+    },
+    {
+      "hex": "000102030405060708090a0b0c0d0e0f",
+      "text": "00041-06105-0R3GG-28A1C-60T3GF"
+    },
+    {
+      "hex": "ffffffffffffffffffffffffffffffff",
+      "text": "7ZZZZ-ZZZZZ-ZZZZZ-ZZZZZ-ZZZZZZ"
+    }
+  ],
+  "invitation": {
+    "content": {
+      "v": 1,
+      "kind": "new-person",
+      "serverId": "srvaaaaaaaaaaaaaaaa",
+      "origin": "https://zeroos.home.arpa",
+      "caPin": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "authKey": "tskey-auth-SYNTHETIC-NOT-A-REAL-KEY",
+      "claim": "ERERERERERERERERERERERERERERERERERERERERERE",
+      "inviteId": "IiIiIiIiIiIiIiIiIiIiIg",
+      "claimUntil": 1800000300000,
+      "keyUntil": 1800000300000
+    },
+    "secretHex": "000102030405060708090a0b0c0d0e0f",
+    "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+    "saltHex": "101112131415161718191a1b1c1d1e1f",
+    "nonceHex": "202122232425262728292a2b",
+    "hkdfInfo": "zeroos-invite-v1",
+    "derivedKeyHex": "43fcd90a764737c87db58b61223f457be5eeb9921301cdc2ce6b973bacdb3d99",
+    "headerHex": "5a4f4901010100000000101112131415161718191a1b1c1d1e1f202122232425262728292a2b",
+    "plaintext": "{\"v\":1,\"kind\":\"new-person\",\"serverId\":\"srvaaaaaaaaaaaaaaaa\",\"origin\":\"https://zeroos.home.arpa\",\"caPin\":\"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"authKey\":\"tskey-auth-SYNTHETIC-NOT-A-REAL-KEY\",\"claim\":\"ERERERERERERERERERERERERERERERERERERERERERE\",\"inviteId\":\"IiIiIiIiIiIiIiIiIiIiIg\",\"claimUntil\":1800000300000,\"keyUntil\":1800000300000}",
+    "text": "zoi1.Wk9JAQEBAAAAABAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKisUh8Ivd-km9xMquuuBGmsveW8bZsbqxjl0uuD4R-u73dz_BdOBEQH6nUTqTES9GXcBf4gcEqTC8LJtBNlVuJ5uju30ZWa_fn02FzSRN5RXpWrPyZvP5L0PZjS_nbF9nBQX3eGBkY67vFWaxGEkJ9dEmV0KD24sjdzG8h7kKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOIqWKmfZs2ayYNZNarcOK3RUducQDMEX9sv1XcF98Sey0Hul2uwH5G8VeMpNwmTUoK8MO0P2BCdW9JOiG3Za18TMdB_7gI96Sk_7ID6RfLE4Oav7b9laKD_FAMUlhDcck_HwqAZQNV5575-z0Y_B0XcDievgLqdD-NXE_8usKrd-3GxYSNQHS98E3v2ifkf_wlHoK2raw91AZz5LrmOnCJ6ZwU0_pmizrm2QiP_vkdFSHzLnANKpOUdBDbjbLOs-De_1NRBDRwqWAN6bLcwFK3Q",
+    "ciphertextHex": "1487c22f77e926f7132abaeb811a6b2f796f1b66c6eac63974bae0f847ebbbdddcff05d3811101fa9d44ea4c44bd1977017f881c12a4c2f0b26d04d955b89e6e8eedf46566bf7e7d36173491379457a56acfc99bcfe4bd0f6634bf9db17d9c1417dde181918ebbbc559ac4612427d744995d0a0f6e2c8ddcc6f21ee42a09f66955214d9113667a685e81e6201cbb6763ea6b7724f2101d1ec080a3b6ccc33802f33b182e16f1ee42742d8a308b8090388a962a67d9b366b260d64d6ab70e2b745476e7100cc117f6cbf55dc17df127b2d07ba5daec07e46f1578ca4dc264d4a0af0c3b43f6042756f493a21b765ad7c4cc741ffb808f7a4a4ffb203e917cb13839abfb6fd95a283fc500c52584371c93f1f0a80650355e79ef9fb3d18fc1d1770389ebe02ea743f8d5c4ffcbac2ab77edc6c5848d4074bdf04defda27e47ffc251e82b6adac3dd40673e4bae63a7089e99c14d3fa668b3ae6d9088ffef91d1521f32e700d2a93947410db8db2ceb3e0d",
+    "tagHex": "eff5351043470a9600de9b2dcc052b74"
+  },
+  "negativeInvitations": [
+    {
+      "name": "wrong-passphrase",
+      "text": "zoi1.Wk9JAQEBAAAAABAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKisUh8Ivd-km9xMquuuBGmsveW8bZsbqxjl0uuD4R-u73dz_BdOBEQH6nUTqTES9GXcBf4gcEqTC8LJtBNlVuJ5uju30ZWa_fn02FzSRN5RXpWrPyZvP5L0PZjS_nbF9nBQX3eGBkY67vFWaxGEkJ9dEmV0KD24sjdzG8h7kKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOIqWKmfZs2ayYNZNarcOK3RUducQDMEX9sv1XcF98Sey0Hul2uwH5G8VeMpNwmTUoK8MO0P2BCdW9JOiG3Za18TMdB_7gI96Sk_7ID6RfLE4Oav7b9laKD_FAMUlhDcck_HwqAZQNV5575-z0Y_B0XcDievgLqdD-NXE_8usKrd-3GxYSNQHS98E3v2ifkf_wlHoK2raw91AZz5LrmOnCJ6ZwU0_pmizrm2QiP_vkdFSHzLnANKpOUdBDbjbLOs-De_1NRBDRwqWAN6bLcwFK3Q",
+      "passphrase": "7ZZZZ-ZZZZZ-ZZZZZ-ZZZZZ-ZZZZZZ",
+      "error": "inviteOpenFailed"
+    },
+    {
+      "name": "salt-bit",
+      "text": "zoi1.Wk9JAQEBAAAAAJAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKisUh8Ivd-km9xMquuuBGmsveW8bZsbqxjl0uuD4R-u73dz_BdOBEQH6nUTqTES9GXcBf4gcEqTC8LJtBNlVuJ5uju30ZWa_fn02FzSRN5RXpWrPyZvP5L0PZjS_nbF9nBQX3eGBkY67vFWaxGEkJ9dEmV0KD24sjdzG8h7kKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOIqWKmfZs2ayYNZNarcOK3RUducQDMEX9sv1XcF98Sey0Hul2uwH5G8VeMpNwmTUoK8MO0P2BCdW9JOiG3Za18TMdB_7gI96Sk_7ID6RfLE4Oav7b9laKD_FAMUlhDcck_HwqAZQNV5575-z0Y_B0XcDievgLqdD-NXE_8usKrd-3GxYSNQHS98E3v2ifkf_wlHoK2raw91AZz5LrmOnCJ6ZwU0_pmizrm2QiP_vkdFSHzLnANKpOUdBDbjbLOs-De_1NRBDRwqWAN6bLcwFK3Q",
+      "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+      "error": "inviteOpenFailed"
+    },
+    {
+      "name": "nonce-bit",
+      "text": "zoi1.Wk9JAQEBAAAAABAREhMUFRYXGBkaGxwdHh-gISIjJCUmJygpKisUh8Ivd-km9xMquuuBGmsveW8bZsbqxjl0uuD4R-u73dz_BdOBEQH6nUTqTES9GXcBf4gcEqTC8LJtBNlVuJ5uju30ZWa_fn02FzSRN5RXpWrPyZvP5L0PZjS_nbF9nBQX3eGBkY67vFWaxGEkJ9dEmV0KD24sjdzG8h7kKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOIqWKmfZs2ayYNZNarcOK3RUducQDMEX9sv1XcF98Sey0Hul2uwH5G8VeMpNwmTUoK8MO0P2BCdW9JOiG3Za18TMdB_7gI96Sk_7ID6RfLE4Oav7b9laKD_FAMUlhDcck_HwqAZQNV5575-z0Y_B0XcDievgLqdD-NXE_8usKrd-3GxYSNQHS98E3v2ifkf_wlHoK2raw91AZz5LrmOnCJ6ZwU0_pmizrm2QiP_vkdFSHzLnANKpOUdBDbjbLOs-De_1NRBDRwqWAN6bLcwFK3Q",
+      "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+      "error": "inviteOpenFailed"
+    },
+    {
+      "name": "ciphertext-bit",
+      "text": "zoi1.Wk9JAQEBAAAAABAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKiuUh8Ivd-km9xMquuuBGmsveW8bZsbqxjl0uuD4R-u73dz_BdOBEQH6nUTqTES9GXcBf4gcEqTC8LJtBNlVuJ5uju30ZWa_fn02FzSRN5RXpWrPyZvP5L0PZjS_nbF9nBQX3eGBkY67vFWaxGEkJ9dEmV0KD24sjdzG8h7kKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOIqWKmfZs2ayYNZNarcOK3RUducQDMEX9sv1XcF98Sey0Hul2uwH5G8VeMpNwmTUoK8MO0P2BCdW9JOiG3Za18TMdB_7gI96Sk_7ID6RfLE4Oav7b9laKD_FAMUlhDcck_HwqAZQNV5575-z0Y_B0XcDievgLqdD-NXE_8usKrd-3GxYSNQHS98E3v2ifkf_wlHoK2raw91AZz5LrmOnCJ6ZwU0_pmizrm2QiP_vkdFSHzLnANKpOUdBDbjbLOs-De_1NRBDRwqWAN6bLcwFK3Q",
+      "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+      "error": "inviteOpenFailed"
+    },
+    {
+      "name": "tag-bit",
+      "text": "zoi1.Wk9JAQEBAAAAABAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKisUh8Ivd-km9xMquuuBGmsveW8bZsbqxjl0uuD4R-u73dz_BdOBEQH6nUTqTES9GXcBf4gcEqTC8LJtBNlVuJ5uju30ZWa_fn02FzSRN5RXpWrPyZvP5L0PZjS_nbF9nBQX3eGBkY67vFWaxGEkJ9dEmV0KD24sjdzG8h7kKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOIqWKmfZs2ayYNZNarcOK3RUducQDMEX9sv1XcF98Sey0Hul2uwH5G8VeMpNwmTUoK8MO0P2BCdW9JOiG3Za18TMdB_7gI96Sk_7ID6RfLE4Oav7b9laKD_FAMUlhDcck_HwqAZQNV5575-z0Y_B0XcDievgLqdD-NXE_8usKrd-3GxYSNQHS98E3v2ifkf_wlHoK2raw91AZz5LrmOnCJ6ZwU0_pmizrm2QiP_vkdFSHzLnANKpOUdBDbjbLOs-De_1NRBDRwqWAN6bLcwFK_Q",
+      "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+      "error": "inviteOpenFailed"
+    },
+    {
+      "name": "version",
+      "text": "zoi1.Wk9JgQEBAAAAABAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKisUh8Ivd-km9xMquuuBGmsveW8bZsbqxjl0uuD4R-u73dz_BdOBEQH6nUTqTES9GXcBf4gcEqTC8LJtBNlVuJ5uju30ZWa_fn02FzSRN5RXpWrPyZvP5L0PZjS_nbF9nBQX3eGBkY67vFWaxGEkJ9dEmV0KD24sjdzG8h7kKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOIqWKmfZs2ayYNZNarcOK3RUducQDMEX9sv1XcF98Sey0Hul2uwH5G8VeMpNwmTUoK8MO0P2BCdW9JOiG3Za18TMdB_7gI96Sk_7ID6RfLE4Oav7b9laKD_FAMUlhDcck_HwqAZQNV5575-z0Y_B0XcDievgLqdD-NXE_8usKrd-3GxYSNQHS98E3v2ifkf_wlHoK2raw91AZz5LrmOnCJ6ZwU0_pmizrm2QiP_vkdFSHzLnANKpOUdBDbjbLOs-De_1NRBDRwqWAN6bLcwFK3Q",
+      "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+      "error": "inviteFormatUnsupported"
+    },
+    {
+      "name": "kdf",
+      "text": "zoi1.Wk9JAYEBAAAAABAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKisUh8Ivd-km9xMquuuBGmsveW8bZsbqxjl0uuD4R-u73dz_BdOBEQH6nUTqTES9GXcBf4gcEqTC8LJtBNlVuJ5uju30ZWa_fn02FzSRN5RXpWrPyZvP5L0PZjS_nbF9nBQX3eGBkY67vFWaxGEkJ9dEmV0KD24sjdzG8h7kKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOIqWKmfZs2ayYNZNarcOK3RUducQDMEX9sv1XcF98Sey0Hul2uwH5G8VeMpNwmTUoK8MO0P2BCdW9JOiG3Za18TMdB_7gI96Sk_7ID6RfLE4Oav7b9laKD_FAMUlhDcck_HwqAZQNV5575-z0Y_B0XcDievgLqdD-NXE_8usKrd-3GxYSNQHS98E3v2ifkf_wlHoK2raw91AZz5LrmOnCJ6ZwU0_pmizrm2QiP_vkdFSHzLnANKpOUdBDbjbLOs-De_1NRBDRwqWAN6bLcwFK3Q",
+      "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+      "error": "inviteFormatUnsupported"
+    },
+    {
+      "name": "aead",
+      "text": "zoi1.Wk9JAQGBAAAAABAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKisUh8Ivd-km9xMquuuBGmsveW8bZsbqxjl0uuD4R-u73dz_BdOBEQH6nUTqTES9GXcBf4gcEqTC8LJtBNlVuJ5uju30ZWa_fn02FzSRN5RXpWrPyZvP5L0PZjS_nbF9nBQX3eGBkY67vFWaxGEkJ9dEmV0KD24sjdzG8h7kKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOIqWKmfZs2ayYNZNarcOK3RUducQDMEX9sv1XcF98Sey0Hul2uwH5G8VeMpNwmTUoK8MO0P2BCdW9JOiG3Za18TMdB_7gI96Sk_7ID6RfLE4Oav7b9laKD_FAMUlhDcck_HwqAZQNV5575-z0Y_B0XcDievgLqdD-NXE_8usKrd-3GxYSNQHS98E3v2ifkf_wlHoK2raw91AZz5LrmOnCJ6ZwU0_pmizrm2QiP_vkdFSHzLnANKpOUdBDbjbLOs-De_1NRBDRwqWAN6bLcwFK3Q",
+      "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+      "error": "inviteFormatUnsupported"
+    },
+    {
+      "name": "iterations",
+      "text": "zoi1.Wk9JAQEBAAAAgBAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKisUh8Ivd-km9xMquuuBGmsveW8bZsbqxjl0uuD4R-u73dz_BdOBEQH6nUTqTES9GXcBf4gcEqTC8LJtBNlVuJ5uju30ZWa_fn02FzSRN5RXpWrPyZvP5L0PZjS_nbF9nBQX3eGBkY67vFWaxGEkJ9dEmV0KD24sjdzG8h7kKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOIqWKmfZs2ayYNZNarcOK3RUducQDMEX9sv1XcF98Sey0Hul2uwH5G8VeMpNwmTUoK8MO0P2BCdW9JOiG3Za18TMdB_7gI96Sk_7ID6RfLE4Oav7b9laKD_FAMUlhDcck_HwqAZQNV5575-z0Y_B0XcDievgLqdD-NXE_8usKrd-3GxYSNQHS98E3v2ifkf_wlHoK2raw91AZz5LrmOnCJ6ZwU0_pmizrm2QiP_vkdFSHzLnANKpOUdBDbjbLOs-De_1NRBDRwqWAN6bLcwFK3Q",
+      "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+      "error": "inviteFormatUnsupported"
+    },
+    {
+      "name": "recognized-unsupported-kdf2",
+      "text": "zoi1.Wk9JAQIBAAknwBAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKisUh8Ivd-km9xMquuuBGmsveW8bZsbqxjl0uuD4R-u73dz_BdOBEQH6nUTqTES9GXcBf4gcEqTC8LJtBNlVuJ5uju30ZWa_fn02FzSRN5RXpWrPyZvP5L0PZjS_nbF9nBQX3eGBkY67vFWaxGEkJ9dEmV0KD24sjdzG8h7kKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOIqWKmfZs2ayYNZNarcOK3RUducQDMEX9sv1XcF98Sey0Hul2uwH5G8VeMpNwmTUoK8MO0P2BCdW9JOiG3Za18TMdB_7gI96Sk_7ID6RfLE4Oav7b9laKD_FAMUlhDcck_HwqAZQNV5575-z0Y_B0XcDievgLqdD-NXE_8usKrd-3GxYSNQHS98E3v2ifkf_wlHoK2raw91AZz5LrmOnCJ6ZwU0_pmizrm2QiP_vkdFSHzLnANKpOUdBDbjbLOs-De_1NRBDRwqWAN6bLcwFK3Q",
+      "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+      "error": "inviteFormatUnsupported"
+    },
+    {
+      "name": "duplicate-key",
+      "text": "zoi1.Wk9JAQEBAAAAABAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKisUh8Ivd-km9w5h7r6PAiIocnwULIH20CE36KmoR-GniZWvP9LRXUb7plapFwevCmABf4gcEqTC8LJtR5QWto1my6i4KC70cWAsRX2JcM9ZsGuaiceb6aANbGnwh65x2xZUzPCw2sy75Ra5xW40KMMNkF1ZWzl3jdzG8h7kKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOMnbaWfNpizVJ84aJP0xPWYTNegFCt4aorXNZuFdmSCi3QKj0Oxj5m8Jct8srgLDvMxsNGvfPGwX9MrsP01yp7u8dB_7gI96Sk_7ID6RfLE4Oav7b9laKD_FAMUlhDcck_HwqAZQNS4Qn7OP4sSZllcJ3bi2Aodus6aP_8usKrd-3GxYSNQHS98E0JbnFU3axBqpXGfCy9gPCGEH9z-1Ap-SwU0_pmisvDbFwZqtx9NbRF24TIv1K01ABrjbLOs-QySjbA4cBGZAAsBuAnZfwrRECFBZcgc",
+      "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+      "error": "inviteContentInvalid"
+    },
+    {
+      "name": "escaped-duplicate-key",
+      "text": "zoi1.Wk9JAQEBAAAAABAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKisUh-h4feg941p55aOBVmt7LTQUfcr20XQguqK_Q6O5zsv-I9mBBwH6ikD9SFeVHDRaPJoPBaTC8LJtR5QWto1miOX7Jj2_OistFS7McdUP-jrI0pyR_-hNLGC7na5zzRZd0e201oHr9hbLgCJ1c7EXlh5RTHwljY-SpUXkKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOMnbaWfNpm-YZM4OcrlYOWpFZ4EUAJdF-ezfePBMmRKO5z7GxuFk8QoCacJCwmHeraBhNHLfJAIWnezZfAg95u3_WCCc6OhtXVjsNymGa6YvLrzseM5NPyjSF9IykyALhObnvxFHIjkHiKSY9aPn8Wwiif3gDqB8-OjI_8bHedxe_Ex4aPQna_8k8LbHNW366lHMF03JiJ1APmMS9z7CVtrDnV81p2CvvDbFwZmx1YgODST0U4fgXBkFV-TJJuo2QCSjbA4fSYXtgTTlajU2z0_GWzXo6Z1qF9G7_A",
+      "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+      "error": "inviteContentInvalid"
+    },
+    {
+      "name": "extra-key",
+      "text": "zoi1.Wk9JAQEBAAAAABAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKisUh9F1Oapr90I3pvrGDGs3PiIHOoHz3Dh-uvb4Wuu-hsnoPsTMRQGlzUHuX1O5Cl8EPNNfALfV8LJtR5QWto1miOX7Jj38dytuRSjZcdxErjqahICV-KIROTXxlaRu0VdGkOi-lYW35wWZzSI6MIIfqFUFTDVvn9XGoUqzcQn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOMnbaWfNpm-YZM4OMfRYdD1Qer4ZMtAG-aKOZ-Ze0QrW8iOf_ZV5_AwTdc5Vpmy8t8J0NGG3Nwt6moTLG309qaP9XSzXv-gSLVjsNymGa6YvLrzseM5NPyjSF9IykyALhObnvxFHIjkHiKSY9aPn8Wwi-ZTgS-xj_-rEwsesJ9wtt0x4aPQna_8k8LbHNW366lHMF03H49ZAcS0Q8jL-VfvEhRRjtGKutDbFwZqx1ogODTjmFMDybA4kUPyCcPk0QSyjbA4cSYbtgTSop97Bz8-DbcVIEzQ8kh4_zEiR",
+      "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+      "error": "inviteContentInvalid"
+    },
+    {
+      "name": "invalid-utf8",
+      "text": "zoi1.Wk9JAQEBAAAAABAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKiuvJWIRhfQWW4Ua0CiPPXfUZLk",
+      "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+      "error": "inviteContentInvalid"
+    },
+    {
+      "name": "non-ascii-passphrase-case-alias",
+      "text": "zoi1.Wk9JAQEBAAAAABAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKisUh8Ivd-km9xMquuuBGmsveW8bZsbqxjl0uuD4R-u73dz_BdOBEQH6nUTqTES9GXcBf4gcEqTC8LJtBNlVuJ5uju30ZWa_fn02FzSRN5RXpWrPyZvP5L0PZjS_nbF9nBQX3eGBkY67vFWaxGEkJ9dEmV0KD24sjdzG8h7kKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOIqWKmfZs2ayYNZNarcOK3RUducQDMEX9sv1XcF98Sey0Hul2uwH5G8VeMpNwmTUoK8MO0P2BCdW9JOiG3Za18TMdB_7gI96Sk_7ID6RfLE4Oav7b9laKD_FAMUlhDcck_HwqAZQNV5575-z0Y_B0XcDievgLqdD-NXE_8usKrd-3GxYSNQHS98E3v2ifkf_wlHoK2raw91AZz5LrmOnCJ6ZwU0_pmizrm2QiP_vkdFSHzLnANKpOUdBDbjbLOs-De_1NRBDRwqWAN6bLcwFK3Q",
+      "passphrase": "0000000000000000000000000ı",
+      "error": "invitePassphraseMalformed"
+    },
+    {
+      "name": "fractional-timestamp-rounding",
+      "text": "zoi1.Wk9JAQEBAAAAABAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKisUh8Ivd-km9xMquuuBGmsveW8bZsbqxjl0uuD4R-u73dz_BdOBEQH6nUTqTES9GXcBf4gcEqTC8LJtBNlVuJ5uju30ZWa_fn02FzSRN5RXpWrPyZvP5L0PZjS_nbF9nBQX3eGBkY67vFWaxGEkJ9dEmV0KD24sjdzG8h7kKgn2aVUhTZETZnpoXoHmIBy7Z2Pqa3ck8hAdHsCAo7bMwzgC8zsYLhbx7kJ0LYowi4CQOIqWKmfZs2ayYNZNarcOK3RUducQDMEX9sv1XcF98Sey0Hul2uwH5G8VeMpNwmTUoK8MO0P2BCdW9JOiG3Za18TMdB_7gI96Sk_7ID6RfLE4Oav7b9laKD_FAMUlhDcck_HwqAZQNV5575-z0Y_B0XcDievgLqdD-NXE_8usKrd-3GxYSNQHS98E3v2ifkf_wlHoK2raw91AZzZDrmSmAZeYxEk4omimtTfbwIajjt1HaGaiUY67M0ZJDrjbLOs9QCSjbA5RyA9ejAb_UQ2KiRTjCgOxuQ",
+      "passphrase": "00041-06105-0R3GG-28A1C-60T3GF",
+      "error": "inviteContentInvalid"
+    }
+  ],
+  "sidecar": {
+    "connectionIdHex": "303132333435363738393a3b3c3d3e3f",
+    "stableNodeId": "nSYNTHETIC",
+    "nodeKey": "nodekey:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "tags": [
+      "tag:zeroos-phone-srvaaaaaaaaaaaaaaaa"
+    ],
+    "headerHex": "0d0a0d0a000d0a515549540a21000092e00010303132333435363738393a3b3c3d3e3fe1000a6e53594e544845544943e200486e6f64656b65793a62626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262e300247461673a7a65726f6f732d70686f6e652d73727661616161616161616161616161616161",
+    "tlsPrefixHex": "16030300050100000100",
+    "expectedConsumed": 162
+  },
+  "negativeSidecarRecipes": [
+    {
+      "name": "unknown-type",
+      "offset": 16,
+      "xor": 8,
+      "error": "sidecarHeaderInvalid"
+    },
+    {
+      "name": "bad-signature",
+      "offset": 0,
+      "xor": 1,
+      "error": "sidecarHeaderInvalid"
+    },
+    {
+      "name": "wrong-command",
+      "offset": 12,
+      "xor": 1,
+      "error": "sidecarHeaderInvalid"
+    },
+    {
+      "name": "wrong-family",
+      "offset": 13,
+      "xor": 1,
+      "error": "sidecarHeaderInvalid"
+    }
+  ]
+}

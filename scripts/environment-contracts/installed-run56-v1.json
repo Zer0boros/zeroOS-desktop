@@ -1,0 +1,88 @@
+{
+  "anchors": {
+    "provenance": {
+      "checksums": {
+        "name": "zeroOS-Run56-native-installation-20261010.sha256.txt",
+        "sha256": "975bca955afb48bec322beabbe323d90ccf5bfa063734060c56b4452e47356dc"
+      },
+      "inventoryArtifact": "zeroOS-Run56-native-install-package-20261010/payload/release-inventory.json",
+      "kind": "accepted-release-evidence",
+      "packageManifest": {
+        "name": "zeroOS-Run56-native-install-package-20261010/payload/installation-package.json",
+        "sha256": "1a6884a8aadbd4d7a147fa3d23cb8f163ed9e9122c0996dc2b20ba4bce991441"
+      },
+      "releaseID": "zeroos-run56-20261010",
+      "report": {
+        "name": "zeroOS-Run56-native-installation-20261010.md",
+        "sha256": "8b9f8949568c84823d3d2e45bfcebd6cca3e1821fd0ef5962cdb1e7e93fcffb2"
+      }
+    },
+    "runtimeInventorySha256": "8d1950bd987b6ff2376e8f5d861cbd989a131ac302ae060d1780bcd607c8ce85"
+  },
+  "launchProfile": "packaged-desktop",
+  "optionalResources": [
+    "mlx-runtime",
+    "models"
+  ],
+  "profile": "installed",
+  "releaseID": "zeroos-run56-20261010",
+  "schema": 1,
+  "sources": {
+    "controllerBuilder": {
+      "path": "native/zeroos/build-paired.py",
+      "sha256": "0cd9fe929012ed60cbd5599d29bb67092f5e90c4c5c7ce4185d3fae4fbfa5d20"
+    },
+    "controllerIntents": {
+      "path": "scripts/controller_intents.py",
+      "sha256": "6a9265a02408beff5543ca4778ec5e924aeaea682b00463edfc0c85080dbcb0b"
+    },
+    "controllerRelease": {
+      "path": "native/zeroos/ControllerRelease.swift",
+      "sha256": "2f23340ca8e0369654bbf74d6de7f84aae7f77a2467fe81f7e9a9f8f7c19bde7"
+    },
+    "dependencies": {
+      "path": "package-lock.json",
+      "sha256": "6d3fba9b7dff777377e05a88e4a0c4dced318c65cc938d5acc7bc23e5b487b01"
+    },
+    "desktopRelease": {
+      "path": "scripts/desktop_release.py",
+      "sha256": "5fa27323f7f8b62aec86e34310be3535aa9d0a8c3ebfd275ec0f1f7d072bd8fb"
+    },
+    "installationProfile": {
+      "path": "scripts/installation-profiles/application-support-run55-20261010.json",
+      "sha256": "f2213a5e10697bafe712b537ce90c2cbbdb72205f965fd4af5bd17081d98909a"
+    },
+    "installationTool": {
+      "path": "scripts/native_installation.py",
+      "sha256": "12b7ba349ca1b43e54c85f1a6dee3a238f6ae6f2b61df2afe397103b6c869ea4"
+    },
+    "launchProfiles": {
+      "path": "scripts/launch_profiles.py",
+      "sha256": "53a7fb3e83baf18e0fb98f82a7f5447720a8ab4ea803bf4746068dfc12255c6f"
+    },
+    "launcher": {
+      "path": "scripts/launcher.py",
+      "sha256": "1e450e061a167a1bd56720a6d85ce95978f25ed16f79a5254f26e559827aed21"
+    },
+    "package": {
+      "path": "package.json",
+      "sha256": "2c666703ce007e25838947d84bf57e7aeddcab1280117b952570309395faa827"
+    },
+    "pythonPins": {
+      "path": "scripts/rollback_python.py",
+      "sha256": "a620531af54ec65ea149c60759ce9977d8943114b0b22fbec77d81e9b1e1e4c8"
+    },
+    "releaseProfile": {
+      "path": "scripts/release-profiles/zeroos-run56-20261010.json",
+      "sha256": "e14cca82dd85116858cbe591e3c70783d46d2da1a90963cbe42aa44267304401"
+    },
+    "runtimeManifest": {
+      "path": "runtime-manifest.json",
+      "sha256": "a837e4bc2c00f9adc9b024cbf2b52d338dd6adbd8e4889b2f7afec8161fe1e04"
+    },
+    "viewerBuilder": {
+      "path": "native/zer0/build-release.py",
+      "sha256": "da8e4ffafbb93deb81ea0947108a9fd31baabbc93a69dc63bf78eb4d2a42f3b0"
+    }
+  }
+}

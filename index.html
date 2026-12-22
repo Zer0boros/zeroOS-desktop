@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Consume before loading UI/resources. The fragment is never persisted or logged.
+      (() => {
+        let entry = null;
+        const capture = () => {
+          if (!location.hash.startsWith('#entry=')) return false;
+          const fields = new URLSearchParams(location.hash.slice(1));
+          const candidate = fields.get('entry') ?? '';
+          const keys = [...fields.keys()];
+          const legacy = fields.get('mode') === 'legacy';
+          const valid = new Set(keys).size === keys.length && (legacy
+            ? keys.every(key => key === 'entry' || key === 'mode')
+            : keys.every(key => key === 'entry' || key === 'start'));
+          entry = valid && /^[A-Za-z0-9_-]{43}$/.test(candidate)
+            ? {entry: candidate, start: fields.get('start') === '1', ...(legacy ? {mode: 'legacy'} : {})} : null;
+          history.replaceState(null, '', location.pathname + location.search);
+          return true;
+        };
+        capture();
+        Object.defineProperty(window, 'takeZeroOSEntry', {value: () => {const value = entry; entry = null; return value;}});
+        addEventListener('hashchange', () => {if (capture()) dispatchEvent(new Event('zeroos-trusted-entry'));});
+      })();
+    </script>
+    <script>
+      // Apply the saved light/dark theme before first paint so the offline splash and
+      // "Supervisor unavailable" screens match it. AppShell remains the authority once mounted.
+      // With nothing valid stored, follow the OS preference (dark stays the CSS default).
+      (() => {
+        let theme = null;
+        try {
+          theme = JSON.parse(localStorage.getItem('zeroos-local-v5') ?? 'null')?.state?.theme;
+        } catch {}
+        try {
+          if (theme !== 'light' && theme !== 'dark') {
+            theme = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : null;
+          }
+          if (theme) document.documentElement.dataset.theme = theme;
+        } catch {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b12" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>zeroOS — Private local AI</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

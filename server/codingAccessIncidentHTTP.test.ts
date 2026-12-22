@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';import os from 'node:os';import {spawn} from 'node:child_process';
+for(const full of ['full','full-recovery','full-startup_failed'])test('M9 real HTTP recovery to actual Supervisor READY and explicit Continue '+full,{timeout:120000},async()=>{
+ const root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'nf7-frontier-')));
+ for(const [file,mode,expected]of [['codingAccessFrontierProducer.worker.ts','both',73],['codingAccessIncident.worker.ts',full,0]] as const){const child=spawn(process.execPath,['--experimental-test-module-mocks','--import','tsx',new URL('./'+file,import.meta.url).pathname,root,mode],{detached:true,env:{...process.env,HOME:root,TMPDIR:root},stdio:['ignore','pipe','pipe']});let out='';child.stdout.on('data',b=>out+=b);child.stderr.on('data',b=>out+=b);const status=await new Promise(resolve=>child.once('close',resolve));console.log(out);assert.equal(status,expected,out);}
+});

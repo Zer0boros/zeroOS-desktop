@@ -1,0 +1,32 @@
+{
+  "launchProfile": "development",
+  "notes": "Current development source expectations only; no installed runtime inventory requirement. Actual pinned grammar/model qualification remains NOT_RUN.",
+  "optionalResources": [
+    "mlx-runtime",
+    "models"
+  ],
+  "profile": "development",
+  "schema": 2,
+  "sources": {
+    "dependencies": {
+      "path": "package-lock.json",
+      "sha256": "6d3fba9b7dff777377e05a88e4a0c4dced318c65cc938d5acc7bc23e5b487b01"
+    },
+    "launchProfiles": {
+      "path": "scripts/launch_profiles.py",
+      "sha256": "53a7fb3e83baf18e0fb98f82a7f5447720a8ab4ea803bf4746068dfc12255c6f"
+    },
+    "launcher": {
+      "path": "scripts/launcher.py",
+      "sha256": "d7bbf32d6e26ba2b3d17da38719456bde8a067f30e7064b9e1ef58d26b174a1b"
+    },
+    "package": {
+      "path": "package.json",
+      "sha256": "2c666703ce007e25838947d84bf57e7aeddcab1280117b952570309395faa827"
+    },
+    "runtimeManifest": {
+      "path": "runtime-manifest.json",
+      "sha256": "a837e4bc2c00f9adc9b024cbf2b52d338dd6adbd8e4889b2f7afec8161fe1e04"
+    }
+  }
+}

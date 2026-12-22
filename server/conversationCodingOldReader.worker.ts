@@ -1,0 +1,28 @@
+/** Exact Run16 reader/writer, real Git history, disposable forward stores. */
+import assert from 'node:assert/strict';
+import {mock} from 'node:test';
+import {pathToFileURL} from 'node:url';
+import {promisify} from 'node:util';
+import {execFile} from 'node:child_process';
+import {coding,config,fs,path} from './codingBuild.fixture.js';
+const [base,root,taskId]=process.argv.slice(2);assert.equal((await config.readConfig()).dataRoot,root);
+assert.equal((await promisify(execFile)('/usr/bin/git',['-C',base,'rev-parse','HEAD'])).stdout.trim(),'f1fb2c5f350fda0b24706506bac0d7792ab42d35');
+assert.ok((await fs.stat(path.join(base,'.git'))).isFile());
+assert.equal((await promisify(execFile)('/usr/bin/git',['-C',base,'status','--porcelain','--untracked-files=no'])).stdout.trim(),'');
+const url=(n:string)=>pathToFileURL(path.join(base,'server',n+'.ts')).href;
+mock.module(url('supervisor'),{namedExports:{canAcceptAIRequests:()=>true,beginAIRequest:()=>true,endAIRequest:()=>{},status:()=>({lifecycle:'ready'})}});
+mock.module(url('modelProvider'),{namedExports:{localMlxProvider:{chat:()=>{throw new Error('Old reader must not generate');}}}});
+mock.module(url('ramPolice'),{namedExports:{sample:async()=>({pressureLevel:'normal'})}});
+const oldConversations=await import(url('conversations')) as typeof import('./conversations.js');
+const oldCoding=await import(url('codingAgent')) as typeof import('./codingAgent.js');
+const oldBuild=await import(url('codingBuild')) as typeof import('./codingBuild.js');
+const legacy={id:'task_legacy',projectId:'project_legacy',createdAt:1,prompt:'Build legacy',targetPaths:[],build:oldBuild.newBuildProgress()};
+assert.equal(coding.codingSubmissionDigest(legacy),oldCoding.codingSubmissionDigest(legacy));
+for(const schemaVersion of [1,2,3])assert.equal(oldConversations.parseStoredWorkspace('user',{schemaVersion,access:'user',revision:0,currentId:'',conversations:[],savedAt:1}).schemaVersion,schemaVersion);
+const files=[path.join(root,'coding/store.json'),path.join(root,'conversations/user.json')],before=await Promise.all(files.map(f=>fs.readFile(f)));
+await assert.rejects(oldConversations.loadWorkspace('user'),/schema\/access/);
+await assert.rejects(oldConversations.saveWorkspace('user',[],'',0),/schema\/access/);
+assert.throws(()=>oldCoding.parseCodingStore(JSON.parse(before[0].toString())),/CALLER_INVALID_KEYS|BUILD_IDENTITY/);
+await assert.rejects(oldCoding.discardTask(taskId),/CALLER_INVALID_KEYS|BUILD_IDENTITY/);
+for(let i=0;i<files.length;i++)assert.deepEqual(await fs.readFile(files[i]),before[i]);
+console.log('Real-history Run16 refuses Conversations4 and Build2 before writer mutation.');

@@ -1,0 +1,127 @@
+// Tiny Calculator with History
+// Supports: +, -, *, /, %, ^, ( )
+// Usage: calculator.evaluate('expression')
+
+const Calculator = (function() {
+  let history = [];
+
+  function tokenize(expr) {
+    const tokens = [];
+    const i = 0;
+    const len = expr.length;
+    const numbers = '0123456789.';
+    const operators = '+-*/%^()';
+
+    while (i < len) {
+      const char = expr[i];
+
+      if (numbers.includes(char)) {
+        let num = '';
+        while (i < len && numbers.includes(expr[i])) {
+          num += expr[i];
+          i++;
+        }
+        if (num.includes('.')) {
+          const parts = num.split('.');
+          if (parts.length > 2) throw new Error('Invalid number');
+          num = parseFloat(num);
+        } else {
+          num = parseInt(num, 10);
+        }
+        tokens.push({ type: 'number', value: num });
+      } else if (operators.includes(char)) {
+        tokens.push({ type: 'operator', value: char });
+        i++;
+      } else if (char === ' ') {
+        i++;
+      } else {
+        throw new Error('Invalid character: ' + char);
+      }
+    }
+    return tokens;
+  }
+
+  function parse(tokens) {
+    const values = [];
+    const ops = [];
+    const precedence = { '+': 1, '-': 1, '*': 2, '/': 2, '%': 2, '^': 3 };
+
+    function applyOp() {
+      while (ops.length >= 2) {
+        const op2 = ops[ops.length - 1];
+        const op1 = ops[ops.length - 2];
+        if (precedence[op1] >= precedence[op2]) {
+          values.push(evalOp(op1, op2, values.pop(), values.pop()));
+          ops.pop();
+        } else {
+          break;
+        }
+      }
+    }
+
+    function evalOp(op1, op2, a, b) {
+      switch (op1) {
+        case '+': return a + b;
+        case '-': return a - b;
+        case '*': return a * b;
+        case '/': return b === 0 ? throwDivZero() : a / b;
+        case '%': return b === 0 ? throwDivZero() : a % b;
+        case '^': return Math.pow(a, b);
+      }
+    }
+
+    function throwDivZero() {
+      throw new Error('Division by zero');
+    }
+
+    while (tokens.length > 0) {
+      const token = tokens[0];
+      tokens.shift();
+      if (token.type === 'number') {
+        values.push(token.value);
+      } else if (token.type === 'operator') {
+        if (token.value === '(') {
+          ops.push(token.value);
+        } else if (token.value === ')') {
+          while (ops.length > 0 && ops[ops.length - 1] !== '(') {
+            applyOp();
+          }
+          ops.pop();
+        } else {
+          applyOp();
+          ops.push(token.value);
+        }
+      }
+    }
+
+    while (ops.length > 0) {
+      applyOp();
+    }
+
+    return values;
+  }
+
+  function evaluate(expr) {
+    const tokens = tokenize(expr);
+    const result = parse(tokens);
+    const resultStr = result[0].toString();
+    history.push({ expr, result: resultStr });
+    return resultStr;
+  }
+
+  function getHistory() {
+    return history;
+  }
+
+  function clearHistory() {
+    history = [];
+  }
+
+  return {
+    evaluate,
+    getHistory,
+    clearHistory
+  };
+})();
+
+module.exports = Calculator;

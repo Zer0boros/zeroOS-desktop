@@ -1,0 +1,29 @@
+import type {CheckDetail} from '../api/productTypes';
+import type {NavigationState} from '../state/presentation';
+import {pendingAccess,type OwnerReviewController,type RecoveryState} from '../state/ownerReviewController';
+export const restartGuidance='Recovery unavailable in this session. This interrupted access request may still belong to the running zeroOS process. Restart zeroOS/ZER0, then review recovery. No task will resume automatically.';
+const consent='Review requests a backend recovery inspection and can temporarily block other backend operations. By choosing Review, you consent to this inspection. Recovery actions require a separate confirmation.';
+export function RecoveryNotice({controller,navigation,check,stale=false}:{controller:OwnerReviewController;navigation:NavigationState;check?:CheckDetail;stale?:boolean}){
+  const d=navigation.detail.value,reason=controller.recoveryReason(),disabled=!!reason||stale||navigation.detail.stale||navigation.detail.loading;
+  if(check)return <section className="zer0-recovery-notice" aria-label="CHECK recovery">
+    <h3>CHECK recovery</h3><dl className="zer0-record-facts"><dt>Original historical state</dt><dd>{check.historicalState} · {check.originalResult??'No recorded result'}</dd><dt>Effective result</dt><dd>{check.effectiveResult??'No recorded result'}</dd><dt>Recovery observation</dt><dd>{check.recovery?`${check.recovery.phase} · ${check.recovery.outcome} · cleanup: ${check.recovery.cleanup}`:'None recorded'}</dd><dt>CHECK blocked</dt><dd>{check.checkBlocked?'Yes':'No'}</dd></dl>
+    <p>{consent}</p><button type="button" disabled={disabled} onClick={()=>void controller.reviewRecovery({kind:'check-job',targetId:check.jobId,consent:true},check)}>Review CHECK recovery</button>{reason&&<p>{reason}</p>}{stale&&<p>Refresh the CHECK source before review.</p>}
+  </section>;
+  if(!d){const h=navigation.selection.threadId?navigation.histories[navigation.selection.threadId]:null;const rows=h?.items.filter(r=>!r.executionId)??[];return rows.length?<section className="zer0-recovery-notice" aria-label="Historical Project recovery"><h3>Historical Project turns</h3><p>{consent}</p>{rows.map(r=><div key={r.turnId}><p>{r.requestPreview} · original state: {r.turnState}</p><button type="button" disabled={!!reason||!!h?.stale||!!h?.loading} onClick={()=>void controller.reviewRecovery({kind:'workspace',targetId:r.turnId,consent:true})}>Review Project recovery · {r.turnId}</button></div>)}</section>:null;}
+  const access=pendingAccess(d),incident=!!access&&(!access.decision||!access.acknowledged||access.acknowledgementPending||access.completionPending)&&(d.phase!=='terminal'||d.outcome!=='awaiting_access'||!d.publicationAcknowledged);
+  if(!incident&&!d.recovery.requiresOwnerReview&&!d.scopeBlocked&&!d.workspaceIsolated&&!d.recovery.workspaceAction&&!d.recovery.callerSettled&&!d.recovery.checkBlocked)return null;
+  return <section className="zer0-recovery-notice" aria-label="Task and Project recovery"><h3>Recovery observations</h3>
+    <dl className="zer0-record-facts"><dt>Original historical task</dt><dd>{d.phase} · {d.outcome??'No recorded outcome'}</dd><dt>Caller settlement</dt><dd>{d.recovery.callerSettled?'settled_inert':'None recorded'}</dd><dt>Project recovery</dt><dd>{d.recovery.workspaceAction??'None recorded'}</dd><dt>Project isolation</dt><dd>{d.workspaceIsolated?'Isolated':'Not isolated'}</dd><dt>Coding scope blocked</dt><dd>{d.scopeBlocked?'Yes':'No'}</dd><dt>CHECK blocked</dt><dd>{d.recovery.checkBlocked?'Yes':'No'}</dd></dl>
+    {incident&&!(controller.getSnapshot().recovery.review?.ticket.kind==='caller'&&controller.getSnapshot().recovery.review?.ticket.targetId===d.executionId&&controller.getSnapshot().recovery.review!.ticket.actions.length>0)&&<p>{restartGuidance}</p>}<p>{consent}</p><p>Only a successful server review establishes available actions. ACCESS resolution, caller settlement and a later Continue are separate actions you take.</p>
+    <div className="zer0-recovery-buttons"><button type="button" disabled={disabled} onClick={()=>void controller.reviewRecovery({kind:'caller',targetId:d.executionId,consent:true})}>Review caller recovery</button><button type="button" disabled={disabled} onClick={()=>void controller.reviewRecovery({kind:'workspace',targetId:d.turnId,consent:true})}>Review Project recovery</button></div>{reason&&<p>{reason}</p>}
+  </section>;
+}
+export function RecoveryStatus({controller,state}:{controller:OwnerReviewController;state:RecoveryState}){
+  if(!state.message)return null;
+  const a=state.attempt;
+  return <section className="zer0-owner-status" role="status" aria-label="Recovery outcome"><p>{state.message}</p>{a&&<p className="zer0-source-caption">{a.review.input.kind==='workspace'?'Project':a.review.input.kind} · target {a.review.input.targetId} · action {a.body.action}</p>}
+    {state.phase==='checking'&&<button type="button" onClick={controller.cancelRecovery}>Dismiss review preparation</button>}
+    {state.unresolved&&<><button type="button" disabled={!!controller.recoveryReason()} onClick={()=>void controller.refreshRecovery()}>Read recovery outcome</button><button type="button" disabled={!!controller.recoveryReason()} onClick={()=>void controller.reviewRecoverySameAction()}>Review original same action</button><p>A changed or expired review requires a new explicit Review at the original incident. No retry occurs automatically.</p></>}
+    {state.observation&&<p>Last reread CHECK {state.observation.jobId}: original {state.observation.originalResult??'not recorded'}; effective {state.observation.effectiveResult??'not recorded'}; recovery {state.observation.recovery?.phase??'none recorded'}. {state.unresolved?'This observation does not confirm the missing reply.':'Canonical reread after the server receipt; original history is preserved.'}</p>}
+  </section>;
+}

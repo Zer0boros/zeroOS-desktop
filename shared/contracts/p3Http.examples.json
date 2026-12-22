@@ -1,0 +1,254 @@
+{
+  "schema": "zeroos-p3-http-v1",
+  "implementation": "inactive constructor-selected source; production composition absent",
+  "fixture": "PUBLIC SYNTHETIC independent examples, not a sequential exchange; real attempts require fresh CSPRNG nonces and current time. Never runtime defaults.",
+  "cryptoReference": "deviceKey.vectors.json",
+  "requests": [
+    {
+      "method": "POST",
+      "target": "/enroll/begin",
+      "headers": {
+        "Host": "zeroos.home.arpa",
+        "Origin": "https://zeroos.home.arpa",
+        "Content-Type": "application/json",
+        "Content-Length": "218",
+        "X-ZeroOS-Personal": "1",
+        "X-ZeroOS-Bootstrap": "eyJ2IjoxLCJzZXJ2ZXJJZCI6InNydmFiY2RlZmdoaWprbG1ub3AiLCJicm93c2VyS2V5IjoiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFN29wemJ6OHZxOUJVVEdfWmpOU29QZlByWnc5M0oyYUVaMlpTZmxIY2E4MFFQclFaa3pkMmhGZzNqcXZDNGJINTc5V19RQTdYZkxvZTZEMGdpMmdaMUEiLCJhdCI6MTc5MzkxMjQwMDAwMCwibm9uY2UiOiJabVptWm1abVptWm1abVptWm1abVpnIiwiYm9keSI6IjM4Mzg5ZWZmMWZkNzBjMWNmMTNiNGNiMWYzNzA1OGNhZTI0YThiYzQ1NjMwYjRmMzI4ZjBhODRhMTNmNTYyMjciLCJzaWduYXR1cmUiOiJWTGZYTnJRSzlzZFQyYnpjb2tJVGhmdmVVYmxPSTJkdnlKUEI0MWxDanBudUZhbUR4ME1pQV9wSDlWYmlJTDU5b2dZZVVsMzN6bFRyNkRiUkc2QjV6dyJ9"
+      },
+      "body": {
+        "browserKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE7opzbz8vq9BUTG_ZjNSoPfPrZw93J2aEZ2ZSflHca80QPrQZkzd2hFg3jqvC4bH579W_QA7XfLoe6D0gi2gZ1A",
+        "invitation": "ERERERERERERERERERERERERERERERERERERERERERE",
+        "kind": "device-key"
+      },
+      "raw": "{\"browserKey\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE7opzbz8vq9BUTG_ZjNSoPfPrZw93J2aEZ2ZSflHca80QPrQZkzd2hFg3jqvC4bH579W_QA7XfLoe6D0gi2gZ1A\",\"invitation\":\"ERERERERERERERERERERERERERERERERERERERERERE\",\"kind\":\"device-key\"}"
+    },
+    {
+      "method": "POST",
+      "target": "/enroll/finish",
+      "headers": {
+        "Host": "zeroos.home.arpa",
+        "Origin": "https://zeroos.home.arpa",
+        "Content-Type": "application/json",
+        "Content-Length": "289",
+        "X-ZeroOS-Personal": "1"
+      },
+      "body": {
+        "kind": "device-key",
+        "id": "MzMzMzMzMzMzMzMzMzMzMw",
+        "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoZ8tSXZcAxzd1iXxGjPvYI9617bjevzqtZOeaooMcK53Zz1Zxb7kfOouumBV0Vn8D4g9kGwVQcgTMuXGmbpWuQ",
+        "signature": "4-xTahlO-Z_hH3wvtTPp6MyiD5y1uRbk72sHtCEf2-3ErOmSlxvxSvipL6g9oQBZcDtnxhNFha-SAdyvl7mdxA"
+      },
+      "raw": "{\"kind\":\"device-key\",\"id\":\"MzMzMzMzMzMzMzMzMzMzMw\",\"publicKey\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoZ8tSXZcAxzd1iXxGjPvYI9617bjevzqtZOeaooMcK53Zz1Zxb7kfOouumBV0Vn8D4g9kGwVQcgTMuXGmbpWuQ\",\"signature\":\"4-xTahlO-Z_hH3wvtTPp6MyiD5y1uRbk72sHtCEf2-3ErOmSlxvxSvipL6g9oQBZcDtnxhNFha-SAdyvl7mdxA\"}"
+    },
+    {
+      "method": "POST",
+      "target": "/login/begin",
+      "headers": {
+        "Host": "zeroos.home.arpa",
+        "Origin": "https://zeroos.home.arpa",
+        "Content-Type": "application/json",
+        "Content-Length": "61",
+        "X-ZeroOS-Personal": "1",
+        "X-ZeroOS-Bootstrap": "eyJ2IjoxLCJzZXJ2ZXJJZCI6InNydmFiY2RlZmdoaWprbG1ub3AiLCJicm93c2VyS2V5IjoiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFN29wemJ6OHZxOUJVVEdfWmpOU29QZlByWnc5M0oyYUVaMlpTZmxIY2E4MFFQclFaa3pkMmhGZzNqcXZDNGJINTc5V19RQTdYZkxvZTZEMGdpMmdaMUEiLCJhdCI6MTc5MzkxMjQwMDAwMCwibm9uY2UiOiJabVptWm1abVptWm1abVptWm1abVpnIiwiYm9keSI6IjZjYmNjOTY5ZWMxNGI5ZjA2ZDUyZWRmZDQwYjkzOWJiNjljMTQ1NTZmMmMzZDI5ZjkyZTdjZThjMjY5MzJlNjYiLCJzaWduYXR1cmUiOiJMbmJ0NUM2R0ZZZGFMbXFkMDc1TFZUM1YxU0ZJSnEwYXJKWW0xYS1ER0F1bHpZN2FPQVVtQlVWWUhRVlJONVhUVl9GTmJlWFp6REdwQkpxdGFMY190USJ9"
+      },
+      "body": {
+        "credentialId": "RERERERERERERERERERERA",
+        "kind": "device-key"
+      },
+      "raw": "{\"credentialId\":\"RERERERERERERERERERERA\",\"kind\":\"device-key\"}"
+    },
+    {
+      "method": "POST",
+      "target": "/login/finish",
+      "headers": {
+        "Host": "zeroos.home.arpa",
+        "Origin": "https://zeroos.home.arpa",
+        "Content-Type": "application/json",
+        "Content-Length": "152",
+        "X-ZeroOS-Personal": "1"
+      },
+      "body": {
+        "kind": "device-key",
+        "id": "MzMzMzMzMzMzMzMzMzMzMw",
+        "signature": "ZWG2jRvLPap1hamsYy22apEIrfqrXRhXF_R6cHfKhIs8LyHKz0RujOq7CbT6Rus0bUSV39At6qka-W0Xh0d1dw"
+      },
+      "raw": "{\"kind\":\"device-key\",\"id\":\"MzMzMzMzMzMzMzMzMzMzMw\",\"signature\":\"ZWG2jRvLPap1hamsYy22apEIrfqrXRhXF_R6cHfKhIs8LyHKz0RujOq7CbT6Rus0bUSV39At6qka-W0Xh0d1dw\"}"
+    }
+  ],
+  "success": {
+    "enrollBegin": {
+      "ok": true,
+      "data": {
+        "id": "MzMzMzMzMzMzMzMzMzMzMw",
+        "challenge": "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU",
+        "credentialId": "RERERERERERERERERERERA",
+        "expiresAt": 1793912520000,
+        "serverId": "srvabcdefghijklmnop"
+      }
+    },
+    "enrollFinish": {
+      "ok": true,
+      "data": {
+        "credentialId": "RERERERERERERERERERERA",
+        "readBack": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "compareCode": "0123–4567–89AB",
+        "expiresAt": 1793913300000
+      }
+    },
+    "enrollmentPending": {
+      "ok": true,
+      "data": {
+        "status": "pending",
+        "checkedAt": "2026-11-05T21:00:00.000Z"
+      }
+    },
+    "enrollmentApproved": {
+      "ok": true,
+      "data": {
+        "status": "approved",
+        "checkedAt": "2026-11-05T21:00:00.000Z",
+        "credentialId": "RERERERERERERERERERERA"
+      }
+    },
+    "loginBegin": {
+      "ok": true,
+      "data": {
+        "id": "MzMzMzMzMzMzMzMzMzMzMw",
+        "challenge": "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU",
+        "nonce": "ZmZmZmZmZmZmZmZmZmZmZg",
+        "expiresAt": 1793912520000,
+        "serverId": "srvabcdefghijklmnop"
+      }
+    },
+    "loginFinish": {
+      "ok": true,
+      "data": {
+        "sessionId": "s_AAAAAAAAAAAA",
+        "expiresAt": 1793955600000
+      }
+    }
+  },
+  "cookie": {
+    "name": "__Host-zeroos_personal",
+    "issuance": "__Host-zeroos_personal=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA; Secure; HttpOnly; SameSite=Strict; Path=/; Expires=Fri, 06 Nov 2026 09:00:00 GMT",
+    "clear": "__Host-zeroos_personal=; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=0",
+    "tokenInJSON": false,
+    "fixtureValueOnly": true
+  },
+  "contextAddition": {
+    "server": {
+      "serverId": "srvabcdefghijklmnop",
+      "origin": "https://zeroos.home.arpa",
+      "caPins": {
+        "current": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    }
+  },
+  "errors": [
+    {
+      "status": 403,
+      "body": {
+        "ok": false,
+        "error": {
+          "message": "Personal request unavailable."
+        }
+      }
+    },
+    {
+      "status": 401,
+      "body": {
+        "ok": false,
+        "code": "ZEROOS-IDENTITY-001",
+        "error": {
+          "message": "Sign in again."
+        }
+      }
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Date": "Thu, 05 Nov 2026 21:00:00 GMT"
+      },
+      "body": {
+        "ok": false,
+        "code": "ZEROOS-IDENTITY-005",
+        "error": {
+          "message": "This iPhone's clock looks wrong. Check Date & Time settings, then try again."
+        }
+      }
+    },
+    {
+      "status": 401,
+      "body": {
+        "ok": false,
+        "code": "ZEROOS-ENROLL-401",
+        "error": {
+          "message": "Check unavailable."
+        }
+      }
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Date": "Thu, 05 Nov 2026 21:00:00 GMT"
+      },
+      "body": {
+        "ok": false,
+        "code": "ZEROOS-ENROLL-401-CLOCK",
+        "error": {
+          "message": "Check this phone's clock."
+        }
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "ok": false,
+        "code": "ZEROOS-ENROLL-404",
+        "error": {
+          "message": "Request not found."
+        }
+      }
+    },
+    {
+      "status": 429,
+      "headers": {
+        "Retry-After": "30"
+      },
+      "body": {
+        "ok": false,
+        "code": "ZEROOS-ENROLL-429",
+        "error": {
+          "message": "Too many checks. Try again shortly."
+        }
+      }
+    },
+    {
+      "status": 503,
+      "headers": {
+        "Retry-After": "5"
+      },
+      "body": {
+        "ok": false,
+        "code": "ZEROOS-ENROLL-503",
+        "error": {
+          "message": "Check unavailable right now. Try again shortly."
+        }
+      }
+    }
+  ],
+  "notEmitted": [
+    "INVITE_UNUSABLE",
+    "ENROLL_SETUP_RETRY",
+    "DEVICE_NOT_ENROLLED_HERE",
+    "CREDENTIAL_LOST_OR_INVALID",
+    "SERVER_RESTORE_HOLD"
+  ],
+  "limits": {
+    "authBodyBytes": 8192,
+    "bootstrapHeaderChars": 2048,
+    "requestProofHeaderChars": 1200,
+    "enrollmentHeaderChars": 4096,
+    "bodyDepth": 32
+  }
+}

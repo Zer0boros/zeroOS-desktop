@@ -1,0 +1,24 @@
+@import "../src/styles.css";
+/* The authenticated shell uses the same zeroOS stylesheet. These rules only style enrollment/fallback. */
+[hidden]{display:none!important}
+.zero-personal-library .zero-workspace-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+.zero-personal-library.zero-workspace .zero-workspace-grid .zero-workspace-record > button > img {
+  height: auto;
+}
+#personal-entry{max-width:760px;margin:0 auto;padding:40px 24px;color:var(--color-fg)}
+#personal-entry :is(section,article){margin:20px 0;padding:20px;border:1px solid var(--color-border);border-radius:16px;background:var(--color-surface)}
+#personal-entry :is(input,textarea,select){display:block;width:100%;margin:8px 0;padding:10px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-panel);color:var(--color-fg)}
+#personal-entry button{margin:6px;padding:10px 16px;border-radius:8px;border:1px solid var(--color-border);background:var(--color-elevated)}
+#personal-entry button:disabled{opacity:.5}
+#personal-entry label{display:block;margin:12px 0}
+#personal-entry :is(p,output){overflow-wrap:anywhere;white-space:pre-wrap}
+
+[data-personal-shared] .zero-shell[data-personal-typing] {
+  position: fixed;
+  inset-inline: 0;
+  top: var(--personal-typing-top);
+  height: var(--personal-typing-height);
+  max-height: var(--personal-typing-height);
+}

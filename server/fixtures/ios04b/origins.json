@@ -1,0 +1,253 @@
+{
+ "_meta": {
+  "synthetic": true,
+  "generator": "z-04b-r02/gen-fixtures.mjs",
+  "task": "W62-r02",
+  "decisions": "PROJECT-LEDGER.md Step 04b decisions D04b-1..7 (A, 2026-10-29 12:01 CET)",
+  "note": "Synthetic/dummy values only. Not keys, not accounts, not team IDs. PC1/PC7(a)/excludeCredentials: pending 04b (W62). AASA: pending W61.",
+  "sources": [
+   "dc29146:shared/contracts/privateConnection.ts canonicalHttpsOrigin",
+   "dc29146:server/webauthn.ts:16-21 client() exact compare",
+   "intake docs/AUTH-DESIGN.md:377,406-413,517"
+  ]
+ },
+ "legacyAuthority": {
+  "mode": "legacy-preview",
+  "rpId": "zeroos.home.arpa",
+  "webOrigin": "https://zeroos.home.arpa:8443",
+  "nativeOrigin": "https://zeroos.home.arpa",
+  "acceptedSet04b": [
+   "https://zeroos.home.arpa:8443",
+   "https://zeroos.home.arpa"
+  ]
+ },
+ "decision": "D04b-1: exact string match, no normalization; :443, trailing slash and case variants refused.",
+ "normalization": "Exact string membership in {webOrigin, https://<rpId>}. No normalization: the string in clientDataJSON must already be the canonical serialization (canonicalHttpsOrigin requires url.origin===input, so case variants, :443, trailing slash and paths are refused, not normalized).",
+ "cases": [
+  {
+   "id": "O-WEB",
+   "origin": "https://zeroos.home.arpa:8443",
+   "expect04b": "accept",
+   "why": "configured web origin (unchanged from 8b2e52b/04)"
+  },
+  {
+   "id": "O-NATIVE",
+   "origin": "https://zeroos.home.arpa",
+   "expect04b": "accept",
+   "why": "PC1: the one portless origin https://<rpId>"
+  },
+  {
+   "id": "O-NATIVE-443",
+   "origin": "https://zeroos.home.arpa:443",
+   "expect04b": "refuse",
+   "why": "explicit default port is not the browser serialization"
+  },
+  {
+   "id": "O-NATIVE-SLASH",
+   "origin": "https://zeroos.home.arpa/",
+   "expect04b": "refuse",
+   "why": "trailing slash"
+  },
+  {
+   "id": "O-WEB-SLASH",
+   "origin": "https://zeroos.home.arpa:8443/",
+   "expect04b": "refuse",
+   "why": "trailing slash"
+  },
+  {
+   "id": "O-NATIVE-PATH",
+   "origin": "https://zeroos.home.arpa/personal",
+   "expect04b": "refuse",
+   "why": "path"
+  },
+  {
+   "id": "O-NATIVE-QUERY",
+   "origin": "https://zeroos.home.arpa?x=1",
+   "expect04b": "refuse",
+   "why": "query"
+  },
+  {
+   "id": "O-NATIVE-HASH",
+   "origin": "https://zeroos.home.arpa#x",
+   "expect04b": "refuse",
+   "why": "fragment"
+  },
+  {
+   "id": "O-HTTP-NATIVE",
+   "origin": "http://zeroos.home.arpa",
+   "expect04b": "refuse",
+   "why": "http"
+  },
+  {
+   "id": "O-HTTP-WEB",
+   "origin": "http://zeroos.home.arpa:8443",
+   "expect04b": "refuse",
+   "why": "http"
+  },
+  {
+   "id": "O-PORT-8444",
+   "origin": "https://zeroos.home.arpa:8444",
+   "expect04b": "refuse",
+   "why": "other port"
+  },
+  {
+   "id": "O-PORT-80",
+   "origin": "https://zeroos.home.arpa:80",
+   "expect04b": "refuse",
+   "why": "other port"
+  },
+  {
+   "id": "O-PORT-0",
+   "origin": "https://zeroos.home.arpa:0",
+   "expect04b": "refuse",
+   "why": "port 0"
+  },
+  {
+   "id": "O-UPPER-HOST",
+   "origin": "https://ZEROOS.HOME.ARPA",
+   "expect04b": "refuse",
+   "why": "case variant (URL lowercases; input differs)"
+  },
+  {
+   "id": "O-MIXED-HOST",
+   "origin": "https://Zeroos.home.arpa",
+   "expect04b": "refuse",
+   "why": "case variant"
+  },
+  {
+   "id": "O-UPPER-SCHEME",
+   "origin": "HTTPS://zeroos.home.arpa",
+   "expect04b": "refuse",
+   "why": "scheme case variant"
+  },
+  {
+   "id": "O-TRAILING-DOT",
+   "origin": "https://zeroos.home.arpa.",
+   "expect04b": "refuse",
+   "why": "trailing-dot host"
+  },
+  {
+   "id": "O-SUBDOMAIN",
+   "origin": "https://evil.zeroos.home.arpa",
+   "expect04b": "refuse",
+   "why": "subdomain of RP"
+  },
+  {
+   "id": "O-PARENT",
+   "origin": "https://home.arpa",
+   "expect04b": "refuse",
+   "why": "parent of RP"
+  },
+  {
+   "id": "O-SUFFIX-HOST",
+   "origin": "https://zeroos.home.arpa.evil.example",
+   "expect04b": "refuse",
+   "why": "RP as prefix of foreign host"
+  },
+  {
+   "id": "O-FOREIGN",
+   "origin": "https://evil.example",
+   "expect04b": "refuse",
+   "why": "other host"
+  },
+  {
+   "id": "O-USERINFO",
+   "origin": "https://user@zeroos.home.arpa",
+   "expect04b": "refuse",
+   "why": "userinfo"
+  },
+  {
+   "id": "O-LEADING-SPACE",
+   "origin": " https://zeroos.home.arpa",
+   "expect04b": "refuse",
+   "why": "whitespace"
+  },
+  {
+   "id": "O-TRAILING-SPACE",
+   "origin": "https://zeroos.home.arpa ",
+   "expect04b": "refuse",
+   "why": "whitespace"
+  },
+  {
+   "id": "O-IPV4",
+   "origin": "https://127.0.0.1",
+   "expect04b": "refuse",
+   "why": "IP literal"
+  },
+  {
+   "id": "O-EMPTY",
+   "origin": "",
+   "expect04b": "refuse",
+   "why": "empty"
+  },
+  {
+   "id": "O-NULL-STRING",
+   "origin": "null",
+   "expect04b": "refuse",
+   "why": "opaque origin string"
+  }
+ ],
+ "nonStringCases": [
+  {
+   "id": "O-MISSING",
+   "clientDataOmitOrigin": true,
+   "expect04b": "refuse"
+  },
+  {
+   "id": "O-JSON-NULL",
+   "origin": null,
+   "expect04b": "refuse"
+  },
+  {
+   "id": "O-NUMBER",
+   "origin": 443,
+   "expect04b": "refuse"
+  },
+  {
+   "id": "O-ARRAY",
+   "origin": [
+    "https://zeroos.home.arpa"
+   ],
+   "expect04b": "refuse"
+  }
+ ],
+ "storedProfileAuthorities": [
+  {
+   "id": "P-PORTED",
+   "mode": "stored-profile",
+   "rpId": "alpha.example.test",
+   "webOrigin": "https://alpha.example.test:8443",
+   "acceptedSet04b": [
+    "https://alpha.example.test:8443",
+    "https://alpha.example.test"
+   ],
+   "refuseExamples": [
+    "https://zeroos.home.arpa",
+    "https://zeroos.home.arpa:8443",
+    "https://alpha.example.test:443"
+   ],
+   "note": "synthetic host from dc29146 server/fixtures/private-caddyfile-profile.txt"
+  },
+  {
+   "id": "P-PORTLESS",
+   "mode": "stored-profile",
+   "rpId": "alpha.example.test",
+   "webOrigin": "https://alpha.example.test",
+   "acceptedSet04b": [
+    "https://alpha.example.test"
+   ],
+   "refuseExamples": [
+    "https://alpha.example.test:443",
+    "https://alpha.example.test:8443"
+   ],
+   "note": "D04b-3 (PC3(a)): web origin already equals https://<rpId>; set collapses to one entry, no duplicate, no extra port"
+  }
+ ],
+ "httpOriginHeader": {
+  "decision": "DECIDED D04b-2: the extra portless origin applies only to the clientDataJSON origin; HTTP Origin/Host checks are unchanged (PC4, AUTH-DESIGN.md:436-440).",
+  "postWithNativeOriginHeader": {
+   "origin": "https://zeroos.home.arpa",
+   "expectAtGuard": "403 generic"
+  }
+ }
+}

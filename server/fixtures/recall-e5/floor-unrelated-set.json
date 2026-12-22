@@ -1,0 +1,487 @@
+{
+ "formatVersion": 1,
+ "purpose": "unrelated pairs for the e5 relevance floor (205 S6, lead 26 option A)",
+ "author": "fresh subagent from a written spec, no scores seen",
+ "pairs": [
+  {
+   "id": "unr-chat-en-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "How do I renew my bank account debit card?",
+   "passage": "The river bank was muddy after the rain, so we ate lunch on the bridge instead."
+  },
+  {
+   "id": "unr-document-en-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "What temperature should I bake sourdough bread at?",
+   "passage": "To fix a slipped bicycle chain, first shift to the smallest rear cog. Lift the chain gently with a screwdriver and place it back on the front ring. Turn the pedal by hand to check that it runs smoothly. If the chain keeps falling off, the front derailleur may need adjusting. Loosen the cable bolt a little and pull the cable tight again. Turn the limit screw a quarter turn at a time. Test the ride in a quiet street before heading out. Clean the chain with a rag and add a drop of lubricant to each link. Store the bike indoors in damp weather to prevent rust."
+  },
+  {
+   "id": "unr-chat-en-02",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Can you remind me when the rent is due this month?",
+   "passage": "The match ended two to one after a late goal in the final minutes. The crowd stayed in the stands singing for a long time."
+  },
+  {
+   "id": "unr-document-en-02",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "How do I reset the password on my router?",
+   "passage": "Tomatoes should be planted after the last frost, spaced about sixty centimetres apart."
+  },
+  {
+   "id": "unr-chat-en-03",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Which bus goes to the airport from the city centre?",
+   "passage": "Our cat finally let me brush her today! She purred for about two minutes and then wandered off. I think the trick is to use the soft brush and to wait until she is sleepy. Her fur is so thick that I filled a whole bag. Tomorrow I will try the claws, wish me luck. The vet said to trim only the tips. She hates the carrier though, so we are practising with treats inside it. Anyway, she looks very fluffy now and the sofa is covered in hair."
+  },
+  {
+   "id": "unr-document-en-03",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "What are the usual symptoms of a common cold?",
+   "passage": "Practising scales on the piano builds finger strength and a steady rhythm. Start slowly with a metronome set to sixty beats per minute. Play each scale with both hands and increase the tempo only when every note is even."
+  },
+  {
+   "id": "unr-chat-en-04",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Is the swimming pool open on Sundays?",
+   "passage": "Pool is a table game played with sixteen balls and a cue stick."
+  },
+  {
+   "id": "unr-document-en-04",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "How do I change the engine oil in my car?",
+   "passage": "The school science fair will take place in the main hall on the second Thursday of the term. Each class may enter up to three projects. Projects must be set up between eight and nine in the morning. Judges will walk around from ten o'clock onward. Students should be ready to explain their question, method and result in two minutes. Posters need a title, a short summary and a labelled diagram. Parents are welcome from half past one. Prizes will be announced at the end of the afternoon in the same hall. Please take all material home by half past four."
+  },
+  {
+   "id": "unr-chat-en-05",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Where can I park near the stadium on match day?",
+   "passage": "Tomorrow looks cloudy with a light breeze from the west, and temperatures will stay around twelve degrees."
+  },
+  {
+   "id": "unr-document-en-05",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Can I deduct my home office on my tax return?",
+   "passage": "Jazz grew out of the music communities of New Orleans, blending brass band marches, blues and ragtime. Improvisation became its central feature."
+  },
+  {
+   "id": "unr-chat-en-06",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "What is a good recipe for lentil soup?",
+   "passage": "The train was held at the junction for nearly an hour because of a signal fault. People started to open their sandwiches and a few passengers went to chat in the corridor. The conductor apologised twice over the speaker. Then the lights flickered and we rolled forward slowly. A child behind me counted every tree we passed. We reached the terminus almost ninety minutes late. The platform was crowded with people waiting to board. I think the next one is even more delayed, so I am glad we left early. Anyway, I am home now and having tea."
+  },
+  {
+   "id": "unr-chat-fr-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Comment puis-je ouvrir un compte en banque en ligne ?",
+   "passage": "Nous avons pique-niqué sur la rive du fleuve, près d'un vieux pont de pierre."
+  },
+  {
+   "id": "unr-document-fr-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Quelle est la meilleure recette de tarte aux pommes ?",
+   "passage": "Le réglage d'un vélo de course commence par la hauteur de la selle. Le genou doit rester légèrement fléchi quand la pédale est en bas. Ensuite on vérifie l'alignement du guidon et la tension des câbles de frein. Une chaîne propre et huilée réduit l'usure des pignons. On contrôle aussi la pression des pneus avant chaque sortie. Les écrous des roues doivent être serrés régulièrement. Enfin, un petit tour d'essai dans une rue calme permet de confirmer que tout fonctionne bien."
+  },
+  {
+   "id": "unr-chat-fr-02",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Peux-tu me dire à quelle heure part le prochain train pour Lyon ?",
+   "passage": "Ma tante a planté des rosiers dans le jardin ce week-end, ils sont magnifiques."
+  },
+  {
+   "id": "unr-document-fr-02",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Comment déclarer mes revenus de l'année dernière ?",
+   "passage": "L'orchestre répète chaque mardi soir dans la salle de musique du collège. Les violons arrivent un peu plus tôt pour s'accorder. Les nouveaux musiciens sont invités à venir écouter avant de s'inscrire."
+  },
+  {
+   "id": "unr-chat-fr-03",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Quel temps fera-t-il demain à Marseille ?",
+   "passage": "Mon chat a encore renversé son bol d'eau sur le carrelage de la cuisine !"
+  },
+  {
+   "id": "unr-document-fr-03",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Comment installer une application sur mon téléphone ?",
+   "passage": "Le marché de la ville se tient tous les samedis matin sur la place centrale. Les producteurs locaux y vendent des fruits, des fromages et du miel. On y trouve aussi des fleurs coupées et du pain frais."
+  },
+  {
+   "id": "unr-chat-fr-04",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Où puis-je faire réparer ma machine à laver ?",
+   "passage": "Hier soir, on a regardé un match de rugby à la télévision avec les voisins. L'ambiance était incroyable et tout le monde criait à chaque essai. Les enfants ont fini par s'endormir sur le canapé. Nous avons mangé des chips et bu du cidre jusqu'à minuit. L'équipe locale a perdu de justesse, mais personne n'était vraiment triste. On refera ça le mois prochain, promis. Il faudra juste prévoir plus de chaises, car il y avait trop de monde. Bref, super soirée."
+  },
+  {
+   "id": "unr-document-fr-04",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Quels sont les symptômes d'une grippe saisonnière ?",
+   "passage": "La rentrée scolaire aura lieu le premier lundi de septembre. Les élèves devront apporter leur trousse et un cahier de brouillon."
+  },
+  {
+   "id": "unr-chat-fr-05",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Comment congeler des haricots verts sans perdre leur goût ?",
+   "passage": "Le concert de samedi commence à vingt heures, les portes ouvrent à dix-neuf heures trente. Il y aura un petit bar dans le hall."
+  },
+  {
+   "id": "unr-chat-de-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie kann ich mein Girokonto bei der Bank kündigen?",
+   "passage": "Am Ufer der Elbe haben wir gestern lange auf einer Bank gesessen und die Schiffe beobachtet."
+  },
+  {
+   "id": "unr-document-de-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie lange muss ich einen Hefezopf im Ofen backen?",
+   "passage": "Der Verein trifft sich jeden Donnerstag um neunzehn Uhr im Gemeindehaus. Neue Mitglieder sind herzlich willkommen. Die Jahresversammlung findet im Frühling statt."
+  },
+  {
+   "id": "unr-chat-de-02",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wann kommt der nächste Zug nach München?",
+   "passage": "Mein Hund hat heute im Garten ein riesiges Loch gegraben, es sieht aus wie ein Krater."
+  },
+  {
+   "id": "unr-document-de-02",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie ändere ich die Sprache an meinem Fernseher?",
+   "passage": "Der Wanderweg beginnt am Parkplatz am Waldrand und führt zunächst durch einen dichten Buchenwald. Nach etwa einer Stunde erreicht man eine kleine Lichtung mit einer Holzbank. Von dort aus steigt der Pfad steil zum Gipfel an. Oben bietet sich bei klarem Wetter ein weiter Blick über das Tal. Im Sommer sollte man früh starten, weil mittags Gewitter möglich sind. Feste Schuhe und ausreichend Wasser sind wichtig. Der Abstieg erfolgt auf demselben Weg oder über den längeren Panoramaweg. Eine Hütte am Weg verkauft Suppe und Kuchen."
+  },
+  {
+   "id": "unr-chat-de-03",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Was ist ein gutes Rezept für Kartoffelsuppe?",
+   "passage": "Morgen soll es regnen, am Wochenende kommt dann wieder die Sonne raus."
+  },
+  {
+   "id": "unr-document-de-03",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Welche Impfungen brauche ich vor einer Reise nach Spanien?",
+   "passage": "Die Stadtbibliothek hat ab nächster Woche neue Öffnungszeiten. Montags bleibt sie geschlossen, an den übrigen Tagen öffnet sie um zehn Uhr. Für Kinder gibt es freitags eine Vorlesestunde."
+  },
+  {
+   "id": "unr-chat-de-04",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie repariere ich einen tropfenden Wasserhahn?",
+   "passage": "Ich habe gestern ein tolles Konzert gesehen, die Band hat zwei Stunden lang gespielt. Das Publikum hat laut mitgesungen. Der Sänger hat zum Schluss noch drei Zugaben gegeben. Danach sind wir noch auf ein Bier in die Kneipe gegangen. Dort lief leider zu laute Musik, man konnte sich kaum unterhalten. Um Mitternacht sind wir dann mit dem Taxi heimgefahren. Heute bin ich ziemlich müde. Aber es hat sich auf jeden Fall gelohnt, ich würde sofort wieder hingehen."
+  },
+  {
+   "id": "unr-document-de-04",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie bewerbe ich mich auf eine Stelle als Buchhalter?",
+   "passage": "Rosen schneidet man am besten im zeitigen Frühjahr, kurz bevor sie austreiben. Dabei werden abgestorbene und schwache Triebe entfernt."
+  },
+  {
+   "id": "unr-chat-de-05",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wo finde ich das Ladekabel für meinen Laptop?",
+   "passage": "Der Nachbar hat gestern Abend sehr schön Gitarre gespielt, wir haben bis spät auf dem Balkon zugehört."
+  },
+  {
+   "id": "unr-chat-nl-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Hoe kan ik mijn bankpas blokkeren als ik hem kwijt ben?",
+   "passage": "We zaten aan de oever van de rivier op een houten bank en keken naar de eenden."
+  },
+  {
+   "id": "unr-document-nl-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Hoe lang moet ik een appeltaart in de oven laten staan?",
+   "passage": "De fietsenstalling bij het station sluit om middernacht. Fietsen die langer dan vier weken blijven staan, worden verwijderd."
+  },
+  {
+   "id": "unr-chat-nl-02",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Hoe laat vertrekt de volgende trein naar Utrecht?",
+   "passage": "Mijn kat heeft vandaag een muis in de tuin gevangen en hem trots voor de deur gelegd."
+  },
+  {
+   "id": "unr-document-nl-02",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Hoe stel ik een nieuw wachtwoord in voor mijn e-mail?",
+   "passage": "De wandelroute begint bij de parkeerplaats aan de rand van het bos en loopt langs een smalle beek. Na een kilometer kom je bij een open veld met hoog gras. Daar staat een uitkijktoren die je kunt beklimmen. Vanaf de top zie je de dorpen in de verte en de rivier die door het landschap kronkelt. De route gaat verder door de duinen naar het strand. Neem goede schoenen mee, want het pad kan nat zijn na regen. Onderweg zijn twee bankjes om even te rusten. In het café aan het einde kun je koffie met appelgebak krijgen."
+  },
+  {
+   "id": "unr-chat-nl-03",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Wat is het weer morgen in Rotterdam?",
+   "passage": "Gisteren hebben we een film gekeken over een groep vrienden die een oude boot repareren. Hij was echt grappig. Daarna zijn we pizza gaan eten bij de Italiaan op de hoek. De bediening was traag, maar het eten was lekker. Mijn broer vertelde over zijn nieuwe baan, hij begint volgende maand. We hebben tot elf uur gepraat. Toen zijn we met de fiets naar huis gegaan door de regen. Eenmaal thuis hebben we thee gedronken en meteen geslapen. Echt een fijne avond dus."
+  },
+  {
+   "id": "unr-document-nl-03",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Welke vaccinaties heb ik nodig voor een reis naar Thailand?",
+   "passage": "Basisschool De Regenboog organiseert op vrijdag een sportdag voor alle groepen. De kinderen spelen estafettespelen en voetbal op het schoolplein. Ouders mogen komen kijken vanaf twee uur. Neem sportkleding en een flesje water mee."
+  },
+  {
+   "id": "unr-chat-nl-04",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Waar kan ik mijn kapotte wasmachine laten repareren?",
+   "passage": "De zon schijnt eindelijk weer, ik ga vanmiddag de tuin in om de tomaten te water geven."
+  },
+  {
+   "id": "unr-document-nl-04",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Hoe vraag ik huurtoeslag aan?",
+   "passage": "Bij het kweken van tomaten is een zonnige, beschutte plek belangrijk. Zaai in het voorjaar binnen en plant de jonge plantjes pas buiten als er geen nachtvorst meer is. Geef regelmatig water, maar vermijd natte bladeren."
+  },
+  {
+   "id": "unr-chat-nl-05",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Kun je me helpen met het installeren van een printer?",
+   "passage": "Het concert van zaterdag begint om acht uur, de deuren gaan om half acht open."
+  },
+  {
+   "id": "unr-chat-es-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Cómo puedo abrir una cuenta bancaria desde casa?",
+   "passage": "Nos sentamos en la orilla del río a comer bocadillos mientras pasaban los patos."
+  },
+  {
+   "id": "unr-document-es-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Cuánto tiempo hay que hornear una tortilla de patatas?",
+   "passage": "El campeonato de natación se celebrará el próximo sábado en la piscina municipal. Los niños de entre ocho y diez años competirán por la mañana. Las pruebas de adultos serán por la tarde. Se ruega llegar con media hora de antelación."
+  },
+  {
+   "id": "unr-chat-it-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "it",
+   "hardNegative": false,
+   "query": "A che ora parte il prossimo treno per Firenze?",
+   "passage": "Ieri ho piantato i basilici sul balcone, speriamo che crescano bene."
+  },
+  {
+   "id": "unr-document-it-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "it",
+   "hardNegative": false,
+   "query": "Come posso cambiare la password del mio account email?",
+   "passage": "La biblioteca comunale resterà chiusa lunedì per lavori di pulizia. Gli orari normali riprenderanno da martedì. Le restituzioni dei libri sono possibili nella cassetta all'ingresso."
+  },
+  {
+   "id": "unr-chat-pt-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "pt",
+   "hardNegative": false,
+   "query": "Como faço para renovar o meu cartão de cidadão?",
+   "passage": "Hoje o jogo de futebol foi emocionante, o nosso time ganhou por três a dois."
+  },
+  {
+   "id": "unr-document-pl-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "pl",
+   "hardNegative": false,
+   "query": "Jak upiec dobry chleb na zakwasie w domowym piekarniku?",
+   "passage": "Szkoła podstawowa organizuje w piątek dzień sportu dla wszystkich klas. Dzieci wezmą udział w biegach i grach zespołowych na boisku. Rodzice mogą przyjść i kibicować od godziny czternastej. Prosimy o wygodne obuwie i butelkę wody."
+  },
+  {
+   "id": "unr-chat-sv-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "sv",
+   "hardNegative": false,
+   "query": "Hur byter jag lösenord på mitt wifi-nätverk?",
+   "passage": "Min katt hoppade upp på bordet i morse och välte en hel kopp kaffe."
+  },
+  {
+   "id": "unr-document-ja-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "ja",
+   "hardNegative": false,
+   "query": "電車の時刻表はどこで確認できますか？",
+   "passage": "公園の桜は四月の初めに満開になります。週末には多くの家族がお弁当を持って花見に訪れます。夕方にはライトアップも行われます。"
+  },
+  {
+   "id": "unr-chat-zh-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "zh",
+   "hardNegative": false,
+   "query": "我想知道明天的天气怎么样？",
+   "passage": "我昨天在厨房做了红烧肉，味道很好，家人都说想再吃一次。"
+  },
+  {
+   "id": "unr-document-pt-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "pt",
+   "hardNegative": false,
+   "query": "Como posso pedir um reembolso de uma compra online?",
+   "passage": "O festival de jazz acontece no parque da cidade durante o primeiro fim de semana de junho. Haverá três palcos com bandas locais e convidadas. A entrada é gratuita até ao meio-dia."
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "baseCommit": "bb31229ea1a06ffc014ce5813a7df65d17cc4125",
+  "baseTree": "e133f35dc71dd9fb62f179da7bfd50feac1eadd3",
+  "controllerReleaseSourceSha256": "2f23340ca8e0369654bbf74d6de7f84aae7f77a2467fe81f7e9a9f8f7c19bde7",
+  "frontendDigest": "717ce45d1e2e5f17de765ffdf7cb7a12a40dff4507a350e7684b0bbce2a95c1d",
+  "installationToolSha256": "12b7ba349ca1b43e54c85f1a6dee3a238f6ae6f2b61df2afe397103b6c869ea4",
+  "layout": "application-support",
+  "schema": 1
+}

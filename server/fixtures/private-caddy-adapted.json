@@ -1,0 +1,119 @@
+{
+	"admin": {
+		"disabled": true,
+		"config": {
+			"persist": false
+		}
+	},
+	"logging": {
+		"logs": {
+			"default": {
+				"writer": {
+					"output": "discard"
+				}
+			}
+		}
+	},
+	"storage": {
+		"module": "file_system",
+		"root": "/private/tmp/check/tls"
+	},
+	"apps": {
+		"http": {
+			"grace_period": 5000000000,
+			"servers": {
+				"srv0": {
+					"listen": [
+						"127.0.0.1:8443"
+					],
+					"read_timeout": 15000000000,
+					"read_header_timeout": 10000000000,
+					"write_timeout": 20000000000,
+					"idle_timeout": 5000000000,
+					"max_header_bytes": 8000,
+					"routes": [
+						{
+							"match": [
+								{
+									"host": [
+										"zeroos.home.arpa"
+									]
+								}
+							],
+							"handle": [
+								{
+									"handler": "subroute",
+									"routes": [
+										{
+											"handle": [
+												{
+													"handler": "request_body",
+													"max_size": 1048576
+												},
+												{
+													"handler": "reverse_proxy",
+													"headers": {
+														"request": {
+															"delete": [
+																"X-Forwarded-For",
+																"X-Forwarded-Host",
+																"X-Forwarded-Proto"
+															],
+															"set": {
+																"X-Zeroos-Client-Addr": [
+																	"{http.request.remote.host}"
+																]
+															}
+														}
+													},
+													"request_buffers": 1048577,
+													"upstreams": [
+														{
+															"dial": "unix//private/tmp/check/control/api.sock"
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							"terminal": true
+						}
+					],
+					"automatic_https": {
+						"disable_redirects": true
+					},
+					"strict_sni_host": true,
+					"protocols": [
+						"h1",
+						"h2"
+					]
+				}
+			}
+		},
+		"pki": {
+			"certificate_authorities": {
+				"local": {
+					"install_trust": false
+				}
+			}
+		},
+		"tls": {
+			"automation": {
+				"policies": [
+					{
+						"subjects": [
+							"zeroos.home.arpa"
+						],
+						"issuers": [
+							{
+								"module": "internal"
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+}

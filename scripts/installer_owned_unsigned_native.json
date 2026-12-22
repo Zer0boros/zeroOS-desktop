@@ -1,0 +1,274 @@
+{
+  "Python": {
+    "sha256": "3e4c0db837cd9f8884311c1e587d0747b2a4ae6f15d1e525b50f517a17f3e56a",
+    "linkeditVMSize": 753664
+  },
+  "Resources/Python.app/Contents/MacOS/Python": {
+    "sha256": "2e715800b558bb4a45eca17bdd2a07fb35d2acfb94936693f249ce19804f85b1",
+    "linkeditVMSize": 16384
+  },
+  "bin/python3.12": {
+    "sha256": "46dad14c9ccaff3965136834b70890e0854623cfa9f5b142d9045013b479fff2",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_asyncio.cpython-312-darwin.so": {
+    "sha256": "25302a56785af247877156625a23d01300d0c4d67f8cb32adc7abca2ba3ba858",
+    "linkeditVMSize": 32768
+  },
+  "lib/python3.12/lib-dynload/_bisect.cpython-312-darwin.so": {
+    "sha256": "35fcf1c41bb77b55a6b64f7b9439180dcffc151356351d0d3375fdd9d7bd57c6",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_blake2.cpython-312-darwin.so": {
+    "sha256": "2c892888374eb42c0a385b58a3563899e2ab2dd68dff672f25d550b3444ebfdd",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_bz2.cpython-312-darwin.so": {
+    "sha256": "232a6cf4d67c0fd708383493f07e90d4693c068b535a8ddc6ac3f1d1419ace72",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_codecs_cn.cpython-312-darwin.so": {
+    "sha256": "0c0f76f5cc7fec9ac33bb62e60ae6a6dad4a052893bc4b6719394026b347052e",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_codecs_hk.cpython-312-darwin.so": {
+    "sha256": "09ea507e672b384ee69a722b335c2af34ef6807abfbc9c0aeebe3a9a6c9b8226",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_codecs_iso2022.cpython-312-darwin.so": {
+    "sha256": "8105523ee86d6ba06d65aea30fe6e6df900664c68f904dcd5b2fb11024876799",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_codecs_jp.cpython-312-darwin.so": {
+    "sha256": "6d92351c5645b5f67b143090943111441f572dcd8d145eba07979daaa5f813ac",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_codecs_kr.cpython-312-darwin.so": {
+    "sha256": "148fe14ddfe40522e52c403ee7335fd1c7b8b7ba81c250d23f936c4e012e78c9",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_codecs_tw.cpython-312-darwin.so": {
+    "sha256": "c667d1c40ab04ef2113c0e7eb1b265eb78ecfd21e4e46235dfecce4388859839",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_contextvars.cpython-312-darwin.so": {
+    "sha256": "f687d4bc93bb53030a46194645b852c82bc8ce56e4f86e92223eb2414f6ac932",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_crypt.cpython-312-darwin.so": {
+    "sha256": "29632a1aa648d951d4ef798a3176d18ad6f5701d760d89b496b8403af15046da",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_csv.cpython-312-darwin.so": {
+    "sha256": "246d1880c7f2b772bf66666811887c6ea8c580fb47f3a6723221a27514fe7bc9",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_ctypes.cpython-312-darwin.so": {
+    "sha256": "c8b4eaa540b5eca342543fe7beeebeebac665d266c9dec7c2c0e77f27f25bd70",
+    "linkeditVMSize": 32768
+  },
+  "lib/python3.12/lib-dynload/_curses.cpython-312-darwin.so": {
+    "sha256": "8a33320d07dd883dfd5b6eb0c4a5cee284af94c2d37012c14485353719b2713f",
+    "linkeditVMSize": 32768
+  },
+  "lib/python3.12/lib-dynload/_curses_panel.cpython-312-darwin.so": {
+    "sha256": "84e8aa8ffee3aaaee760b9469afe04bb4c3606c0acf13b2a6243700e1375315b",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_datetime.cpython-312-darwin.so": {
+    "sha256": "0595e160e7998451ccc46cd0a364a44f246d60b7a804c981a0d9af85207eaf5a",
+    "linkeditVMSize": 32768
+  },
+  "lib/python3.12/lib-dynload/_decimal.cpython-312-darwin.so": {
+    "sha256": "a0c246f5247fa081177974f8d476b4db58d4d03348213e3f3e4ec6fe3341609c",
+    "linkeditVMSize": 32768
+  },
+  "lib/python3.12/lib-dynload/_elementtree.cpython-312-darwin.so": {
+    "sha256": "cec2ca5c0de7e2ed80fb75f17dee2828105c61b4b51ae94ad05fa9ce12b81ed6",
+    "linkeditVMSize": 32768
+  },
+  "lib/python3.12/lib-dynload/_hashlib.cpython-312-darwin.so": {
+    "sha256": "ceb78c73dfa1ac2d3434e2347b5b866d915736e37439874fe646adec9edfac28",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_heapq.cpython-312-darwin.so": {
+    "sha256": "9092c8580bd02c8e062a00ddde403298a57db776b665360d773ecb4506b7246c",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_json.cpython-312-darwin.so": {
+    "sha256": "a218327e0b9db4481a12198d3ffe3e2667bba3d582dc3bc127e21b88a3eb33aa",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_lsprof.cpython-312-darwin.so": {
+    "sha256": "78d34da42d4b11fb6054a241dc1d56edbc70bad23515c8542c83b5121dffe933",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_lzma.cpython-312-darwin.so": {
+    "sha256": "6b93ea885ada83af6d40ea656b86a0eb3329dda95de6f81a045679ecf2c687d0",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_md5.cpython-312-darwin.so": {
+    "sha256": "df19e5c79c28b26420805cf382f068f290c323069ec761260a5f8a7fe4ce44f4",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_multibytecodec.cpython-312-darwin.so": {
+    "sha256": "1452a51d8e3fecc398b465348190c24c15915346f0824798224f7f0a3b515ac4",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_multiprocessing.cpython-312-darwin.so": {
+    "sha256": "e7a311830000671fceca0d1088bcaaa8c068101d1bcd53dd6c41fb31b046f2ad",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_opcode.cpython-312-darwin.so": {
+    "sha256": "616725cc72c0cf7fe6a87db5f491c6985e0ee450cb57511f3ab97558fde25ed8",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_pickle.cpython-312-darwin.so": {
+    "sha256": "2194f9cbd49570f90e94b1e80ecf5439adf1b66c837261fa661c85ef86b95eab",
+    "linkeditVMSize": 32768
+  },
+  "lib/python3.12/lib-dynload/_posixshmem.cpython-312-darwin.so": {
+    "sha256": "2dfa3d3fc9b5a05758e549da83137c6f3c8a1291fbf22bfcbbe5485a7179f9c0",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_posixsubprocess.cpython-312-darwin.so": {
+    "sha256": "da3a9f5ef75721c240dedfee619556b4c7f19139b26ed5de341f04f3919bc70f",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_queue.cpython-312-darwin.so": {
+    "sha256": "f4db47c703998caf64a4ac6a884b3004717273c4797588b6c6f8722cf279272a",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_random.cpython-312-darwin.so": {
+    "sha256": "9f9f8a747e4039e154605d617a25467af6f27b22a154e3e26bc346b81c171efd",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_scproxy.cpython-312-darwin.so": {
+    "sha256": "2da4848f95ce05bf684ddb63954712d675bfafb8e2b42d5209c800026b4fc6ba",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_sha1.cpython-312-darwin.so": {
+    "sha256": "b0b78a8fb229687cd370a6d5cc16dde26df87a96f459f4224ae1606e4fd77a4b",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_sha2.cpython-312-darwin.so": {
+    "sha256": "5884176ea511024651baa5b1f85990d73f7dfc2a2cc3f2a4cba7869a4c763867",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_sha3.cpython-312-darwin.so": {
+    "sha256": "49346cfd4b4e9fe154908660600f55a6e6524fc570039c1052386248b11a763b",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_socket.cpython-312-darwin.so": {
+    "sha256": "5ac113c22b35b79e6c9a6a9a02ee5facae28a271d7cfbdab7f6ec9eb18838c10",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_sqlite3.cpython-312-darwin.so": {
+    "sha256": "df579453f58e4982548fee78d2c1fd4d5b323eb03b0003199a405e14e2fec048",
+    "linkeditVMSize": 32768
+  },
+  "lib/python3.12/lib-dynload/_ssl.cpython-312-darwin.so": {
+    "sha256": "9ccf5d9ce3e9bb9dd65f71ae770ae54b5667376cdb89cfe0964befb45ebf8671",
+    "linkeditVMSize": 49152
+  },
+  "lib/python3.12/lib-dynload/_statistics.cpython-312-darwin.so": {
+    "sha256": "4c1e1006a5cf5377fd52f3129ab0c3df5f5b3216d81abc4498d61d5a8284d828",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_struct.cpython-312-darwin.so": {
+    "sha256": "eee6eb9004f2a74575db00d2da62bb8a1c798b877bb0cd5c0ee559b2870c3d3d",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_uuid.cpython-312-darwin.so": {
+    "sha256": "53a459cb6f520068f9c5f543d897f2807fc806fc1b37fa8f91d92642b34fc542",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/_zoneinfo.cpython-312-darwin.so": {
+    "sha256": "94f94d49002e607eedff21d1039a5bf2fbaef7902707b5d6b67fa5141ab75e93",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/array.cpython-312-darwin.so": {
+    "sha256": "f731b2ba2cf93c1e5cf2e73e10a92aa5a2534e05ba8f41d8092e9672fab7f0f3",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/audioop.cpython-312-darwin.so": {
+    "sha256": "115c4cb5b51b743df3947acb7a2c693a9acaa09962879a705eb492e604bd16cc",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/binascii.cpython-312-darwin.so": {
+    "sha256": "629b66a91b7dc4f33c6a93ace3475ad52074adec89c5f56adb63304296b2b123",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/cmath.cpython-312-darwin.so": {
+    "sha256": "3c0a1b3deefad7ef9d12ee0bfc8fe82e5db4ca10a82f8dd09a0c256f099c7e22",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/fcntl.cpython-312-darwin.so": {
+    "sha256": "7d9ace04dd7c7feabedac3aa561e9933f31d1d51bde48184a4c77f2977b94b48",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/grp.cpython-312-darwin.so": {
+    "sha256": "7b14add4709f7f0321538ee781b889a7a0759d90fff7688952abe55f4ff85c69",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/math.cpython-312-darwin.so": {
+    "sha256": "7eb28b57cd7f8859415420a1ae588d4d7212f3fed75067bb7247fa48a84c0895",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/mmap.cpython-312-darwin.so": {
+    "sha256": "286d5052b7edaefb70c579e1d1b665ff9cbcb364937b601d3a63c333cf8afea5",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/nis.cpython-312-darwin.so": {
+    "sha256": "c6639e0d0dd4ec16c3bbc0ad4d5459044f37cd4c41e890637b9d54d05e83ef5f",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/pyexpat.cpython-312-darwin.so": {
+    "sha256": "145f0219d2fe93ad8897551296f3053752756e438a69e544af5d5977d92735e6",
+    "linkeditVMSize": 32768
+  },
+  "lib/python3.12/lib-dynload/resource.cpython-312-darwin.so": {
+    "sha256": "d49eec355959ec0f865b5128c2819d89f652d940c5f84e0ea7cf8252a51b8d63",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/select.cpython-312-darwin.so": {
+    "sha256": "b08e921e0317b13eff5234e2ed0ebc3a8e6aa6d3240eccb47d1748f59ef9b6db",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/syslog.cpython-312-darwin.so": {
+    "sha256": "a516f6fa8b606ba3e75686c7a434ea1c1fc11e57a53ab9c1e3f8c14fa32b3a27",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/termios.cpython-312-darwin.so": {
+    "sha256": "b5f1763410af83b7e8f4c09baac70c82cfd35ddf47b5fa1ff4ce05bd3f196cfe",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/unicodedata.cpython-312-darwin.so": {
+    "sha256": "e029be592a7e791d1b4ce0ab0a2d3c66d6edff1505dc50895fd548f4b6f7b693",
+    "linkeditVMSize": 16384
+  },
+  "lib/python3.12/lib-dynload/zlib.cpython-312-darwin.so": {
+    "sha256": "1f6d8a258bf51c82a8823285f71f125cac3eae59cf5c8577a0e54ecbe64688b2",
+    "linkeditVMSize": 16384
+  },
+  "vendor/libcrypto.3.dylib": {
+    "sha256": "844736465980189a32b7db0e52360a0f642e70d2ddeabaca6efc05e1318a6d0b",
+    "linkeditVMSize": 917504
+  },
+  "vendor/liblzma.5.dylib": {
+    "sha256": "2d6d0417a28c8bdc95bb143f01eb2f5feb8f8b60f7297d97d8dfc2dc93010dfa",
+    "linkeditVMSize": 32768
+  },
+  "vendor/libmpdec.4.dylib": {
+    "sha256": "da1a01b8ad24ce3ed9833e2ae246227eb7b1aa6d36f5a0a3d23f1c47b7484f3e",
+    "linkeditVMSize": 32768
+  },
+  "vendor/libsqlite3.dylib": {
+    "sha256": "f3497fe2c310c190df6f1231a5ebbdb76df32f8823fbf7618927720616a94843",
+    "linkeditVMSize": 131072
+  },
+  "vendor/libssl.3.dylib": {
+    "sha256": "8e337e2389454bc50bf4af1a2dde2290e1b524e93e1b2616ad7b52558ffb19b4",
+    "linkeditVMSize": 212992
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "buildVersion": "58",
+  "controllerIntentsSha256": "6a9265a02408beff5543ca4778ec5e924aeaea682b00463edfc0c85080dbcb0b",
+  "frontendDigest": "d8dee9c95adaf6bddeee7b06e6f7e48c97d1f445b6bd8fbe88bb77d15f2b5439",
+  "launcherSha256": "d7bbf32d6e26ba2b3d17da38719456bde8a067f30e7064b9e1ef58d26b174a1b",
+  "productCommit": "cce54af46beedc4bc7e18a49800b3d5e78db3da2",
+  "productInventorySha256": "6a0ee49c251e477a3cce61255c0c522f5918fda8c81947d9a57d8273c6fa3fe4",
+  "productTree": "c46d227240bbb4f0baa9d6630f45c66189696aa1",
+  "releaseID": "zeroos-run58-20261011",
+  "schema": 1
+}

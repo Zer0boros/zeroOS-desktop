@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import { test, after } from 'node:test';
+import { fixture, workspace, permissions, coding, profile, fs, path, home } from './codingWorkspace.fixture.js';
+import { openCodingAgentSessions, validateAgentSessions } from './agentSessions.js';
+import { workspaceHash, parseWorkspaceFields } from './codingWorkspaceForms.js';
+import { ordinaryOperations } from './ordinaryOperations.js';
+
+test('R13-F2 verified helper refusal is durable no-start, charged and normally stoppable', async () => {
+ const f = await fixture(), w = await workspace.registerWorkspace(f.root, f.folder), grantId = `ws_${crypto.randomUUID()}`;
+ await permissions.grantWorkspaceAtRoot(f.root, { id: grantId, workspaceId: w.id, root: w.root, scopes: [{ kind: 'root', path: '' }], operations: ['create'] });
+ const thread = await workspace.createWorkspaceThread(f.root, w.id), messages: string[] = [];
+ const run = await workspace.beginWorkspaceTurn({ root: f.root, threadId: thread.id, expectedRevision: 0, idempotencyId: 'refusal', requestText: 'refusal', grantId, helper: { ...profile, sha256: '0'.repeat(64) }, observe: async m => { messages.push(String(m.type)); } });
+ if (run.duplicate) throw new Error('duplicate');
+ const record = await run.create('nested/no.txt', 'charged payload');
+ assert.equal(record.state, 'not_applied'); assert.equal(record.helper, null); assert.equal(record.prepared, null);
+ assert.deepEqual(messages, []); assert.deepEqual(await fs.readdir(f.folder), []);
+ assert.equal(await workspace.reconcileWorkspaceWrite(record), 'not_applied');
+ const s = await coding.readCodingWorkspaceStore(f.root); assert.equal(s.artifacts.length, 1); assert.equal(s.artifacts[0].bytes, 15); assert.equal(s.artifacts[0].allocation?.state, 'present');
+ assert.equal(record.notStarted?.stage, 'verification'); assert.match(record.notStarted!.reason, /Unqualified/);
+ const fields = { workspaces: s.workspaces, threads: s.threads, artifacts: s.artifacts, writes: [record], reservations: s.reservations };
+ for (const changed of [ { notStarted: {} }, { notStarted: { stage: 'assumed', reason: 'missing helper' } }, { notStarted: { ...record.notStarted, extra: true } }, { state: 'unknown' }, { helper: { pid: 1, sec: 1, usec: 1, exit: 0, signal: null, settled: true } }, { observed: { ...record.observed, created: ['nested'] } } ]) assert.throws(() => parseWorkspaceFields({ ...fields, writes: [{ ...record, ...changed }] }), /workspace/);
+ const historical = structuredClone(record); delete historical.notStarted; historical.state = 'intended'; historical.observed = null;
+ assert.equal(await workspace.reconcileWorkspaceWrite(historical), 'unknown');
+ assert.equal(await fs.readFile(path.join(f.root, s.artifacts[0].relative), 'utf8'), 'charged payload');
+ const owner = await openCodingAgentSessions(f.root), runtime = (await owner.snapshot())!, session = runtime.sessions.find(s => s.id === run.turn.sessionId)!;
+ assert.equal(session.calls[0].outcome, 'failed');
+ await workspace.verifyWorkspaceRuntimeReceipt(f.root, session.origin as import('./agentSessionContracts.js').WorkspaceOrigin, { kind: 'workspace-evidence', version: 1, turnId: run.turn.id, referenceId: record.id, sha256: workspaceHash(JSON.stringify(record)) });
+ await assert.rejects(workspace.verifyWorkspaceRuntimeReceipt(f.root, session.origin as import('./agentSessionContracts.js').WorkspaceOrigin, { kind: 'workspace-evidence', version: 1, turnId: run.turn.id, referenceId: record.id, sha256: '0'.repeat(64) }), /not confirmed/);
+ await assert.rejects(run.complete()); await run.stop(); await workspace.assertWorkspaceQuiescent(f.root);
+ assert.equal(ordinaryOperations.hasWork(), false); assert.equal((await coding.readCodingWorkspaceStore(f.root)).reservations[0].state, 'released');
+ assert.ok(!(await validateAgentSessions(f.root))!.sessions[0].events.some(e => e.kind === 'SESSION_COMPLETED'));
+ const next = await workspace.beginWorkspaceTurn({ root: f.root, threadId: thread.id, expectedRevision: 1, idempotencyId: 'next', requestText: 'next', grantId, helper: profile });
+ if (next.duplicate) throw new Error('duplicate'); assert.equal((await next.create('yes.txt', 'yes')).state, 'applied'); await next.complete();
+});
+after(() => console.log(`R13_NOSTART_HOME ${home}`));

@@ -1,0 +1,51 @@
+{
+  "profile": "z-image-turbo-4bit-mflux",
+  "modelLabel": "Z-Image Turbo (4-bit)",
+  "defaultSize": {
+    "width": 1024,
+    "height": 1024
+  },
+  "minSide": 256,
+  "standardMaxSide": 1024,
+  "alignment": 16,
+  "presets": [
+    {
+      "label": "Square · 512 × 512",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "label": "Square · 1024 × 1024",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "label": "Landscape 4:3 · 1024 × 768",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "label": "Wide 16:9 · 1024 × 576",
+      "width": 1024,
+      "height": 576
+    },
+    {
+      "label": "Portrait 3:4 · 768 × 1024",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "label": "Phone wallpaper 9:16 · 576 × 1024",
+      "width": 576,
+      "height": 1024
+    },
+    {
+      "label": "Landscape 3:2 · 1536 × 1024",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "maxSide": 1536,
+  "estimatedBaseGiB": 10,
+  "estimatedGiBPerMebiPixel": 4
+}

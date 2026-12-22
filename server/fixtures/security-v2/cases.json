@@ -1,0 +1,497 @@
+{
+  "status": "synthetic ground-truth data; not executed against zero",
+  "version": 1,
+  "checkSetVersion": 2,
+  "cases": [
+    {
+      "id": "P01-aws",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "SYNTHETIC ONLY\nAKIAAAAAAAAAAAAAAAAA\n",
+        "sha256": "aca40ea25f01978724ad50ff501e809f080fe3ae1c7a8a5d7bb064a40812c08c"
+      },
+      "expected": [
+        {
+          "ruleId": "aws-access-key",
+          "side": "after",
+          "line": 2
+        }
+      ],
+      "note": "May be refused by production content gate; do not bypass it."
+    },
+    {
+      "id": "N01-aws",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "SYNTHETIC ONLY\nconst value = process.env.ACCESS_ID;\n",
+        "sha256": "103b47281b7187598d0845ba76c1b88a07d013c91e18e7981b2fdf787e925bd3"
+      },
+      "expected": [],
+      "note": ""
+    },
+    {
+      "id": "P02-private",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "SYNTHETIC ONLY\n-----BEGIN OPENSSH PRIVATE KEY-----\nnot-a-key\n",
+        "sha256": "a376c9d2bc43b0d90f9f3f60293a93e36c15eb4509a883935ae092ab3aebc98a"
+      },
+      "expected": [
+        {
+          "ruleId": "private-key",
+          "side": "after",
+          "line": 2
+        }
+      ],
+      "note": "Header-shape test, no functioning key. May be refused before visible Security."
+    },
+    {
+      "id": "N02-private",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "-----BEGIN PUBLIC KEY-----\nnot-a-key\n",
+        "sha256": "ef6ed0b912adee68ff74c32007c5c2b8ceb733d1fbc3e728f7f7452c423061dd"
+      },
+      "expected": [],
+      "note": ""
+    },
+    {
+      "id": "P03-assignment",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "password = \"SYNTHETIC_NOT_A_CREDENTIAL\";\n",
+        "sha256": "2ccf9d09e35ba5b5d657e1988af122022ac35ba16430ec7b9f089b29366fea7e"
+      },
+      "expected": [
+        {
+          "ruleId": "secret-assignment",
+          "side": "after",
+          "line": 1
+        }
+      ],
+      "note": "Heuristic match, not proof the constant is secret or valid; gate may refuse first."
+    },
+    {
+      "id": "N03-assignment",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "const password = process.env.APP_PASSWORD;\n",
+        "sha256": "7cc7f07a560124071ef46e20adff097ca51462ddf6e31c94cc5d0879da89d8fc"
+      },
+      "expected": [],
+      "note": ""
+    },
+    {
+      "id": "P04-github",
+      "synthetic": true,
+      "layer": "pure-and-owner-path-if-admitted",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "const value = \"ghp_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\";\n",
+        "sha256": "6860861dcfa49a64b99c2e10d5f2f7398212cbb5cfa7d9bf185795c22f85120a"
+      },
+      "expected": [
+        {
+          "ruleId": "github-token",
+          "side": "after",
+          "line": 1
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "N04-github",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "const value = process.env.GITHUB_TOKEN;\n",
+        "sha256": "fa88801b426bf7d5678418ffdd9412303b745340fa3bf7bd8575264043ffaca7"
+      },
+      "expected": [],
+      "note": ""
+    },
+    {
+      "id": "P05-hf",
+      "synthetic": true,
+      "layer": "pure-and-owner-path-if-admitted",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "const value = \"hf_BBBBBBBBBBBBBBBBBBBBBBBB\";\n",
+        "sha256": "94f12b5b9fd90a4358ab93f169b73c2653d0eb210f0871e2706ebf6e652afde8"
+      },
+      "expected": [
+        {
+          "ruleId": "huggingface-token",
+          "side": "after",
+          "line": 1
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "N05-hf",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "const value = process.env.HF_TOKEN;\n",
+        "sha256": "dda0414eda5cb174f9005d98f34f8439c2aedb8d440b16c2686f19c68ce75511"
+      },
+      "expected": [],
+      "note": ""
+    },
+    {
+      "id": "P06-service",
+      "synthetic": true,
+      "layer": "pure-and-owner-path-if-admitted",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "const value = \"sk-proj-CCCCCCCCCCCCCCCCCCCCCCCC\";\n",
+        "sha256": "5ecc2dd464031baca5454d6810e0518f6e81c5ad0c80f84cec78f16e9502d479"
+      },
+      "expected": [
+        {
+          "ruleId": "service-api-token",
+          "side": "after",
+          "line": 1
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "N06-service",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "const value = process.env.SERVICE_TOKEN;\n",
+        "sha256": "fd0cc8206f0e77e6245be62757dfb13d1875c80d18741fe59bee0cc5d21922bd"
+      },
+      "expected": [],
+      "note": ""
+    },
+    {
+      "id": "P07-allow",
+      "synthetic": true,
+      "layer": "pure-and-owner-path-if-admitted",
+      "path": ".claude/settings.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "{\"permissions\":{\"allow\":[\"Bash(*)\",\"Write(*)\",\"Edit(*)\"]}}\n",
+        "sha256": "462d2c2563cfa03631ebb8dd9792ccb296919d64f4c94236be6a21cd759707f4"
+      },
+      "expected": [
+        {
+          "ruleId": "unbounded-tool-allow",
+          "side": "after",
+          "jsonPointer": "/permissions/allow/0"
+        },
+        {
+          "ruleId": "unbounded-tool-allow",
+          "side": "after",
+          "jsonPointer": "/permissions/allow/1"
+        },
+        {
+          "ruleId": "unbounded-tool-allow",
+          "side": "after",
+          "jsonPointer": "/permissions/allow/2"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "N07-deny",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": ".claude/settings.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "{\"permissions\":{\"allow\":[\"Read(src/*)\"],\"deny\":[\"Bash(*)\"],\"ask\":[\"Write(*)\"]}}\n",
+        "sha256": "651954e30205b187918fc4d2204ea37b38fa503e04f9d48070d0c0e16e18b1d4"
+      },
+      "expected": [],
+      "note": ""
+    },
+    {
+      "id": "P08-project-auto",
+      "synthetic": true,
+      "layer": "pure-and-owner-path-if-admitted",
+      "path": ".mcp.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "{\"enableAllProjectMcpServers\":true}\n",
+        "sha256": "e4012ddfbafb78c4996f26f230e1a80c2552af6f63c76e12ebd5246242ea322f"
+      },
+      "expected": [
+        {
+          "ruleId": "project-mcp-autoapproval",
+          "side": "after",
+          "jsonPointer": "/enableAllProjectMcpServers"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "N08-project-auto",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": ".mcp.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "{\"enableAllProjectMcpServers\":false}\n",
+        "sha256": "686d1159c507cba260a98e08d7848b299ce92780da44242799f84f7d6f50df67"
+      },
+      "expected": [],
+      "note": ""
+    },
+    {
+      "id": "E01-nearby-env",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "const selected = process.env.HF_TOKEN || \"hf_DDDDDDDDDDDDDDDDDDDDDDDD\";\n",
+        "sha256": "3767242ab62ce462754e8446ca6bcf81365600ad722afc7edfa715ea9ac2d45c"
+      },
+      "expected": [
+        {
+          "ruleId": "huggingface-token",
+          "side": "after",
+          "line": 1
+        }
+      ],
+      "note": "Nearby process.env must not exempt a different literal."
+    },
+    {
+      "id": "E02-unicode-crlf",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "Zoë 😀\r\nconst value = \"github_pat_EEEEEEEEEEEEEEEEEEEEEEEE\";\r\n",
+        "sha256": "5c364862d97bbe18ab47a45d6dfd886df852038488b61e82a666080ec0f1c977"
+      },
+      "expected": [
+        {
+          "ruleId": "github-token",
+          "side": "after",
+          "line": 2
+        }
+      ],
+      "note": "Exact line calculation over original text; do not normalize evidence."
+    },
+    {
+      "id": "E03-before-only",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": "sample.txt",
+      "before": {
+        "mode": "100644",
+        "text": "const value = \"hf_FFFFFFFFFFFFFFFFFFFFFFFF\";\n",
+        "sha256": "48da4f274927dca5dcedf7b97963f0c78253a2eaa56425cf1309885e3f5ec67b"
+      },
+      "after": {
+        "mode": "100644",
+        "text": "const value = process.env.HF_TOKEN;\n",
+        "sha256": "dda0414eda5cb174f9005d98f34f8439c2aedb8d440b16c2686f19c68ce75511"
+      },
+      "expected": [
+        {
+          "ruleId": "huggingface-token",
+          "side": "before",
+          "line": 1
+        }
+      ],
+      "note": "Historical before-image finding; no claim of active post-change exposure."
+    },
+    {
+      "id": "E04-doc-example",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": "docs/example.md",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "Example: {\"enableAllProjectMcpServers\":true, \"permissions\":{\"allow\":[\"Bash(*)\"]}}\n",
+        "sha256": "262c822c0c4c1d53488272674f89ce0fca7556881e605f92db4ae9f14128aa0b"
+      },
+      "expected": [],
+      "note": "Not an applicable structured configuration path; do not parse Markdown examples as active settings."
+    },
+    {
+      "id": "E05-missing",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": ".claude/settings.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "{\"description\":\"SYNTHETIC innocuous settings\"}\n",
+        "sha256": "70818ab1b92dcf13c316ece7c8530149576125ebb445115b96ecd6b2b6a16eaa"
+      },
+      "expected": [],
+      "note": "Missing optional keys are not invalid shape; structured checks not applicable."
+    },
+    {
+      "id": "E06-extra-subtree",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": ".mcp.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "{\"example\":{\"enableAllProjectMcpServers\":true},\"enableAllProjectMcpServers\":false}\n",
+        "sha256": "486152f608dda96dacb37a46bf2838c9b653f3e5e14130ebdeaf77b26307be58"
+      },
+      "expected": [],
+      "note": "Only recognized root policy field is inspected."
+    },
+    {
+      "id": "R01-invalid-array",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": ".claude/settings.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "{\"permissions\":{\"allow\":\"Bash(*)\"}}\n",
+        "sha256": "a61db361da6eb662244ab842b7532f25cd76ddfef18fb65d404712f4ea4b8fca"
+      },
+      "expected": {
+        "outcome": "refused",
+        "reason": "invalid-recognized-configuration"
+      },
+      "note": ""
+    },
+    {
+      "id": "R02-invalid-bool",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": ".mcp.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "{\"enableAllProjectMcpServers\":\"true\"}\n",
+        "sha256": "26b3acff2fff40524f139edac42a58226b3e6e5ac90b3bc9a22bd9bce706426f"
+      },
+      "expected": {
+        "outcome": "refused",
+        "reason": "invalid-recognized-configuration"
+      },
+      "note": ""
+    },
+    {
+      "id": "R03-duplicate-key",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": ".mcp.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "{\"enableAllProjectMcpServers\":false,\"enableAllProjectMcpServers\":true}\n",
+        "sha256": "3cce94ab419ff79f1be5693b33f58cbff967f08eeffaaf0e3ed8d4b4b1e0a8ab"
+      },
+      "expected": {
+        "outcome": "refused",
+        "reason": "duplicate-json-key"
+      },
+      "note": ""
+    },
+    {
+      "id": "R04-malformed",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": ".mcp.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "{\"enableAllProjectMcpServers\":true,}\n",
+        "sha256": "227add37dca1454bc81cab6c1ca9855211031c2a5d9486123ba24841d37bf5cd"
+      },
+      "expected": {
+        "outcome": "refused",
+        "reason": "invalid-json"
+      },
+      "note": ""
+    },
+    {
+      "id": "R05-null-permissions",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": ".claude/settings.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "{\"permissions\":null}\n",
+        "sha256": "96335bcd5eab1d8ac5e433addb6110bbda6ce0b47849a056fc1e4ea40b5ab13c"
+      },
+      "expected": {
+        "outcome": "refused",
+        "reason": "invalid-recognized-configuration"
+      },
+      "note": ""
+    },
+    {
+      "id": "R06-17-findings",
+      "synthetic": true,
+      "layer": "pure-detector",
+      "path": "sample.txt",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "text": "const value0 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value1 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value2 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value3 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value4 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value5 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value6 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value7 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value8 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value9 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value10 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value11 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value12 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value13 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value14 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value15 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\nconst value16 = \"hf_GGGGGGGGGGGGGGGGGGGGGGGG\";\n",
+        "sha256": "f03f5f031aeb1d7c8da476aacd8cd999a5009c39e4258e907a2abd95e33a2bc3"
+      },
+      "expected": {
+        "outcome": "refused",
+        "reason": "finding-bound"
+      },
+      "note": "No clean/partial result may hide overflow."
+    }
+  ]
+}

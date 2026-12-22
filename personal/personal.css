@@ -1,0 +1,187 @@
+:root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;color:#e9edf5;background:#0d1119}*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:auto;padding:40px 24px}header span{color:#a7b6ff}h1{font-size:2rem;margin:.4em 0}h2{font-size:1.2rem}p{color:#b6c0d1}section,article{border:1px solid #30394b;border-radius:16px;padding:24px;margin:20px 0;background:#151c28}label{display:block;margin:16px 0 8px}input,textarea,select{display:block;width:100%;font:inherit;color:inherit;background:#0d1119;border:1px solid #48536b;border-radius:8px;padding:12px;margin:8px 0}textarea{min-height:130px;resize:vertical}button{font:inherit;color:#101626;background:#c2ceff;border:0;border-radius:8px;padding:10px 18px;min-height:44px;cursor:pointer;margin:6px 8px 6px 0}button:disabled{opacity:.5;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #9aaaff;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:8px}output{display:block;overflow-wrap:anywhere;white-space:pre-wrap}#status{min-height:3em}summary{cursor:pointer}details{margin-top:24px}[hidden]{display:none!important}@media(max-width:500px){main{padding:20px 14px}section,article{padding:16px}.actions button{flex:1}}
+
+.reply-history{display:grid;gap:12px;margin:20px 0}.turn{border-radius:12px;padding:14px 16px;background:#0d1420}.assistant-turn{background:#202c40}.turn strong{font-size:.85rem;color:#b7c6ff}.message-body{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;color:#e9edf5}.reply-draft{min-height:96px}.reply-stop{color:#f5eeee;background:#783d47}.legacy-draft{min-height:86px}.conversation>input{font-weight:600}button:disabled{cursor:default}#status{white-space:pre-wrap}
+/* ===== PRODUCT-05B phone layout (r06-v2) · Kitty =====
+   Everything below is scoped to html[data-layout="phone"], which Helper2's personal/ui/phoneLayout.ts sets on phones only.
+   Desktop (no attribute, or data-layout="desktop") is unaffected: the rules above are byte-identical to aab9c7ff.
+   Class names follow 05D-phone-ADDENDUM §(d); contract in p05/kitty/05-PHONE-CLASS-CONTRACT.md. No inline styles (CSP style-src 'self'). */
+/* RB3 B1: the phone palette IS the Mac palette. Every --p-* value is a shared room token (src/theme/room-tokens.css,
+   prepended to personal-dist/personal.css by scripts/build-personal.mjs together with src/zer0/design/shell.css). */
+html[data-layout="phone"]{
+ --p-bg:var(--zero-theme-bg);--p-surface:var(--zero-theme-surface);--p-elevated:var(--zero-theme-elevated);--p-panel:var(--zero-theme-panel);
+ --p-fg:var(--zero-theme-fg);--p-muted:var(--zero-theme-muted);--p-subtle:var(--zero-theme-subtle);--p-accent:var(--zero-theme-accent);--p-accent-fg:var(--zero-theme-accent-fg);
+ --p-border:var(--zero-theme-border);--p-border-strong:var(--zero-theme-border-strong);
+ --p-ready:var(--zero-theme-ready);--p-warn:var(--zero-theme-warn);--p-fail:var(--zero-theme-fail);--p-recovery:var(--zero-theme-recovery);
+ --p-active-bg:var(--zero-theme-skin-active);--p-topbar:color-mix(in srgb,var(--zero-theme-bg) 92%,transparent);
+ --p-composer:var(--zero-theme-material-body);--p-composer-border:var(--zero-theme-border-strong);
+ --p-user-bubble:color-mix(in srgb,var(--zero-theme-panel) 78%,transparent);--p-shadow-border:0 0 0 1px var(--zero-theme-border);
+ --p-scrim:rgba(0,0,0,.5);--p-focus:var(--zero-theme-accent);
+ color-scheme:dark;color:var(--p-fg);background:var(--p-bg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+ -webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+@media (prefers-color-scheme:light){
+ html[data-layout="phone"]{--zero-day:1;--p-scrim:rgba(18,22,29,.35);color-scheme:light}
+}
+html[data-layout="phone"],html[data-layout="phone"] body{max-width:100%;overflow-x:clip}
+html[data-layout="phone"] body{margin:0;background:var(--p-bg);color:var(--p-fg)}
+html[data-layout="phone"] *,html[data-layout="phone"] *::before,html[data-layout="phone"] *::after{box-sizing:border-box}
+
+/* Existing personal page content, restyled for the phone */
+html[data-layout="phone"] main{max-width:none;margin:0;padding:0 max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))}
+html[data-layout="phone"] header span{color:var(--p-subtle);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+html[data-layout="phone"] h1{font-size:22px;line-height:1.2;letter-spacing:-.03em;font-weight:640;margin:.3em 0}
+html[data-layout="phone"] h2{font-size:17px;line-height:1.3}
+html[data-layout="phone"] h3{font-size:15px;line-height:1.3}
+html[data-layout="phone"] :is(h1,h2,h3,p,label,summary,strong,b,output,#status,li){overflow-wrap:anywhere}
+html[data-layout="phone"] p{color:var(--p-muted)}
+html[data-layout="phone"] :is(section,article){background:var(--p-elevated);border:0;box-shadow:var(--p-shadow-border);border-radius:16px;padding:16px;margin:12px 0;min-width:0;max-width:100%}
+html[data-layout="phone"] :is(input,textarea,select){max-width:100%;min-width:0;color:var(--p-fg);background:var(--p-surface);border:1px solid var(--p-border-strong);border-radius:10px;font-size:16px}
+html[data-layout="phone"] button{color:var(--p-fg);background:var(--p-elevated);box-shadow:inset 0 0 0 1px var(--p-border);border-radius:10px;font-size:14px;font-weight:500;max-width:100%;overflow-wrap:anywhere}
+html[data-layout="phone"] button[type="submit"],html[data-layout="phone"] .reply-send{background:var(--p-accent);color:var(--p-accent-fg);box-shadow:none}
+html[data-layout="phone"] .reply-stop{background:var(--p-fail);color:var(--p-bg);box-shadow:none}
+html[data-layout="phone"] [hidden]{display:none!important}
+html[data-layout="phone"] [role="button"]:not([aria-disabled="true"]){cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+/* Disabled: visibly dimmed, no pointer and no hover/active change (Helper2 renders them as span/div role=button aria-disabled=true, no listener) */
+html[data-layout="phone"] button:disabled,html[data-layout="phone"] [aria-disabled="true"]{opacity:.5;cursor:default}
+html[data-layout="phone"] :is(button,input,textarea,select,summary,a,[tabindex]):focus-visible{outline:2px solid var(--p-focus);outline-offset:2px}
+html[data-layout="phone"] #status{white-space:pre-wrap;max-width:100%}
+
+/* Top bar */
+html[data-layout="phone"] .p-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;min-height:52px;margin:0 calc(-1 * max(16px,env(safe-area-inset-right))) 0 calc(-1 * max(16px,env(safe-area-inset-left)));padding:6px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left));padding-top:max(6px,env(safe-area-inset-top));border-bottom:1px solid var(--p-border);background:var(--p-topbar);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html[data-layout="phone"] .p-top .title{flex:1 1 auto;min-width:0;font-weight:600;font-size:17px;text-transform:none;letter-spacing:normal;color:var(--p-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+html[data-layout="phone"] .menu-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;font-size:14px;font-weight:500;margin:0;border-radius:10px;background:transparent;box-shadow:none;color:var(--p-fg)}
+
+/* Drawer */
+html[data-layout="phone"] .drawer-scrim{position:fixed;inset:0;z-index:20;background:var(--p-scrim);border:0;margin:0;padding:0;width:100%;border-radius:0}
+html[data-layout="phone"] .drawer{position:fixed;top:0;bottom:0;left:0;z-index:21;width:82%;max-width:310px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;overscroll-behavior:contain;background:var(--p-surface);border-right:1px solid var(--p-border);padding:max(16px,env(safe-area-inset-top)) 10px max(20px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));animation:p-slidein 320ms cubic-bezier(.16,1,.3,1) both}
+@keyframes p-slidein{from{transform:translateX(-100%)}to{transform:none}}
+html[data-layout="phone"] .grouphead{padding:14px 12px 6px;margin:0;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--p-subtle)}
+html[data-layout="phone"] .navrow{display:flex;width:100%;align-items:center;gap:10px;min-height:44px;margin:0;padding:8px 12px;border-radius:10px;border:0;background:transparent;box-shadow:none;color:var(--p-muted);font-size:13px;text-align:left;text-decoration:none}
+html[data-layout="phone"] .navrow[aria-current="page"]{background:var(--p-active-bg);color:var(--p-fg);box-shadow:inset 0 0 0 1px var(--p-border-strong)}
+html[data-layout="phone"] .navrow[aria-disabled="true"],html[data-layout="phone"] .navrow:disabled{opacity:.6}
+html[data-layout="phone"] .tail{margin-left:auto;flex:none;color:var(--p-subtle);font-size:11px}
+
+/* Mode chips */
+html[data-layout="phone"] .chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin:0;padding:0 12px;border:0;border-radius:999px;background:var(--p-elevated);color:var(--p-muted);box-shadow:inset 0 0 0 1px var(--p-border);font-size:12px;font-weight:500;white-space:nowrap}
+html[data-layout="phone"] .chip[aria-pressed="true"]{background:var(--p-active-bg);color:var(--p-fg);box-shadow:inset 0 0 0 1px var(--p-border-strong)}
+html[data-layout="phone"] .chip[aria-disabled="true"]{opacity:.5;cursor:default;box-shadow:inset 0 0 0 1px var(--p-border);background:transparent}
+
+/* Future / planned tags */
+html[data-layout="phone"] :is(.tag-future,.tag-planned,.tag-unavailable){display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:0 6px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;line-height:1.6}
+html[data-layout="phone"] .tag-future{border:1px dashed var(--p-recovery);color:var(--p-recovery)}
+html[data-layout="phone"] .tag-planned{border:1px dashed var(--p-warn);color:var(--p-warn)}
+html[data-layout="phone"] .tag-unavailable{border:1px solid var(--p-border-strong);color:var(--p-subtle);text-transform:none;letter-spacing:0;font-weight:500}
+
+/* Status lines (sign-in / connection) */
+html[data-layout="phone"] .statuspair{display:grid;gap:8px;margin:12px 0}
+html[data-layout="phone"] .statuspair #status{margin:0;min-height:0;font-size:13px;color:var(--p-muted)}
+html[data-layout="phone"] .statusline{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border-radius:12px;background:var(--p-elevated);box-shadow:var(--p-shadow-border);font-size:13px;color:var(--p-fg)}
+html[data-layout="phone"] .statusline b{display:block;font-weight:600}
+html[data-layout="phone"] .statusline small{display:block;color:var(--p-subtle);font-size:12px}
+
+/* Can't reach zeroOS (content hidden) and stopped screen */
+html[data-layout="phone"] :is(.hidden-content,.stopped-screen){display:grid;place-items:center;align-content:center;text-align:center;gap:10px;min-height:50vh;padding:32px 16px;color:var(--p-muted)}
+html[data-layout="phone"] :is(.hidden-content,.stopped-screen) :is(b,h2){color:var(--p-fg)}
+html[data-layout="phone"] .stopped-screen h2{font-size:20px;margin:0}
+html[data-layout="phone"] .stopped-screen p{max-width:32ch;margin:0 auto}
+
+/* Conversation: transcript scrolls; composer (draft + Send/Stop) sticks to the bottom above the home indicator */
+html[data-layout="phone"] .reply-history{display:grid;gap:12px;margin:12px 0;overflow-x:hidden}
+html[data-layout="phone"] .turn{border-radius:16px;padding:11px 14px;background:transparent;min-width:0}
+html[data-layout="phone"] .user-turn{width:fit-content;max-width:78%;margin-left:auto;border:1px solid var(--p-border);background:var(--p-user-bubble)}
+html[data-layout="phone"] .assistant-turn{background:transparent;padding-left:0;padding-right:0}
+html[data-layout="phone"] .turn strong{font-size:11px;color:var(--p-subtle);font-weight:600}
+html[data-layout="phone"] .message-body{color:var(--p-fg);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+/* RB3 M3: the shared-knowledge note under a reply (no source names; see personal/ui/sharedKnowledge.ts). */
+html[data-layout="phone"] [data-shared-knowledge]{margin:6px 0 0;font-size:11px;color:var(--p-subtle)}
+html[data-layout="phone"] .phone-composer{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;margin:12px calc(-1 * max(16px,env(safe-area-inset-left))) 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--p-composer-border);border-radius:16px 16px 0 0;background:var(--p-composer)}
+html[data-layout="phone"] .phone-composer .actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+html[data-layout="phone"] .phone-composer :is(button,.chip){margin:0}
+
+/* Capability list (Helper2 capabilityView.ts) */
+html[data-layout="phone"] .capability-group{background:transparent;box-shadow:none;padding:0;margin:16px 0}
+html[data-layout="phone"] .capability-group-title{padding:0 4px 6px;margin:0;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--p-subtle)}
+html[data-layout="phone"] .capability-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+html[data-layout="phone"] .capability{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:12px;border-radius:12px;background:var(--p-elevated);box-shadow:var(--p-shadow-border)}
+html[data-layout="phone"] .capability-name{font-size:14px;font-weight:600;color:var(--p-fg);min-width:0}
+html[data-layout="phone"] .capability-status{justify-self:end;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:500;white-space:nowrap;background:var(--p-panel);color:var(--p-muted)}
+html[data-layout="phone"] .capability-available .capability-status{color:var(--p-ready);background:color-mix(in oklab,var(--p-ready) 15%,transparent)}
+html[data-layout="phone"] .capability-planned .capability-status{color:var(--p-warn);background:transparent;box-shadow:inset 0 0 0 1px var(--p-warn)}
+html[data-layout="phone"] .capability-coming-later .capability-status{color:var(--p-recovery);background:transparent;box-shadow:inset 0 0 0 1px var(--p-recovery)}
+html[data-layout="phone"] .capability-detail{grid-column:1/-1;margin:2px 0 0;font-size:12px;color:var(--p-subtle)}
+html[data-layout="phone"] .capability-control{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;min-height:36px;margin:6px 0 0;padding:0 12px;border-radius:10px;border:1px dashed var(--p-border-strong);color:var(--p-muted);font-size:13px;opacity:.6;cursor:default;user-select:none}
+
+/* Helper2 adf2d29 shell classes (05D steering 09:03 CET) */
+html[data-layout="phone"] .phone-chrome{display:contents}
+html[data-layout="phone"] #content{background:transparent;box-shadow:none;border:0;padding:0;margin:0}
+html[data-layout="phone"] .phone-screens{display:block;min-width:0}
+html[data-layout="phone"] .phone-screen{display:block;background:transparent;box-shadow:none;border:0;border-radius:0;padding:0;margin:12px 0 0;min-width:0}
+html[data-layout="phone"] .phone-screen-title{font-size:17px;margin:4px 0 8px}
+html[data-layout="phone"] .phone-chat-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+html[data-layout="phone"] .phone-chat-tools>p{flex:1 1 100%;margin:0;font-size:13px}
+html[data-layout="phone"] .phone-chat-tools>label{flex:1 1 100%;margin:0;font-size:13px;color:var(--p-muted)}
+html[data-layout="phone"] .phone-chat-tools button{margin:0}
+html[data-layout="phone"] .tabsmodes{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 0 10px;margin:0}
+html[data-layout="phone"] .tabsmodes>.chip{flex:none}
+html[data-layout="phone"] .chip-label{min-width:0}
+html[data-layout="phone"] .history-search{margin:0 0 12px;min-height:44px;border-radius:999px;padding:10px 16px}
+html[data-layout="phone"] .phone-list{display:grid;gap:10px;min-width:0}
+html[data-layout="phone"] .phone-list>#texts{display:grid;gap:10px;min-width:0}
+html[data-layout="phone"] .phone-projects,html[data-layout="phone"] .phone-sessions,html[data-layout="phone"] .phone-remote{display:grid;gap:10px;min-width:0}
+html[data-layout="phone"] .drawer-id{display:grid;gap:2px;padding:4px 12px 12px;margin:0 0 4px;border-bottom:1px solid var(--p-border)}
+html[data-layout="phone"] .drawer-name{font-size:15px;font-weight:640;color:var(--p-fg)}
+html[data-layout="phone"] .drawer-sub{font-size:12px;color:var(--p-subtle)}
+html[data-layout="phone"] .navrow-label{flex:1 1 auto;min-width:0}
+html[data-layout="phone"] .planned-rows{display:grid;gap:2px}
+html[data-layout="phone"] .drawer-tail{margin-top:auto;padding:12px 2px 0;border-top:1px solid var(--p-border)}
+html[data-layout="phone"] .drawer-tail #logout{width:100%;margin:0}
+html[data-layout="phone"] .layout-toggle{color:var(--p-muted)}
+html[data-layout="phone"] .capabilities{display:block;min-width:0}
+html[data-layout="phone"] .capabilities-note{margin:0 0 12px;font-size:13px;color:var(--p-subtle)}
+html[data-layout="phone"] :is(.stopped-title,.hidden-content-title){font-size:20px;margin:0;color:var(--p-fg)}
+html[data-layout="phone"] :is(.stopped-body,.hidden-content-body){max-width:32ch;margin:0 auto;color:var(--p-muted)}
+/* "Use phone layout" toggle: exists only after a phone user chose the full layout (data-layout="desktop" + override); never present on a real desktop, so desktop stays unchanged */
+html[data-layout="desktop"] .layout-toggle{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin:0 0 8px;border-radius:8px;background:#151c28;border:1px solid #30394b;color:#c2ceff;cursor:pointer}
+html[data-layout="desktop"] .layout-toggle:focus-visible{outline:3px solid #9aaaff;outline-offset:3px}
+
+/* Touch targets */
+/* PRODUCT-05B follow-up for Helper2 fe91078 (phone only): one-row composer, empty states, status tones, sign-out guidance, sign-in brand */
+html[data-layout="phone"] .phone-composer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:stretch;gap:6px}
+html[data-layout="phone"] .phone-composer>.reply-draft{grid-column:1/span 2;min-height:88px;height:auto;margin:0;resize:none}
+html[data-layout="phone"] .phone-composer>.actions{grid-column:3;grid-row:1/span 2;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-end;gap:6px}
+html[data-layout="phone"] .phone-composer>.actions>button{min-height:44px;min-width:64px;padding:0 12px}
+html[data-layout="phone"] .phone-composer>.chip{min-width:0;min-height:44px;padding:4px 10px;justify-content:flex-start;flex-wrap:wrap;gap:2px 6px;white-space:normal;line-height:1.25;font-size:11px;border-radius:12px}
+html[data-layout="phone"] .phone-composer>.chip .tag-future{white-space:normal;font-size:10px;line-height:1.3}
+html[data-layout="phone"] .phone-screen[data-screen="chat"]:has(>.phone-composer){padding-bottom:0;margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+html[data-layout="phone"] main:has(.phone-screen[data-screen="chat"]:not([hidden])>.phone-composer){padding-bottom:0}
+html[data-layout="phone"] .phone-empty{margin:12px 0;padding:16px;border:1px dashed var(--p-border-strong);border-radius:12px;text-align:center;font-size:14px;line-height:1.45;color:var(--p-muted)}
+html[data-layout="phone"] .capabilities-note.phone-empty{margin:0 0 12px;color:var(--p-muted)}
+html[data-layout="phone"] .statusline[data-tone]::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
+html[data-layout="phone"] .statusline[data-tone="ok"]{color:color-mix(in srgb,var(--p-ready) 70%,var(--p-fg));box-shadow:var(--p-shadow-border),inset 3px 0 0 var(--p-ready)}
+html[data-layout="phone"] .statusline[data-tone="warn"]{color:color-mix(in srgb,var(--p-warn) 70%,var(--p-fg));box-shadow:var(--p-shadow-border),inset 3px 0 0 var(--p-warn)}
+html[data-layout="phone"] .session-signout{display:block;margin:4px 0 0;padding:0;min-height:0;border:0;background:none;box-shadow:none;font-size:13px;font-weight:400;line-height:1.45;color:var(--p-muted);cursor:auto;text-align:left}
+html[data-layout="phone"] .phone-mark{display:block;width:48px;height:48px;margin:8px auto 10px;border-radius:14px;background:linear-gradient(135deg,var(--p-accent),var(--p-recovery));box-shadow:var(--p-shadow-border)}
+html[data-layout="phone"] .phone-signin-title{margin:0 0 12px;text-align:center;font-size:22px;line-height:1.2;font-weight:640;letter-spacing:-.03em;color:var(--p-fg)}
+@media (pointer:coarse){
+ html[data-layout="phone"] :is(button,[role="button"],.navrow,.menu-btn,.chip,.capability-control,summary,select,input:not([type="checkbox"]):not([type="radio"])){min-height:44px}
+ html[data-layout="phone"] :is(button,[role="button"],.menu-btn,.chip){min-width:44px}
+}
+@media (prefers-reduced-motion:reduce){
+ html[data-layout="phone"] *,html[data-layout="phone"] *::before,html[data-layout="phone"] *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@media (forced-colors:active){
+ html[data-layout="phone"] :is(button,.chip,.navrow,.statusline,.capability){border:1px solid ButtonText}
+ html[data-layout="phone"] .navrow[aria-current="page"],html[data-layout="phone"] .chip[aria-pressed="true"]{outline:2px solid Highlight}
+}
+
+/* ===== RB3 B1: zeroOS shell look (src/zer0/design/shell.css values), shared with the Mac ===== */
+html[data-layout="phone"] .p-top{min-height:var(--zs-topbar-h);background:var(--zs-topbar-bg),var(--p-topbar);border-bottom:1px solid var(--zs-border)}
+html[data-layout="phone"] .drawer{background:var(--zs-nav-bg);border-right:1px solid var(--zs-border);font:var(--zs-font)}
+html[data-layout="phone"] .drawer-name{font-size:var(--zs-brand-size);letter-spacing:var(--zs-brand-track)}
+html[data-layout="phone"] .navrow{min-height:max(44px,var(--zs-row-h));padding:var(--zs-row-pad);border-radius:var(--zs-row-radius);color:var(--zs-ink-2)}
+html[data-layout="phone"] .navrow[aria-current="page"]{background:var(--zs-row-active);color:var(--zs-ink);box-shadow:var(--zs-row-active-edge)}
+html[data-layout="phone"] .navrow[hidden],html[data-layout="phone"] .grouphead[hidden],html[data-layout="phone"] .menu-btn[hidden]{display:none}
+html[data-layout="phone"][data-shell="wide"] body{padding-left:var(--zs-nav-w)}
+html[data-layout="phone"][data-shell="wide"] .drawer{width:var(--zs-nav-w);max-width:none;z-index:5;padding:var(--zs-nav-pad)}
+html[data-layout="phone"][data-shell="wide"] .drawer-scrim{display:none}
+html[data-layout="phone"][data-shell="wide"] main{max-width:960px}

@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import {randomBytes} from 'node:crypto';
+import {mock} from 'node:test';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import * as forms from './codingWorkspaceForms.js';
+const mode=process.argv[2],limits={...forms.WORKSPACE_LIMITS,canonicalBytes:Number(forms.WORKSPACE_LIMITS.canonicalBytes)};
+if(mode==='compatibility')mock.module(new URL('./codingWorkspaceForms.ts',import.meta.url).href,{namedExports:{...forms,WORKSPACE_LIMITS:limits}});
+const {fixture,workspace,supervisor,coding,sessions,integrity,permissions,config,fs,path,home}=await import('./codingWorkspaceLifecycle.fixture.js');
+const observation=await import('./codingWorkspaceRecoveryObservation.js'),recovery=await import('./codingWorkspaceRecovery.js');
+const {dispatchRoutes}=await import('./routes/dispatch.js'),{handle}=await import('./routes/coding.js');
+const {validateLocalRequest,validateSessionCredential}=await import('./requestGuard.js');
+const exec=promisify(execFile),incident=process.env.ZEROOS_R17_INCIDENT!;assert.match(incident,/^\/private\/tmp\/zer0-run1[67]\./);
+const evidence=JSON.parse(await fs.readFile(incident,'utf8'));let root:string=evidence.root;const secret=randomBytes(32).toString('hex');
+if(mode.startsWith('legacy-')&&mode!=='legacy-reconfirm'){
+ // Fresh real READY eligibility first; only then seed a copied unsealed state.
+ // This isolates the writer's gate from earlier lifecycle refusal, not a claim
+ // that boot admits an unsealed dirty root to READY.
+ const f=await fixture(false,3);root=f.root;
+ const repo=await fs.mkdtemp(path.join(home,'legacy-repo-'));await fs.writeFile(path.join(repo,'target.txt'),'synthetic source');
+ for(const args of [['init'],['config','user.name','Synthetic'],['config','user.email','synthetic@example.invalid'],['add','target.txt'],['commit','-m','Synthetic fixture']])await exec('/usr/bin/git',args,{cwd:repo});
+ const project=await coding.registerProject({path:repo,allowedRoots:['target.txt']});await permissions.grantProject({projectId:project.id,path:repo,allowedRoots:project.allowedRoots});
+ const freshPE=JSON.parse(await fs.readFile(path.join(root,'permissions/store.json'),'utf8'));
+ await fs.cp(evidence.root,root,{recursive:true});const seed=JSON.parse(await fs.readFile(path.join(root,'coding/store.json'),'utf8'));
+ seed.projects.push(project);seed.tasks.push({id:'r20-task',projectId:project.id,prompt:'closed synthetic task',targetPaths:['target.txt'],status:'cancelled',createdAt:1,updatedAt:1,evidence:[]});
+ coding.parseCodingStore(seed);await fs.writeFile(path.join(root,'coding/store.json'),JSON.stringify(seed,null,2)+'\n');
+ const pe=JSON.parse(await fs.readFile(path.join(root,'permissions/store.json'),'utf8'));pe.grants.push(...freshPE.grants);await fs.writeFile(path.join(root,'permissions/store.json'),JSON.stringify(pe,null,2)+'\n');
+ evidence.root=root;evidence.home=home;evidence.repo=repo;evidence.store=seed;await fs.writeFile(incident,JSON.stringify(evidence));
+ assert.equal(supervisor.status().lifecycle,'ready');assert.equal(coding.workspaceRecoveryOwnerFailed(),false);
+ await recovery.validateWorkspaceRecoveryBindings(root,seed);await assert.rejects(recovery.validateWorkspaceRecoveryBindings(root,seed,true),/RECOVERY_CONFIRM_RETRY_REQUIRED/);
+}else{await observation.initializeWorkspaceRecoveryObserver(evidence.store.recoverySlots[0].observer);supervisor.start();await supervisor.waitForCurrentTransition();assert.equal(supervisor.status().lifecycle,'recovery',JSON.stringify(supervisor.status()));}
+console.log(JSON.stringify({kind:'R20_BOUNDARY_STARTED',mode,publisher:await observation.workspaceRecoveryProducer()}));
+const server=http.createServer(async(req,res)=>{
+ const sendJson=(_r:http.ServerResponse,status:number,body:unknown)=>{_r.writeHead(status,{'content-type':'application/json'});_r.end(JSON.stringify(body));};
+ if(!validateLocalRequest(req.headers,`127.0.0.1:${(server.address() as import('node:net').AddressInfo).port}`).ok||!validateSessionCredential(req.headers,secret).ok)return sendJson(res,401,{ok:false,code:'RECOVERY_AUTHORITY_DENIED'});
+ try{await dispatchRoutes({req,res,url:new URL(req.url!,'http://127.0.0.1'),sessionSecret:secret,sendJson,readJson:async()=>{throw new Error('Ordinary route outside this boundary fixture');},streamUpload:async()=>0},[handle]);}catch(error){sendJson(res,500,{error:String(error)});}
+});await new Promise<void>(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${(server.address() as import('node:net').AddressInfo).port}`;
+const post=async(route:string,body:unknown,credential=secret,raw?:string)=>{const r=await fetch(base+route,{method:'POST',headers:{'content-type':'application/json','x-zeroos-session':credential},body:raw??JSON.stringify(body)});return {status:r.status,body:await r.json() as Record<string,any>};};
+const check=()=>post('/coding/recovery/check',{turnId:evidence.turnId,consent:true});
+const confirm=(ticket:string,id='r20-decision')=>post('/coding/recovery/confirm',{ticket,action:'continue_from_verified_current_files',idempotencyId:id,consent:true});
+async function inventory(directory:string):Promise<Record<string,{bytes:number,sha256:string}>>{const result:Record<string,{bytes:number,sha256:string}>={};async function scan(p:string){for(const e of await fs.readdir(p,{withFileTypes:true})){const file=path.join(p,e.name);if(e.isDirectory())await scan(file);else if(e.isFile()){const b=await fs.readFile(file);result[path.relative(directory,file)]={bytes:b.length,sha256:forms.workspaceHash(b)};}}}await scan(directory);return result;}
+async function snapshot(){const s=await coding.readCodingWorkspaceStore(root),metadata=Buffer.byteLength(JSON.stringify(s,null,2)+'\n'),physical=await recovery.workspaceCanonicalExtraBytes(root,s),artifacts=s.artifacts.reduce((n,a)=>n+a.bytes,0),headroom=forms.workspaceRecoveryHeadroom(s);return {files:await inventory(root),external:await inventory(evidence.folder),decisions:s.resolutions!.length,metadata,physical,artifacts,headroom,total:2*metadata+physical+artifacts+headroom+4096};}
+async function refused(action:()=>Promise<Awaited<ReturnType<typeof post>>>,status:number,code:string){const before=await snapshot(),result=await action();assert.equal(result.status,status,JSON.stringify(result));assert.equal(result.body.code,code,JSON.stringify(result));assert.deepEqual(await snapshot(),before);console.log(JSON.stringify({kind:'R20_TICKET_REFUSAL',mode,status,code,state:before}));return result;}
+async function finish(extra:Record<string,unknown>={}){mock.restoreAll();await new Promise<void>((r,j)=>server.close(e=>e?j(e):r()));console.log(JSON.stringify({kind:'R20_BOUNDARY_DONE',mode,publisher:await observation.workspaceRecoveryProducer(),home,root,runtime:{execPath:process.execPath,version:process.version},...extra}));setInterval(()=>{},1000);await new Promise(()=>{});}
+if(mode==='legacy-create'||mode==='legacy-update'){
+ const before=await snapshot(),worktrees=(await exec('/usr/bin/git',['worktree','list','--porcelain'],{cwd:evidence.repo})).stdout;
+ if(mode==='legacy-create')await assert.rejects(coding.createTask({projectId:evidence.store.projects.at(-1).id,prompt:'Legacy create must reach durability gate',targetPaths:['target.txt']}),/RECOVERY_CONFIRM_RETRY_REQUIRED/);
+ else await assert.rejects(coding.discardTask('r20-task'),/RECOVERY_CONFIRM_RETRY_REQUIRED/);
+ await new Promise(r=>setImmediate(r));assert.equal(coding.workspaceRecoveryOwnerFailed(),true);assert.equal(coding.codingActualOperationPending(),false);assert.deepEqual(await snapshot(),before);assert.equal((await exec('/usr/bin/git',['worktree','list','--porcelain'],{cwd:evidence.repo})).stdout,worktrees);
+ await refused(check,409,'RECOVERY_CONTROL_BUSY');supervisor.stop();await supervisor.waitForCurrentTransition();assert.equal(supervisor.status().lifecycle,'recovery');await refused(check,409,'OWNER_REOPEN_REQUIRED');await finish({latch:true,state:before,worktrees,gate:'RECOVERY_CONFIRM_RETRY_REQUIRED',setup:'real READY then constructed copy of real unsealed sync-failure state; no READY boot admission claim'});
+}
+if(mode==='legacy-reconfirm'){
+ const checked=await check();assert.equal(checked.status,200,JSON.stringify(checked));const before=await fs.readFile(path.join(root,'coding/store.json'));const result=await confirm(checked.body.data.ticket,'r17-decision');assert.equal(result.status,200,JSON.stringify(result));assert.deepEqual(await fs.readFile(path.join(root,'coding/store.json')),before);assert.equal(coding.workspaceRecoveryOwnerFailed(),false);await coding.mutateCodingWorkspaceStore(root,()=>{},'prospective');assert.equal(supervisor.pendingStartAfterRecovery(),true);await supervisor.recover();await supervisor.waitForCurrentTransition();assert.equal(supervisor.pendingStartAfterRecovery(),false);assert.equal(supervisor.status().lifecycle,'ready');await coding.discardTask('r20-task');assert.equal((await coding.readCodingWorkspaceStore(root)).tasks[0].status,'discarded');supervisor.stop();await supervisor.waitForCurrentTransition();assert.equal(supervisor.status().lifecycle,'off');await finish({reconfirmation:'equal-byte durable, then actual prospective mutation and legacy update work',latch:false,marker:JSON.parse(await fs.readFile(integrity.sessionMarkerPath(),'utf8')).state});
+}
+if(mode==='compatibility'){
+ const checked=await check();assert.equal(checked.status,200);assert.equal((await confirm(checked.body.data.ticket)).status,200);assert.ok(!(await coding.readCodingWorkspaceStore(root)).resolutions![0].facts.some(row=>forms.recoveryFact(row)[0]==='completion'));
+ supervisor.recover();await supervisor.waitForCurrentTransition();supervisor.start();await supervisor.waitForCurrentTransition();assert.equal(supervisor.status().lifecycle,'ready');limits.canonicalBytes=(await snapshot()).total+80000;
+ const control=path.join(await fs.mkdtemp(path.join(home,'e7-fitting-copy-')),'ZeroOS');await fs.cp(root,control,{recursive:true});
+ const run=await workspace.beginWorkspaceTurn({root,threadId:evidence.thread.id,expectedRevision:1,idempotencyId:'r20-spend',requestText:'spend released reserve',grantId:evidence.grantId,helper:evidence.helper});if(run.duplicate)throw new Error('unexpected duplicate');const read=await run.read('target.txt');await run.edit('target.txt',read,'spent released capacity');const state=await snapshot();assert.ok(state.total<=limits.canonicalBytes);
+ const spent=path.join(await fs.mkdtemp(path.join(home,'e7-spent-copy-')),'ZeroOS');await fs.cp(root,spent,{recursive:true});const parent=process.env.ZEROOS_R19_PARENT_EXPORT!;assert.match(parent,/^\/private\/tmp\/zer0-run1[67]\./);const loader=process.execArgv[process.execArgv.indexOf('--import')+1];
+ const results=[];for(const [copy,want] of [[control,'fit'],[spent,'capacity']] as const){const before=await inventory(copy),r=await exec(process.execPath,['--experimental-test-module-mocks','--import',loader,new URL('./codingWorkspaceRecoveryBoundaryReader.worker.ts',import.meta.url).pathname,parent,copy,String(limits.canonicalBytes),want]);assert.deepEqual(await inventory(copy),before);console.log(r.stdout);results.push({copy,want,inventory:before});}
+ await run.complete();supervisor.stop();await supervisor.waitForCurrentTransition();await finish({cap:limits.canonicalBytes,currentSpentCharge:state.total,oldExtraHeadroom:'derived by unchanged e7 consumer; both refusals have capacity reason',copies:results});
+}
+if(mode==='ticket-replace'){
+ const replaced=JSON.parse(await fs.readFile(incident,'utf8'));assert.notEqual((await observation.workspaceRecoveryProducer()).incarnation,replaced.ticketPublisher.incarnation);assert.notEqual(forms.workspaceHash(secret),forms.workspaceHash(replaced.ticketSecret));await refused(()=>post('/coding/recovery/confirm',{ticket:replaced.ticket,action:'continue_from_verified_current_files',idempotencyId:'replaced',consent:true},replaced.ticketSecret),401,'RECOVERY_AUTHORITY_DENIED');await refused(()=>confirm(replaced.ticket),409,'RECOVERY_TICKET_STALE');const c=await check();assert.equal(c.status,200);assert.equal((await confirm(c.body.data.ticket)).status,200);await finish({oldPublisher:replaced.ticketPublisher,oldCredentialSha:forms.workspaceHash(replaced.ticketSecret),newCredentialSha:forms.workspaceHash(secret)});
+}
+const realNow=Date.now(),clock={now:realNow};if(mode.startsWith('expiry-')||mode==='ticket-capacity')mock.method(Date,'now',()=>clock.now);
+const beforeCheck=await snapshot(),checked=await check();assert.equal(checked.status,200,JSON.stringify(checked));assert.deepEqual(await snapshot(),beforeCheck);const ticket=checked.body.data.ticket;
+if(mode==='ticket-issue'){evidence.ticket=ticket;evidence.ticketSecret=secret;evidence.ticketPublisher=await observation.workspaceRecoveryProducer();await fs.writeFile(incident,JSON.stringify(evidence),{mode:0o600});await finish({ticketSha:forms.workspaceHash(ticket),credentialSha:forms.workspaceHash(secret)});}
+if(mode.startsWith('expiry-')){const delta=mode==='expiry-before'?59999:mode==='expiry-at'?60000:60001;clock.now=realNow+delta;if(delta>60000){await refused(()=>confirm(ticket),409,'RECOVERY_TICKET_STALE');const c=await check();assert.equal(c.status,200);assert.equal((await confirm(c.body.data.ticket)).status,200);}else assert.equal((await confirm(ticket)).status,200);await finish({ticketDeltaMs:delta,equality:'eligible at exact60000; stale strictly after'});}
+if(mode==='ticket-capacity'){for(let i=1;i<128;i++){assert.equal((await check()).status,200);assert.deepEqual(await snapshot(),beforeCheck);}await refused(check,409,'RECOVERY_CHECK_BUSY');clock.now=realNow+60000;await refused(check,409,'RECOVERY_CHECK_BUSY');clock.now++;const reclaimed=await check();assert.equal(reclaimed.status,200);assert.deepEqual(await snapshot(),beforeCheck);await refused(()=>confirm(ticket),409,'RECOVERY_TICKET_STALE');assert.equal((await confirm(reclaimed.body.data.ticket)).status,200);await finish({liveTickets:128,reclaimedStrictlyAfterExpiry:true});}
+if(mode==='body-bytes'){const body={ticket,action:'continue_from_verified_current_files',idempotencyId:'é'.repeat(16),consent:true},json=JSON.stringify(body);for(const bytes of [4095,4096]){const raw=json+' '.repeat(bytes-Buffer.byteLength(json));assert.equal(Buffer.byteLength(raw),bytes);assert.ok(raw.length<bytes);const before=await snapshot(),r=await post('/coding/recovery/confirm',body,secret,raw);assert.equal(r.status,200,JSON.stringify(r));if(bytes===4096)assert.deepEqual(await snapshot(),before);}const raw=json+' '.repeat(4097-Buffer.byteLength(json));await refused(()=>post('/coding/recovery/confirm',body,secret,raw),409,'RECOVERY_BODY_INVALID');await finish({validJsonUtf8Bytes:[4095,4096,4097],accepted:[4095,4096],refused:4097});}
+if(mode==='generation-change'){await coding.mutateCodingWorkspaceStore(root,()=>{},'prospective');assert.notDeepEqual(await snapshot(),beforeCheck);await refused(()=>confirm(ticket),409,'RECOVERY_TICKET_STALE');}
+if(mode==='authority-change'){const file=path.join(root,'permissions/store.json'),pe=JSON.parse(await fs.readFile(file,'utf8'));pe.revision++;pe.workspaceGrants[0].revision=pe.revision;pe.workspaceGrants[0].revokedAt=Date.now();await fs.writeFile(file,JSON.stringify(pe,null,2)+'\n');console.log(JSON.stringify({kind:'R20_AUTHORITY_SEED',scope:'test-only valid canonical revocation between tickets; no grant of execution authority'}));await refused(()=>confirm(ticket),409,'RECOVERY_TICKET_STALE');}
+if(mode==='file-change'){await fs.writeFile(path.join(evidence.folder,'target.txt'),'human changed after Check');await refused(()=>confirm(ticket),409,'RECOVERY_TICKET_STALE');}
+if(mode==='barrier'){
+ const readFile=fs.readFile.bind(fs);let entered!:()=>void,resume!:()=>void,fired=false;const held=new Promise<void>(r=>entered=r),release=new Promise<void>(r=>resume=r);
+ const intercept=mock.method(fs,'readFile',async(...args:Parameters<typeof fs.readFile>)=>{const h=await readFile(...args);if(!fired&&String(args[0])===path.join(root,'permissions/store.json')){fired=true;entered();await release;}return h;});
+ const pending=check();await held;await refused(check,409,'RECOVERY_CONTROL_BUSY');resume();assert.equal((await pending).status,200);intercept.mock.restore();assert.deepEqual(await snapshot(),beforeCheck);
+}
+if(['generation-change','authority-change','file-change','barrier'].includes(mode)){const fresh=await check();assert.equal(fresh.status,200,JSON.stringify(fresh));assert.equal((await confirm(fresh.body.data.ticket)).status,200);await finish({freshEligibleConfirmation:true});}
+throw new Error('Unknown Run20 boundary mode '+mode);

@@ -1,0 +1,89 @@
+{
+  "anchors": {
+    "provenance": {
+      "checksums": {
+        "name": "ZER0-Autonomous-Coding-v1-Run10-Release-20261011-evidence/package-hashes.json",
+        "sha256": "8f7cd5a2698a1deba8ee147b31693f7149fdc00fab800570eeef4737c24b0bae"
+      },
+      "inventoryArtifact": "zeroOS-Autonomous-Build-v1-Run10-RC-20261011/payload/release-inventory.json",
+      "kind": "staged-release-evidence",
+      "packageManifest": {
+        "name": "zeroOS-Autonomous-Build-v1-Run10-RC-20261011/payload/installation-package.json",
+        "sha256": "d606ecbf0dda75bcb4b5c613b911c92d3a7079f7ca6947e2710725382a2dc476"
+      },
+      "releaseID": "zeroos-run58-20261011",
+      "report": {
+        "name": "ZER0-Autonomous-Coding-v1-Run10-Release-20261011-evidence/package-qualification-result.json",
+        "sha256": "78455072a957a8ed5d847ded66b237179de8ead5778c113c3b8f9516fbfdd398"
+      }
+    },
+    "runtimeInventorySha256": "5a029eab6088b81861f771904b36cd96564883af9fc5487974112cf4dd4ad0c2"
+  },
+  "launchProfile": "packaged-desktop",
+  "notes": "Source-only Run58 candidate identity; fresh staged proof, not installed Owner acceptance. Exact Run9.3 grammar source matched; real-model and installed qualification NOT_RUN. Proof metadata follows the product checkpoint outside the immutable inventory.",
+  "optionalResources": [
+    "mlx-runtime",
+    "models"
+  ],
+  "profile": "installed",
+  "releaseID": "zeroos-run58-20261011",
+  "schema": 2,
+  "sources": {
+    "controllerBuilder": {
+      "path": "native/zeroos/build-paired.py",
+      "sha256": "0cd9fe929012ed60cbd5599d29bb67092f5e90c4c5c7ce4185d3fae4fbfa5d20"
+    },
+    "controllerIntents": {
+      "path": "scripts/controller_intents.py",
+      "sha256": "6a9265a02408beff5543ca4778ec5e924aeaea682b00463edfc0c85080dbcb0b"
+    },
+    "controllerRelease": {
+      "path": "native/zeroos/ControllerRelease.swift",
+      "sha256": "2f23340ca8e0369654bbf74d6de7f84aae7f77a2467fe81f7e9a9f8f7c19bde7"
+    },
+    "dependencies": {
+      "path": "package-lock.json",
+      "sha256": "6d3fba9b7dff777377e05a88e4a0c4dced318c65cc938d5acc7bc23e5b487b01"
+    },
+    "desktopRelease": {
+      "path": "scripts/desktop_release.py",
+      "sha256": "82ecab0639a54d6804769552017896d90c6e710b5c218d347eb33cb3cbec0715"
+    },
+    "installationProfile": {
+      "path": "scripts/installation-profiles/application-support-run58-20261011.json",
+      "sha256": "fbcb22920dfdf98090760eeed13e7611205da68cf982f9ad67067f7b1fdca47d"
+    },
+    "installationTool": {
+      "path": "scripts/native_installation.py",
+      "sha256": "12b7ba349ca1b43e54c85f1a6dee3a238f6ae6f2b61df2afe397103b6c869ea4"
+    },
+    "launchProfiles": {
+      "path": "scripts/launch_profiles.py",
+      "sha256": "53a7fb3e83baf18e0fb98f82a7f5447720a8ab4ea803bf4746068dfc12255c6f"
+    },
+    "launcher": {
+      "path": "scripts/launcher.py",
+      "sha256": "d7bbf32d6e26ba2b3d17da38719456bde8a067f30e7064b9e1ef58d26b174a1b"
+    },
+    "package": {
+      "path": "package.json",
+      "sha256": "2c666703ce007e25838947d84bf57e7aeddcab1280117b952570309395faa827"
+    },
+    "pythonPins": {
+      "path": "scripts/rollback_python.py",
+      "sha256": "a620531af54ec65ea149c60759ce9977d8943114b0b22fbec77d81e9b1e1e4c8"
+    },
+    "releaseProfile": {
+      "path": "scripts/release-profiles/zeroos-run58-20261011.json",
+      "sha256": "3de210e739cca533c33827d057f37e3950bc2b6d0cc12eb6368acf5ab29cb99a"
+    },
+    "runtimeManifest": {
+      "path": "runtime-manifest.json",
+      "sha256": "a837e4bc2c00f9adc9b024cbf2b52d338dd6adbd8e4889b2f7afec8161fe1e04"
+    },
+    "viewerBuilder": {
+      "path": "native/zer0/build-release.py",
+      "sha256": "da8e4ffafbb93deb81ea0947108a9fd31baabbc93a69dc63bf78eb4d2a42f3b0"
+    }
+  }
+}

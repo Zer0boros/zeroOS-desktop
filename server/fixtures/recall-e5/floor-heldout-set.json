@@ -1,0 +1,817 @@
+{
+ "formatVersion": 1,
+ "purpose": "held-out pairs for the e5 relevance threshold (205 S6, lead 26 option E check)",
+ "author": "fresh subagent from a written spec, no scores or earlier sets seen",
+ "pairs": [
+  {
+   "id": "hold-rel-chat-english-01",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "How long should I boil an egg for a runny yolk?",
+   "passage": "Six minutes in simmering water gives you a soft, runny center."
+  },
+  {
+   "id": "hold-rel-document-english-01",
+   "label": "relevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "What should I do if the leaves on my houseplant are turning yellow?",
+   "passage": "Yellowing leaves most often mean the plant is getting too much water. Let the top two inches of soil dry out before the next watering, and make sure the pot drains freely. If the soil is already dry, the plant may be short of light or nutrients, so move it closer to a window and feed it lightly in spring."
+  },
+  {
+   "id": "hold-rel-document-english-02",
+   "label": "relevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "How do I stop my home wifi from disconnecting all the time?",
+   "passage": "If your home wifi keeps dropping, start by unplugging the router and the modem from power for a full thirty seconds. Plug the modem back in first and wait until its lights settle, then reconnect the router. This simple power cycle clears many temporary faults. If the problem returns, move the router out of cupboards and away from microwaves, since walls and appliances weaken the signal. Check whether too many devices are connected at once, and disconnect the ones you do not use. Log into the router settings page and look for a firmware update, because old software is a common cause of disconnects. You can also switch the wireless channel to a less crowded one. As a last resort, hold the small reset button for ten seconds to restore factory settings, but remember you will need to set the network name and password again. If nothing helps, contact your internet provider, since the fault may be on their line."
+  },
+  {
+   "id": "hold-rel-chat-french-01",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Quel temps fera-t-il à Lyon demain ?",
+   "passage": "Demain à Lyon, le ciel sera dégagé le matin puis nuageux l'après-midi, avec 18 degrés au plus chaud. Un vent léger du nord est attendu. Aucune pluie n'est prévue avant vendredi."
+  },
+  {
+   "id": "hold-rel-document-french-01",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Quand et comment mettre des plants de tomates en terre dans le potager ?",
+   "passage": "Les tomates aiment la chaleur, alors attendez que les gelées soient passées, généralement à la mi-mai, pour les mettre en terre. Choisissez un emplacement ensoleillé et abrité du vent. Ameublissez la terre sur une bonne profondeur et mélangez-y du compost bien mûr. Creusez des trous espacés d'environ cinquante centimètres et enterrez les jeunes plants jusqu'aux premières feuilles, ce qui favorise de nouvelles racines. Plantez un tuteur à côté de chaque pied dès le départ pour ne pas abîmer les racines plus tard. Arrosez abondamment à la plantation, puis une fois par semaine au pied, sans mouiller le feuillage. Paillez le sol pour garder l'humidité et limiter les mauvaises herbes. Supprimez régulièrement les gourmands qui poussent entre la tige et les branches. Les premières récoltes arrivent généralement vers la fin de l'été."
+  },
+  {
+   "id": "hold-rel-chat-french-02",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Combien de temps faut-il pour cuire des pâtes ?",
+   "passage": "Comptez environ dix minutes dans l'eau bouillante salée."
+  },
+  {
+   "id": "hold-rel-document-german-01",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie melde ich mich für den Elternabend an?",
+   "passage": "Die Anmeldung zum Elternabend erfolgt über das Formular im Sekretariat oder per E-Mail an die Klassenlehrerin. Bitte geben Sie bis zum Freitag vorher Bescheid, damit genug Stühle bereitstehen. Eine Teilnahme ohne Anmeldung ist ebenfalls möglich."
+  },
+  {
+   "id": "hold-rel-chat-german-01",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie oft sollte ich meinen Hund füttern?",
+   "passage": "Erwachsene Hunde bekommen meist zweimal am Tag eine Mahlzeit."
+  },
+  {
+   "id": "hold-rel-document-german-02",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie setze ich einen Sauerteig-Ansatz an?",
+   "passage": "Für einen Sauerteig-Ansatz mischen Sie am ersten Tag je fünfzig Gramm Roggenmehl und lauwarmes Wasser in einem sauberen Glas. Decken Sie das Glas locker ab und stellen Sie es an einen warmen Ort. Am zweiten Tag passiert meist noch wenig, rühren Sie nur kurz um. Ab dem dritten Tag füttern Sie täglich mit je zwei Esslöffeln Mehl und Wasser, nachdem Sie die Hälfte des Ansatzes entfernt haben. Nach vier bis fünf Tagen sollten sich Blasen bilden und die Mischung angenehm säuerlich riechen. Wenn sich die Masse nach dem Füttern innerhalb weniger Stunden verdoppelt, ist der Ansatz einsatzbereit. Bewahren Sie ihn danach im Kühlschrank auf und füttern Sie ihn einmal pro Woche. Vor dem Backen holen Sie ihn rechtzeitig heraus, damit er wieder aktiv wird."
+  },
+  {
+   "id": "hold-rel-chat-dutch-01",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Hoe kom ik met het openbaar vervoer van het station naar het strand?",
+   "passage": "Neem bus 12 vanaf het stationsplein, richting Zeehaven. Na ongeveer twintig minuten stap je uit bij de halte Strandweg. Vanaf daar is het nog vijf minuten lopen over het duinpad."
+  },
+  {
+   "id": "hold-rel-document-dutch-01",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Wanneer moet ik tulpenbollen in de grond zetten?",
+   "passage": "Plant tulpenbollen in oktober of november, voordat de grond bevriest."
+  },
+  {
+   "id": "hold-rel-document-dutch-02",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Hoe vraag ik studiefinanciering aan?",
+   "passage": "Studiefinanciering vraag je online aan via je persoonlijke account op de website van de overheidsdienst. Je logt in met je digitale identiteit en vult je opleiding en startdatum in. Doe dit bij voorkeur voordat je studie begint, want de betaling gaat pas in na je aanvraag. Je ontvangt binnen enkele weken een bevestiging per post."
+  },
+  {
+   "id": "hold-rel-document-spanish-01",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Cómo puedo gastar menos dinero cada mes sin renunciar a todo?",
+   "passage": "Un buen punto de partida es anotar durante un mes todo lo que gastas, hasta los pequeños pagos diarios. Con esa lista puedes separar los gastos fijos, como el alquiler y las facturas, de los gastos variables. Después fija un porcentaje de tus ingresos para ahorrar y transfiérelo a una cuenta aparte el mismo día que cobras. Revisa las suscripciones que ya no usas y cancela las que no te aporten nada. Planifica el menú semanal y haz la compra con una lista para evitar compras impulsivas. Compara tarifas de luz, internet y móvil al menos una vez al año. Concédete una pequeña cantidad para caprichos, porque un presupuesto demasiado estricto suele abandonarse pronto. Si tienes deudas con intereses altos, intenta pagarlas primero. Cada trimestre revisa tus objetivos y ajusta las cantidades."
+  },
+  {
+   "id": "hold-rel-chat-spanish-01",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿A qué hora abre el mercado los domingos?",
+   "passage": "El mercado abre los domingos a las nueve de la mañana."
+  },
+  {
+   "id": "hold-rel-chat-spanish-02",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Dónde puedo dejar el coche cerca del centro?",
+   "passage": "Hay un aparcamiento subterráneo en la plaza Mayor, a dos minutos a pie del centro. Cuesta unos dos euros la hora y está abierto las veinticuatro horas. Si prefieres algo más barato, el parking de la estación queda a diez minutos caminando."
+  },
+  {
+   "id": "hold-rel-chat-italian-01",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "it",
+   "hardNegative": false,
+   "query": "Come faccio a cambiare la camera d'aria bucata della bicicletta?",
+   "passage": "Togli la ruota e sgonfia del tutto la camera d'aria. Con due leve stacca un lato del copertone ed estrai la camera. Controlla l'interno del copertone per trovare l'oggetto che ha causato il foro, poi monta la camera nuova e gonfiala piano."
+  },
+  {
+   "id": "hold-rel-document-italian-01",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "it",
+   "hardNegative": false,
+   "query": "Quanto tempo ci vuole per cuocere il risotto?",
+   "passage": "Il risotto richiede circa diciotto minuti di cottura, mescolando di tanto in tanto."
+  },
+  {
+   "id": "hold-rel-document-italian-02",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "it",
+   "hardNegative": false,
+   "query": "Che cosa devo portare a un colloquio di lavoro?",
+   "passage": "Porta con te alcune copie stampate del tuo curriculum e un documento d'identità. Può essere utile anche un blocco per gli appunti e una penna. Se hai un portfolio o lettere di referenza, tienili in una cartella ordinata. Arriva con dieci minuti di anticipo."
+  },
+  {
+   "id": "hold-rel-chat-chinese-01",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "zh",
+   "hardNegative": false,
+   "query": "感冒了应该多喝什么？",
+   "passage": "感冒时多喝温水，有助于补充水分和缓解喉咙不适。"
+  },
+  {
+   "id": "hold-rel-document-chinese-01",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "zh",
+   "hardNegative": false,
+   "query": "怎样延长新笔记本电脑的电池寿命？",
+   "passage": "想让笔记本电脑的电池更耐用，可以适当降低屏幕亮度，并关闭不用的蓝牙和无线网络。尽量不要让电量经常降到百分之十以下，也不要长期插着电源满电使用。使用时保持机身通风，高温会加速电池老化。"
+  },
+  {
+   "id": "hold-rel-chat-chinese-02",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "zh",
+   "hardNegative": false,
+   "query": "去北京旅游带什么衣服比较好？",
+   "passage": "那要看季节。春秋两季早晚温差大，建议带薄外套和长袖衣服；夏天炎热多雨，带轻薄透气的衣物和一把伞；冬天很冷干燥，需要厚羽绒服、帽子和手套。另外要穿一双舒服的鞋，因为景点里要走很多路。"
+  },
+  {
+   "id": "hold-rel-document-japanese-01",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "ja",
+   "hardNegative": false,
+   "query": "猫が急に食欲をなくしたらどうすればいいですか",
+   "passage": "猫が一日以上ごはんを食べないときは、まず水を飲んでいるか、元気があるかを確認してください。嘔吐や下痢、ぐったりした様子があれば、早めに動物病院を受診しましょう。環境の変化やフードの変更が原因のこともありますが、猫は絶食が続くと肝臓に負担がかかるため、様子見は長くしないほうが安全です。"
+  },
+  {
+   "id": "hold-rel-chat-japanese-01",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "ja",
+   "hardNegative": false,
+   "query": "明日の東京の天気は？",
+   "passage": "明日の東京は晴れで、最高気温は十五度の予想です。"
+  },
+  {
+   "id": "hold-rel-document-japanese-02",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "ja",
+   "hardNegative": false,
+   "query": "ギターのチューニングのやり方を教えてください",
+   "passage": "標準的なチューニングでは、六弦から順にミ、ラ、レ、ソ、シ、ミの音に合わせます。まずチューナーをヘッドに取り付けるか、スマートフォンのアプリを用意します。六弦を開放で弾き、表示が低ければペグをゆっくり回して音を上げます。高すぎる場合は少し下げてから、もう一度上げて合わせるのがコツです。次に五弦、四弦と順番に進めてください。全部終わったら、もう一度六弦から確認します。弦を張った直後は伸びて音が下がりやすいので、何度か繰り返します。新しい弦のときは特に時間をかけましょう。チューニングが安定すると、コードの響きも見違えるほどきれいになります。"
+  },
+  {
+   "id": "hold-rel-chat-portuguese-01",
+   "label": "relevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "pt",
+   "hardNegative": false,
+   "query": "Como faço para tirar uma mancha de vinho da toalha de mesa?",
+   "passage": "Cubra a mancha com sal logo que possível para absorver o vinho. Depois lave a toalha em água fria com um pouco de detergente. Evite água quente, porque ela fixa a mancha no tecido."
+  },
+  {
+   "id": "hold-rel-document-portuguese-01",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "pt",
+   "hardNegative": false,
+   "query": "Qual é a melhor altura para plantar tomates?",
+   "passage": "Plante os tomates na primavera, depois de passar o risco de geada."
+  },
+  {
+   "id": "hold-rel-document-portuguese-02",
+   "label": "relevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "pt",
+   "hardNegative": false,
+   "query": "Como faço para pedir a segunda via do cartão de cidadão?",
+   "passage": "Para pedir a segunda via, marque um atendimento num balcão público ou faça o pedido pela internet com a sua chave digital. Leve uma fotografia recente se for pedida e pague a taxa em vigor. O novo cartão chega pelo correio em cerca de duas semanas."
+  },
+  {
+   "id": "hold-unr-chat-english-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Where can I buy cheap running shoes?",
+   "passage": "The violin concerto was recorded in a small hall in 1974."
+  },
+  {
+   "id": "hold-unr-document-english-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "How do I cancel my gym membership?",
+   "passage": "Basil grows best in warm sun with regular watering."
+  },
+  {
+   "id": "hold-unr-chat-english-02",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "What is a good way to learn guitar chords quickly?",
+   "passage": "The city council voted on Tuesday to extend the library's opening hours through the summer. Officials said the extra evening hours would be funded by a small grant. Residents can find the new schedule posted at the front desk."
+  },
+  {
+   "id": "hold-unr-document-english-02",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "How do I treat a mild sunburn?",
+   "passage": "A standard soccer match lasts ninety minutes, divided into two halves of forty-five minutes. Extra time is only played in knockout rounds when the score is level. Stoppage time is added by the referee at the end of each half."
+  },
+  {
+   "id": "hold-unr-chat-english-03",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "Can you recommend a recipe for vegetable soup?",
+   "passage": "Most laptops can be connected to a projector with an HDMI cable. If the screen stays blank, check the input source on the projector. Some machines also need the display setting changed to duplicate or extend."
+  },
+  {
+   "id": "hold-unr-document-english-03",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "english",
+   "lang": "en",
+   "hardNegative": false,
+   "query": "How can I improve my credit score?",
+   "passage": "Arctic terns make the longest migration of any bird, flying from the northern polar region to the Antarctic and back each year. A single bird may cover more than seventy thousand kilometers in a lifetime season cycle. They follow a winding route that takes advantage of favorable winds. Scientists track them with tiny lightweight loggers attached to their legs. The birds feed on small fish and krill that they catch by diving from the air. They nest on the ground in large noisy colonies. Parents defend their eggs fiercely and will dive at intruders. Chicks hatch after about three weeks and leave the colony within a month. Because the terns see so much daylight, they are often said to experience more sunshine than any other animal."
+  },
+  {
+   "id": "hold-unr-chat-french-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Où puis-je acheter du pain frais ?",
+   "passage": "Le match de rugby a commencé à vingt heures."
+  },
+  {
+   "id": "hold-unr-document-french-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Comment changer une ampoule ?",
+   "passage": "La Loire est le plus long fleuve de France."
+  },
+  {
+   "id": "hold-unr-chat-french-02",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Comment faire ma déclaration d'impôts en ligne ?",
+   "passage": "Les abeilles communiquent entre elles par une danse qui indique la direction des fleurs. Cette danse varie selon la distance de la source de nectar. Les scientifiques l'étudient depuis presque un siècle."
+  },
+  {
+   "id": "hold-unr-document-french-02",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Quels sont les symptômes de la grippe ?",
+   "passage": "Le nouveau tramway reliera le centre-ville à la gare en douze minutes. Les travaux commenceront au printemps et dureront deux ans. Plusieurs rues seront fermées temporairement à la circulation."
+  },
+  {
+   "id": "hold-unr-chat-french-03",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Peux-tu m'expliquer comment tricoter une écharpe ?",
+   "passage": "Le piano a été inventé en Italie au début du dix-huitième siècle. Il a progressivement remplacé le clavecin dans les salons. Aujourd'hui, on le trouve dans presque toutes les écoles de musique."
+  },
+  {
+   "id": "hold-unr-document-french-03",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "fr",
+   "hardNegative": false,
+   "query": "Comment installer une imprimante sur mon ordinateur ?",
+   "passage": "Les glaciers des Alpes reculent depuis plus d'un siècle, et le mouvement s'accélère. Chaque été, la fonte laisse apparaître des roches qui étaient recouvertes depuis des millénaires. Les guides de haute montagne doivent régulièrement modifier les itinéraires classiques. Certains refuges ont dû être déplacés parce que le sol devenait instable. Les villages de vallée surveillent aussi les lacs formés par l'eau de fonte. Des capteurs mesurent l'épaisseur de la glace plusieurs fois par an. Les scientifiques comparent ces mesures avec des photographies anciennes. Les résultats servent à prévoir les risques pour les habitants et les randonneurs."
+  },
+  {
+   "id": "hold-unr-chat-german-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wo finde ich einen guten Zahnarzt?",
+   "passage": "Die Sonne geht im Sommer sehr früh auf."
+  },
+  {
+   "id": "hold-unr-document-german-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie lange dauert die Fahrt nach Hamburg?",
+   "passage": "Schwarzer Tee wird aus den Blättern der Teepflanze hergestellt."
+  },
+  {
+   "id": "hold-unr-chat-german-02",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie lerne ich schnell Schach?",
+   "passage": "Der Wetterdienst warnt vor Glätte auf den Straßen im Norden des Landes. Besonders in den frühen Morgenstunden kann es gefährlich werden. Autofahrer sollten ihre Geschwindigkeit anpassen."
+  },
+  {
+   "id": "hold-unr-document-german-02",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie beantrage ich einen neuen Personalausweis?",
+   "passage": "Der Rhein ist ein wichtiger Wasserweg für den Güterverkehr in Europa. Täglich fahren Hunderte Schiffe zwischen den großen Häfen. Im Sommer nutzen auch viele Touristen die Flusskreuzfahrten."
+  },
+  {
+   "id": "hold-unr-chat-german-03",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Was kann ich gegen Kopfschmerzen tun?",
+   "passage": "Die neue Bibliothek hat im Erdgeschoss ein Café und im ersten Stock einen großen Lesesaal. Es gibt auch einen Raum für Kinderlesungen. Die Öffnungszeiten sind noch nicht endgültig festgelegt."
+  },
+  {
+   "id": "hold-unr-document-german-03",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "de",
+   "hardNegative": false,
+   "query": "Wie wechsle ich meinen Stromanbieter?",
+   "passage": "Die Mannschaft gewann das Spiel am Samstag mit zwei Toren Vorsprung. Der Trainer lobte nach dem Abpfiff vor allem die Abwehr. Im nächsten Spiel trifft das Team auf den Tabellenführer."
+  },
+  {
+   "id": "hold-unr-chat-dutch-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Waar kan ik een fiets laten repareren?",
+   "passage": "De bakker opent elke ochtend om zes uur."
+  },
+  {
+   "id": "hold-unr-document-dutch-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Hoe maak ik pannenkoeken?",
+   "passage": "De Maas stroomt door Nederland en België."
+  },
+  {
+   "id": "hold-unr-chat-dutch-02",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Hoe vraag ik een parkeervergunning aan?",
+   "passage": "Het voetbalelftal won gisteren met twee doelpunten verschil. De trainer was tevreden over de verdediging. Volgende week speelt de club een uitwedstrijd."
+  },
+  {
+   "id": "hold-unr-document-dutch-02",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Wat zijn goede tips voor een sollicitatiegesprek?",
+   "passage": "Tulpen werden in de zeventiende eeuw uit Turkije naar Nederland gebracht. Ze werden al snel een geliefd handelsproduct. Tegenwoordig worden er jaarlijks miljarden bollen geëxporteerd."
+  },
+  {
+   "id": "hold-unr-chat-dutch-03",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Hoe stel ik mijn wifi-router in?",
+   "passage": "Het weer in het weekend wordt wisselvallig met af en toe een bui. De temperatuur blijft rond de twaalf graden. Zondag zijn er mogelijk opklaringen."
+  },
+  {
+   "id": "hold-unr-document-dutch-03",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "nl",
+   "hardNegative": false,
+   "query": "Hoe snoei ik een appelboom?",
+   "passage": "Het museum toont vanaf maart een tentoonstelling over schilderijen uit de zeventiende eeuw. Bezoekers kunnen een audiogids huren in zes talen. Op zondag is de toegang voor kinderen gratis."
+  },
+  {
+   "id": "hold-unr-chat-spanish-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Dónde puedo comprar entradas para el cine?",
+   "passage": "El río cruza la ciudad de norte a sur."
+  },
+  {
+   "id": "hold-unr-document-spanish-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Cómo se prepara una tortilla de patatas?",
+   "passage": "El tren llegará a la estación a las seis."
+  },
+  {
+   "id": "hold-unr-chat-spanish-02",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Cómo puedo aprender a tocar el piano?",
+   "passage": "La ley de vivienda se aprobó ayer en el parlamento tras un largo debate. Los partidos de la oposición anunciaron que presentarán enmiendas. Se espera que entre en vigor el próximo año."
+  },
+  {
+   "id": "hold-unr-document-spanish-02",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Qué debo hacer si pierdo mi pasaporte en el extranjero?",
+   "passage": "Las ballenas jorobadas migran miles de kilómetros cada año entre zonas de alimentación y de cría. Sus cantos pueden oírse a gran distancia bajo el agua. Los investigadores usan micrófonos submarinos para estudiarlos."
+  },
+  {
+   "id": "hold-unr-chat-spanish-03",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Cómo puedo configurar el correo en mi teléfono nuevo?",
+   "passage": "Un volcán se forma cuando el magma asciende desde el interior de la Tierra y sale por una grieta de la corteza. Con cada erupción se acumulan capas de ceniza y lava que van haciendo crecer la montaña. Algunos volcanes permanecen dormidos durante siglos. Otros están activos casi todo el año y se vigilan con instrumentos sísmicos. Los suelos volcánicos son muy fértiles, por eso muchas personas viven cerca de ellos. En las islas, las coladas de lava enfriadas crean paisajes negros y rugosos. Los geólogos analizan los gases que salen del cráter para prever cambios. Las autoridades preparan planes de evacuación para las zonas más cercanas."
+  },
+  {
+   "id": "hold-unr-document-spanish-03",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "es",
+   "hardNegative": false,
+   "query": "¿Cuánto tiempo tarda en crecer el césped?",
+   "passage": "La orquesta ofrecerá un concierto gratuito en la plaza el sábado por la noche. El programa incluye obras de compositores españoles del siglo veinte. Se recomienda llegar con antelación para conseguir sitio."
+  },
+  {
+   "id": "hold-unr-chat-italian-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "it",
+   "hardNegative": false,
+   "query": "Dove posso comprare un libro usato?",
+   "passage": "La squadra ha vinto il campionato nel 1998."
+  },
+  {
+   "id": "hold-unr-document-italian-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "it",
+   "hardNegative": false,
+   "query": "Come si pulisce un forno?",
+   "passage": "Il Po è il fiume più lungo d'Italia."
+  },
+  {
+   "id": "hold-unr-chat-italian-02",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "it",
+   "hardNegative": false,
+   "query": "Come posso risparmiare sulla bolletta della luce?",
+   "passage": "Il festival del cinema comincia giovedì con la proiezione di un film muto restaurato. Seguiranno dieci giorni di incontri con registi e attori. Il programma completo è disponibile sul sito."
+  },
+  {
+   "id": "hold-unr-document-italian-02",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "it",
+   "hardNegative": false,
+   "query": "Come si fa la dichiarazione dei redditi?",
+   "passage": "Gli ulivi possono vivere per centinaia di anni e producono olive ogni anno. La raccolta avviene in autunno, spesso a mano. Dopo la raccolta le olive vengono portate subito al frantoio."
+  },
+  {
+   "id": "hold-unr-chat-italian-03",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "it",
+   "hardNegative": false,
+   "query": "Che esercizi posso fare per il mal di schiena?",
+   "passage": "La nuova linea della metropolitana collegherà l'aeroporto al centro. I lavori sono previsti per tre anni. Durante il cantiere alcune strade saranno deviate."
+  },
+  {
+   "id": "hold-unr-document-italian-03",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "it",
+   "hardNegative": false,
+   "query": "Come si insegna a un cane a stare seduto?",
+   "passage": "La cattedrale fu costruita nel tredicesimo secolo con il marmo delle cave vicine. La facciata è decorata con statue di santi e animali. Ogni anno migliaia di visitatori salgono sulla torre per vedere la città dall'alto."
+  },
+  {
+   "id": "hold-unr-chat-chinese-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "zh",
+   "hardNegative": false,
+   "query": "附近哪里有便宜的超市？",
+   "passage": "今天的足球比赛在晚上八点开始。"
+  },
+  {
+   "id": "hold-unr-document-chinese-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "zh",
+   "hardNegative": false,
+   "query": "怎样煮米饭才好吃？",
+   "passage": "长江是中国最长的河流。"
+  },
+  {
+   "id": "hold-unr-chat-chinese-02",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "zh",
+   "hardNegative": false,
+   "query": "手机屏幕碎了怎么办？",
+   "passage": "这座城市的地铁新线路预计明年年底通车。线路全长二十多公里，设有十五个车站。市民可以在官方网站上查看详细的站点安排。"
+  },
+  {
+   "id": "hold-unr-document-chinese-02",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "zh",
+   "hardNegative": false,
+   "query": "怎样办理护照？",
+   "passage": "大熊猫主要生活在四川的山区，以竹子为食。它们每天要花十几个小时进食。近年来，保护区的面积不断扩大，野外数量有所回升。"
+  },
+  {
+   "id": "hold-unr-chat-chinese-03",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "zh",
+   "hardNegative": false,
+   "query": "孩子不爱吃蔬菜怎么办？",
+   "passage": "钢琴是一种键盘乐器，通过琴槌敲击琴弦发声。它的音域非常宽广，适合独奏和伴奏。许多孩子从小学习钢琴。"
+  },
+  {
+   "id": "hold-unr-document-chinese-03",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "zh",
+   "hardNegative": false,
+   "query": "怎样学好英语口语？",
+   "passage": "明天本地将有小雨，气温在十度到十六度之间。风力较小，空气湿度较高。出门请记得带伞。"
+  },
+  {
+   "id": "hold-unr-chat-japanese-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "ja",
+   "hardNegative": false,
+   "query": "近くにおいしいラーメン屋はありますか",
+   "passage": "この川は北海道で最も長い川です。"
+  },
+  {
+   "id": "hold-unr-document-japanese-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "ja",
+   "hardNegative": false,
+   "query": "確定申告はいつまでですか",
+   "passage": "ピアノは十八世紀に発明された楽器です。"
+  },
+  {
+   "id": "hold-unr-chat-japanese-02",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "ja",
+   "hardNegative": false,
+   "query": "犬のしつけはどうすればいいですか",
+   "passage": "新しい図書館が来月、駅の近くに開館します。三階建てで、子ども向けの読み聞かせの部屋もあります。開館記念のイベントも予定されています。"
+  },
+  {
+   "id": "hold-unr-document-japanese-02",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "ja",
+   "hardNegative": false,
+   "query": "スマートフォンの電池を長持ちさせる方法は",
+   "passage": "京都の紅葉は十一月下旬に最も美しくなります。多くの観光客が寺院の庭園を訪れます。夜にはライトアップされる場所もあります。"
+  },
+  {
+   "id": "hold-unr-chat-japanese-03",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "ja",
+   "hardNegative": false,
+   "query": "初心者向けのヨガのポーズを教えてください",
+   "passage": "来週の木曜日は全国的に雨が降るでしょう。気温は平年より低くなる見込みです。傘を忘れずにお持ちください。"
+  },
+  {
+   "id": "hold-unr-document-japanese-03",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "ja",
+   "hardNegative": false,
+   "query": "ガスの契約を変更するにはどうすればよいですか",
+   "passage": "茶道は、客に抹茶をふるまう日本の伝統的な作法です。部屋に入ると、まず床の間の掛け軸や花を拝見します。亭主は道具を清めてから、ゆっくりと茶を点てます。客は茶碗を手に取り、軽く回してからいただきます。お菓子は先に食べ、抹茶の苦みとの調和を楽しみます。季節ごとに道具や花が変わるのも魅力です。初心者向けの体験教室は各地にあります。正座が難しい場合は椅子席でも参加できます。"
+  },
+  {
+   "id": "hold-unr-chat-portuguese-01",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "pt",
+   "hardNegative": false,
+   "query": "Onde posso comprar pão fresco?",
+   "passage": "O jogo de futebol começa às nove da noite."
+  },
+  {
+   "id": "hold-unr-document-portuguese-01",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "pt",
+   "hardNegative": false,
+   "query": "Como se faz arroz doce?",
+   "passage": "O rio Tejo atravessa Portugal e Espanha."
+  },
+  {
+   "id": "hold-unr-chat-portuguese-02",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "pt",
+   "hardNegative": false,
+   "query": "Como posso aprender a nadar?",
+   "passage": "O comboio para o Porto parte da estação às oito horas. A viagem demora cerca de três horas. Os bilhetes podem ser comprados nas máquinas automáticas ou no site."
+  },
+  {
+   "id": "hold-unr-document-portuguese-02",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "pt",
+   "hardNegative": false,
+   "query": "Quais são os sintomas de uma gripe forte?",
+   "passage": "O eucalipto é uma árvore de crescimento rápido, muito comum nas florestas portuguesas. A sua madeira é usada para fazer papel. Em verão seco, as florestas de eucalipto exigem vigilância contra incêndios."
+  },
+  {
+   "id": "hold-unr-chat-portuguese-03",
+   "label": "irrelevant",
+   "kind": "chat",
+   "language": "other",
+   "lang": "pt",
+   "hardNegative": false,
+   "query": "Como configuro a impressora nova?",
+   "passage": "A festa da vila realiza-se no último fim de semana de agosto. Há música ao vivo, bancas de comida e fogo de artifício à meia-noite. A entrada é livre para todos."
+  },
+  {
+   "id": "hold-unr-document-portuguese-03",
+   "label": "irrelevant",
+   "kind": "document",
+   "language": "other",
+   "lang": "pt",
+   "hardNegative": false,
+   "query": "Como peço um empréstimo para estudar?",
+   "passage": "O faról da costa tem quarenta metros de altura e foi construído no século dezanove. Hoje funciona de forma automática e pode ser visitado aos sábados. Do topo vê-se o oceano até ao horizonte."
+  }
+ ]
+}

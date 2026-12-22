@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiny Calculator</title>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --calc-bg: #ffffff;
+            --text-color: #333333;
+            --btn-bg: #e4e6eb;
+            --btn-text: #000000;
+            --btn-op-bg: #f3f4f6;
+            --btn-op-text: #007aff;
+            --btn-eq-bg: #007aff;
+            --btn-eq-text: #ffffff;
+            --btn-del-bg: #ff3b30;
+            --btn-del-text: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .calculator {
+            background-color: var(--calc-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            width: 320px;
+        }
+
+        .display {
+            background-color: #000;
+            color: #fff;
+            font-size: 2.5rem;
+            padding: 20px;
+            text-align: right;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            min-height: 50px;
+            word-break: break-all;
+            overflow-x: auto;
+            box-sizing: border-box;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 20px 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .btn-number {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+        }
+
+        .btn-op {
+            background-color: var(--btn-op-bg);
+            color: var(--btn-op-text);
+        }
+
+        .btn-eq {
+            background-color: var(--btn-eq-bg);
+            color: var(--btn-eq-text);
+            grid-column: span 2;
+        }
+
+        .btn-del {
+            background-color: var(--btn-del-bg);
+            color: var(--btn-del-text);
+        }
+
+        .btn-clear {
+            background-color: #ff9500;
+            color: #fff;
+        }
+
+        .error-msg {
+            color: #ff3b30;
+            font-size: 1rem;
+            text-align: center;
+            height: 20px;
+            margin-top: 5px;
+        }
+        #history { max-height: 180px; overflow-y: auto; padding-left: 24px; }
+        #history li { padding: 4px 0; }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display" id="display">0</div>
+        <div class="error-msg" id="errorMsg"></div>
+        <div class="buttons">
+            <button class="btn-clear" onclick="clearDisplay()">C</button>
+            <button class="btn-del" onclick="deleteLast()">DEL</button>
+            <button class="btn-op" onclick="appendOp('/')">÷</button>
+            <button class="btn-op" onclick="appendOp('*')">×</button>
+            <button class="btn-number" onclick="appendNumber('7')">7</button>
+            <button class="btn-number" onclick="appendNumber('8')">8</button>
+            <button class="btn-number" onclick="appendNumber('9')">9</button>
+            <button class="btn-op" onclick="appendOp('-')">−</button>
+            <button class="btn-number" onclick="appendNumber('4')">4</button>
+            <button class="btn-number" onclick="appendNumber('5')">5</button>
+            <button class="btn-number" onclick="appendNumber('6')">6</button>
+            <button class="btn-op" onclick="appendOp('+')">+</button>
+            <button class="btn-number" onclick="appendNumber('1')">1</button>
+            <button class="btn-number" onclick="appendNumber('2')">2</button>
+            <button class="btn-number" onclick="appendNumber('3')">3</button>
+            <button class="btn-op" onclick="calculate()">=</button>
+            <button class="btn-number" onclick="appendNumber('0')">0</button>
+            <button class="btn-number" onclick="appendNumber('.')">.</button>
+        </div>
+        <section aria-label="Calculation history"><h2>History</h2><ol id="history" aria-live="polite"></ol></section>
+    </div>
+
+    <script>
+        let currentInput = '0';
+        let previousInput = null;
+        let operator = null;
+        let shouldResetDisplay = false;
+        const displayElement = document.getElementById('display');
+        const errorMsgElement = document.getElementById('errorMsg');
+        const historyElement = document.getElementById('history');
+        function updateDisplay() {
+            displayElement.textContent = currentInput;
+            errorMsgElement.textContent = '';
+        }
+        function clearDisplay() {
+            currentInput = '0'; previousInput = null; operator = null;
+            shouldResetDisplay = false; updateDisplay();
+        }
+        function showError(message) {
+            clearDisplay(); currentInput = 'Error'; shouldResetDisplay = true;
+            displayElement.textContent = currentInput;
+            errorMsgElement.textContent = message;
+        }
+        function appendNumber(number) {
+            if (!/^(?:[0-9]|\.)$/.test(number)) return;
+            if (shouldResetDisplay) { currentInput = '0'; shouldResetDisplay = false; }
+            if (number === '.') {
+                if (currentInput.includes('.')) return;
+                currentInput += '.';
+            } else currentInput = currentInput === '0' ? number : currentInput + number;
+            updateDisplay();
+        }
+        function deleteLast() {
+            if (shouldResetDisplay || currentInput === 'Error') { clearDisplay(); return; }
+            currentInput = currentInput.slice(0, -1);
+            if (!currentInput || currentInput === '-') currentInput = '0';
+            updateDisplay();
+        }
+        function appendOp(op) {
+            if (op === '=') { calculate(); return; }
+            if (!['+', '-', '*', '/'].includes(op) || currentInput === 'Error') return;
+            if (operator !== null && !shouldResetDisplay) calculate();
+            if (currentInput === 'Error') return;
+            previousInput = Number(currentInput); operator = op; shouldResetDisplay = true;
+        }
+        function calculate() {
+            if (operator === null || shouldResetDisplay) return;
+            const right = Number(currentInput), left = previousInput, op = operator;
+            if (op === '/' && right === 0) { showError('Divide by zero'); return; }
+            const value = op === '+' ? left + right : op === '-' ? left - right : op === '*' ? left * right : left / right;
+            if (!Number.isFinite(value)) { showError('Result out of range'); return; }
+            currentInput = String(Number(value.toPrecision(12)));
+            const row = document.createElement('li');
+            row.textContent = `${left} ${{'*':'×','/':'÷'}[op] || op} ${right} = ${currentInput}`;
+            historyElement.appendChild(row);
+            operator = null; previousInput = null; shouldResetDisplay = true;
+            updateDisplay();
+        }
+        document.addEventListener('keydown', event => {
+            if (event.ctrlKey || event.metaKey || event.altKey || ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target?.tagName) || event.target?.isContentEditable) return;
+            const key = event.key;
+            if (/^[0-9.]$/.test(key)) appendNumber(key);
+            else if (['+', '-', '*', '/'].includes(key)) appendOp(key);
+            else if (key === 'Enter' || key === '=') calculate();
+            else if (key === 'Backspace' || key === 'Delete') deleteLast();
+            else if (['Escape', 'c', 'C'].includes(key)) clearDisplay();
+            else return;
+            event.preventDefault();
+        });
+    </script>
+</body>
+</html>

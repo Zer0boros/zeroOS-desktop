@@ -1,0 +1,133 @@
+{
+ "_meta": {
+  "synthetic": true,
+  "generator": "z-04b-r02/gen-fixtures.mjs",
+  "task": "W62-r02",
+  "decisions": "PROJECT-LEDGER.md Step 04b decisions D04b-1..7 (A, 2026-10-29 12:01 CET)",
+  "note": "Synthetic/dummy values only. Not keys, not accounts, not team IDs. PC1/PC7(a)/excludeCredentials: pending 04b (W62). AASA: pending W61.",
+  "label": "pending W61",
+  "decision": "D04b-7: AASA stays in W61, not 04b: webcredentials only, no applinks, served on the 443 site for the exact RP host, private bind only. AASA tests remain todo until W61.",
+  "iosSideNotTested": [
+   "Apple developer mode: the iOS entitlement must add ?mode=developer for the device test",
+   "Team ID: comes from the Owner later (intake project.yml DEVELOPMENT_TEAM is empty)"
+  ],
+  "placeholders": {
+   "teamId": "<TEAM_ID_PLACEHOLDER>",
+   "bundleId": "<BUNDLE_ID_PLACEHOLDER>",
+   "why": "Apple team ID unknown (intake project.yml DEVELOPMENT_TEAM is empty); bundle ID provisional (intake project.yml PRODUCT_BUNDLE_IDENTIFIER local.zeroos.phone is a local placeholder). Do not replace with real values in tests."
+  },
+  "sources": [
+   "intake docs/AUTH-DESIGN.md:368-373,521,567-590",
+   "intake AUTH-DESIGN-s8.md:75,81",
+   "iOS Config/ZeroOSPhone.entitlements:5-8 (webcredentials only, no applinks)",
+   "ledger W61 line 146"
+  ]
+ },
+ "path": "/.well-known/apple-app-site-association",
+ "expectedBody": {
+  "webcredentials": {
+   "apps": [
+    "<TEAM_ID_PLACEHOLDER>.<BUNDLE_ID_PLACEHOLDER>"
+   ]
+  }
+ },
+ "expectedBodyNote": "DECIDED D04b-7: webcredentials only, no applinks (the intake entitlement lists only webcredentials:$(ZEROOS_PASSKEY_RP_ID)). Body keys exactly [\"webcredentials\"].",
+ "expectedBodyKeys": [
+  "webcredentials"
+ ],
+ "rejectedVariants": [
+  {
+   "id": "AASA-APPLINKS",
+   "why": "D04b-7: no applinks; a body with an applinks key fails D3"
+  }
+ ],
+ "response": {
+  "status": 200,
+  "contentType": "application/json",
+  "noHeaders": [
+   "location",
+   "set-cookie"
+  ],
+  "maxBytes": 131072,
+  "bodyIsExactJson": true
+ },
+ "request": {
+  "method": "GET",
+  "scheme": "https",
+  "host": "zeroos.home.arpa",
+  "port": 443,
+  "hostHeader": "zeroos.home.arpa"
+ },
+ "negatives": [
+  {
+   "id": "AASA-PORT-8443",
+   "hostHeader": "zeroos.home.arpa:8443",
+   "port": 8443,
+   "expect": "not served (403 generic from guard)"
+  },
+  {
+   "id": "AASA-HTTP",
+   "scheme": "http",
+   "port": 80,
+   "expect": "no listener / no redirect"
+  },
+  {
+   "id": "AASA-HOST-FOREIGN",
+   "hostHeader": "evil.example",
+   "expect": "403 generic"
+  },
+  {
+   "id": "AASA-HOST-UPPER",
+   "hostHeader": "ZEROOS.HOME.ARPA",
+   "expect": "403 generic"
+  },
+  {
+   "id": "AASA-HOST-443-EXPLICIT",
+   "hostHeader": "zeroos.home.arpa:443",
+   "expect": "403 generic (D04b-7 \"exact RP host\"; AMBIGUOUS-lean: browsers omit :443)"
+  },
+  {
+   "id": "AASA-POST",
+   "method": "POST",
+   "expect": "403 generic"
+  },
+  {
+   "id": "AASA-HEAD",
+   "method": "HEAD",
+   "expect": "403 generic (AMBIGUOUS: Apple CDN uses GET)"
+  },
+  {
+   "id": "AASA-QUERY",
+   "target": "/.well-known/apple-app-site-association?x=1",
+   "expect": "403 generic"
+  },
+  {
+   "id": "AASA-SLASH",
+   "target": "/.well-known/apple-app-site-association/",
+   "expect": "403 generic, no redirect"
+  },
+  {
+   "id": "AASA-JSON-SUFFIX",
+   "target": "/.well-known/apple-app-site-association.json",
+   "expect": "403 generic"
+  },
+  {
+   "id": "AASA-ROOT-LEGACY",
+   "target": "/apple-app-site-association",
+   "expect": "403 generic"
+  },
+  {
+   "id": "AASA-PUBLIC-BIND",
+   "bindAddress": "203.0.113.10",
+   "expect": "transport refuses to start (assertProfileBind)"
+  },
+  {
+   "id": "AASA-XFF",
+   "headers": {
+    "x-forwarded-for": "203.0.113.10",
+    "x-forwarded-host": "zeroos.home.arpa"
+   },
+   "expect": "forwarding headers ignored; outcome equals the same request without them"
+  }
+ ]
+}

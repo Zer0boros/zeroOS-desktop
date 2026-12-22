@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { mock, test } from 'node:test';
+const base=await fs.mkdtemp(path.join(os.tmpdir(),'pe-coding-root-'));
+const a=path.join(base,'a'),b=path.join(base,'b');let current=a;
+mock.module(new URL('./config.ts',import.meta.url).href,{namedExports:{readConfig:async()=>({dataRoot:current})}});
+const pe=await import('./permissions.js');
+test('captured-root PE reads preserve existing policy and never substitute replacement-root grants',async()=>{
+ await pe.grantProject({projectId:'fixture',path:'/synthetic/a',allowedRoots:['src']});
+ const original=(await pe.statusAtRoot(a)).grants;
+ current=b;await pe.grantProject({projectId:'fixture',path:'/synthetic/b',allowedRoots:['other']});
+ assert.equal((await pe.status()).grants[0].path,'/synthetic/b');assert.deepEqual((await pe.statusAtRoot(a)).grants,original);
+ assert.equal((await pe.authorizeAtRoot(a,'coding.task.create','fixture')).allowed,true);
+ current=a;const signal=pe.projectAuthoritySignal('fixture');const revoking=pe.revokeProject('fixture');assert.equal(signal.aborted,true);
+ assert.equal((await pe.authorizeAtRoot(a,'coding.task.create','fixture')).allowed,false);await revoking;
+ current=b;assert.equal((await pe.authorizeAtRoot(a,'coding.task.create','fixture')).allowed,false);
+ assert.equal((await pe.authorize('coding.task.create','fixture')).allowed,true);
+ assert.equal((await pe.authorizeAtRoot(a,'coding.deploy','fixture')).allowed,false);
+});

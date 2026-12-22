@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="100%" height="100%" role="img" aria-label="ZER0 — Concept D">
+  <defs>
+    <filter id="dShadow" x="-15%" y="-15%" width="130%" height="140%"><feGaussianBlur stdDeviation="16"></feGaussianBlur></filter>
+    <filter id="dBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="20"></feGaussianBlur></filter>
+    <linearGradient id="dTile" x1="200" y1="110" x2="840" y2="930" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#14224a"></stop><stop offset=".5" stop-color="#080e22"></stop><stop offset="1" stop-color="#04060e"></stop></linearGradient>
+    <radialGradient id="dAmb" cx="760" cy="230" r="620" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4d86ff" stop-opacity=".42"></stop><stop offset=".55" stop-color="#4d86ff" stop-opacity=".08"></stop><stop offset="1" stop-color="#4d86ff" stop-opacity="0"></stop></radialGradient>
+    <linearGradient id="dTileRim" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff" stop-opacity=".26"></stop><stop offset=".4" stop-color="#ffffff" stop-opacity=".04"></stop><stop offset="1" stop-color="#ffffff" stop-opacity=".10"></stop></linearGradient>
+    <radialGradient id="dOrb" cx="420" cy="380" r="440" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#27324f"></stop><stop offset=".55" stop-color="#0b1020"></stop><stop offset="1" stop-color="#030406"></stop></radialGradient>
+    <radialGradient id="dSpec" cx="410" cy="340" r="230" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"></stop><stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop></radialGradient>
+    <linearGradient id="dRim" x1="512" y1="212" x2="812" y2="512" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c2d8ff"></stop><stop offset="1" stop-color="#4d86ff"></stop></linearGradient>
+  </defs>
+  <rect x="112" y="128" width="800" height="800" rx="180" fill="#000000" fill-opacity=".45" filter="url(#dShadow)"></rect>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#dTile)"></rect>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#dAmb)" opacity=".9">
+
+  </rect>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="183.5" fill="none" stroke="url(#dTileRim)" stroke-width="3"></rect>
+  <circle cx="512" cy="548" r="300" fill="#000000" fill-opacity=".55" filter="url(#dShadow)"></circle>
+  <circle cx="512" cy="512" r="300" fill="url(#dOrb)"></circle>
+  <circle cx="512" cy="512" r="300" fill="url(#dSpec)"></circle>
+  <circle cx="512" cy="512" r="298" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="3"></circle>
+  <g>
+
+    <circle cx="512" cy="512" r="300" fill="none" stroke="#4d86ff" stroke-width="40" stroke-linecap="round" stroke-dasharray="433.5398 1451.4158" stroke-dashoffset="490.0885" stroke-opacity=".55" filter="url(#dBlur)"></circle>
+    <circle cx="512" cy="512" r="300" fill="none" stroke="url(#dRim)" stroke-width="12" stroke-linecap="round" stroke-dasharray="433.5398 1451.4158" stroke-dashoffset="490.0885"></circle>
+  </g>
+  <ellipse cx="512" cy="512" rx="92" ry="146" fill="none" stroke="#f3f6fb" stroke-width="34"></ellipse>
+  <line x1="494" y1="556" x2="530" y2="496" stroke="#f3f6fb" stroke-width="24" stroke-linecap="round">
+
+  </line>
+</svg>

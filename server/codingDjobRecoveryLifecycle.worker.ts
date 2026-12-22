@@ -1,0 +1,40 @@
+/** Synthetic real Supervisor/control/capture path; provider/telemetry are fixture stubs. */
+import assert from 'node:assert/strict';
+import { Readable } from 'node:stream';
+import { randomBytes } from 'node:crypto';
+const { supervisor, coding, config, integrity, ordinary, workspace, fs, path, home }=await import('./codingWorkspaceLifecycle.fixture.ts');
+const { initializeWorkspaceRecoveryObserver, workspaceRecoveryProducer, observeWorkspaceIdentities }=await import('./codingWorkspaceRecoveryObservation.ts');
+const { fileHash }=await import('./codingCheckRunner.ts');
+const { handle }=await import('./routes/codingRecovery.ts');
+const { projectDjobHistory }=await import('./codingDjobRecovery.ts');
+const root=process.argv[2],mode=process.argv[3];assert.match(path.basename(root),/^run33-native-/);
+await config.writeConfig({dataRoot:root});
+for(const name of ['assets','biovault','continuity','conversations','deployment','knowledge','library','memory','projects'])await fs.mkdir(path.join(root,name),{recursive:true});
+await fs.writeFile(path.join(root,'.zeroos-root'),'');await fs.writeFile(path.join(root,'.zeroos-root.json'),JSON.stringify({product:'zeroOS',layoutVersion:1,createdAt:'2026-10-06T00:00:00Z'}));
+await fs.writeFile(path.join(root,'conversations/admin.json'),JSON.stringify({schemaVersion:1,revision:0,access:'admin',currentId:'',conversations:[],savedAt:1}));
+const observer={path:process.env.ZEROOS_DJOB_HELPER!,sha256:await fileHash(process.env.ZEROOS_DJOB_HELPER!)};await initializeWorkspaceRecoveryObserver(observer);
+const publisher=await workspaceRecoveryProducer();await fs.writeFile(root+'-lifecycle-publisher.json',JSON.stringify({publisher,observation:await observeWorkspaceIdentities(observer,publisher.pgid,[publisher.pid])}));
+const code=await coding.readCodingWorkspaceStore(root),job=code.caller!.checkJobs[0],secret=randomBytes(32).toString('hex');
+const originalRuntime=await fs.readFile(path.join(root,'agent-sessions/store.json'),'utf8');
+const post=async(route:string,body:unknown,credential=secret)=>{let status=0,response:any;const req=Readable.from([typeof body==='string'?body:JSON.stringify(body)]) as any;req.method='POST';req.headers={'x-zeroos-session':credential};const handled=await handle({req,res:{} as any,url:new URL('http://synthetic'+route),sessionSecret:secret,sendJson:(_r:any,s:number,v:unknown)=>{status=s;response=v;},readJson:async()=>{throw new Error('unused');},streamUpload:async()=>0});return {handled,status,response};};
+supervisor.start();await supervisor.waitForCurrentTransition();assert.equal(supervisor.status().lifecycle,'recovery',JSON.stringify(supervisor.status()));
+await assert.rejects(workspace.assertWorkspaceQuiescent(root));await assert.rejects((await import('./backupCapture.ts')).captureDataRoot(root,{temporaryRoot:home}));
+assert.equal((await post('/coding/recovery/check-job/check',{jobId:job.id,consent:true},'wrong')).status,401);
+assert.equal((await post('/coding/recovery/check-job/check',{jobId:job.id,consent:false})).status,403);
+assert.equal((await post('/coding/recovery/check-job/check',{jobId:job.id,consent:true,extra:1})).status,409);
+assert.equal((await post('/coding/recovery/check-job/check',' '.repeat(4097))).status,409);
+assert.equal((await post('/coding/recovery/check-job/check?extra=1',{jobId:job.id,consent:true})).handled,false);
+let release!:()=>void,entered!:()=>void;const ready=new Promise<void>(r=>entered=r),held=new Promise<void>(r=>release=r);const exclusive=supervisor.withWorkspaceRecovery(async()=>{entered();await held;});await ready;assert.equal((await post('/coding/recovery/check-job/check',{jobId:job.id,consent:true})).status,409);release();await exclusive;
+const before=await fs.readFile(path.join(root,'coding/store.json'),'utf8');const checked=await post('/coding/recovery/check-job/check',{jobId:job.id,consent:true});assert.equal(checked.status,200,JSON.stringify(checked));assert.equal(await fs.readFile(path.join(root,'coding/store.json'),'utf8'),before);
+let dirtyBeforePending=false;const rename=fs.rename;fs.rename=async(a,b)=>{if(String(b)===path.join(root,'coding/store.json')){const next=JSON.parse(await fs.readFile(String(a),'utf8'));if(next.caller?.checkRecoveries?.some((r:any)=>r.phase==='pending')){assert.equal(JSON.parse(await fs.readFile(integrity.sessionMarkerPath(),'utf8')).state,'running');dirtyBeforePending=true;}}return rename(a,b);};
+const action=mode==='monitoring'?'isolate':'resolve';let confirmed;try{confirmed=await post('/coding/recovery/check-job/confirm',{ticket:checked.response.data.ticket,action,idempotencyId:'lifecycle',consent:true});}finally{fs.rename=rename;}
+assert.equal(confirmed.status,200,JSON.stringify(confirmed));assert.equal(dirtyBeforePending,true);assert.equal(await fs.readFile(path.join(root,'agent-sessions/store.json'),'utf8'),originalRuntime);
+supervisor.recover();await supervisor.waitForCurrentTransition();assert.equal(supervisor.status().lifecycle,'off');supervisor.start();await supervisor.waitForCurrentTransition();assert.equal(supervisor.status().lifecycle,'ready',JSON.stringify(supervisor.status()));
+supervisor.stop();await supervisor.waitForCurrentTransition();assert.equal(supervisor.status().lifecycle,'off');assert.equal(JSON.parse(await fs.readFile(integrity.sessionMarkerPath(),'utf8')).state,'clean');
+const lease=ordinary.ordinaryOperations.acquire()!;await lease.prepare();const gate=ordinary.ordinaryOperations.beginCapture(lease)!;let captured:string;
+try{await gate.drain();captured=(await (await import('./backupCapture.ts')).captureDataRoot(root,{temporaryRoot:home})).dataRoot;}finally{gate.release();lease.release();}
+const qualification=await (await import('./restoreQualification.ts')).qualifyRestoredRoot({root:captured!,temporaryPath:path.dirname(captured!),backupName:'run34-synthetic',recoveryPoint:{backupSchemaVersion:'2',createdAt:'2026-10-06T00:00:00Z',includedRuntime:false,runtimeExcludedByDefault:true,modelsExcluded:true,lifecycleMarkerExcluded:true}});assert.notEqual(qualification.overall,'FAIL',JSON.stringify(qualification));
+const relocation=await import('./relocationValidation.ts');await relocation.validateDestination(captured!,await relocation.inventory(captured!));
+const history=await projectDjobHistory(captured!);assert.equal(history[0].runnable,false);assert.equal(history[0].freshness,'unverified');assert.equal(history[0].checkBlocked,mode==='monitoring');assert.equal(await fs.readFile(path.join(captured!,'agent-sessions/store.json'),'utf8'),originalRuntime);
+await fs.writeFile(root+'-lifecycle.json',JSON.stringify({root,mode,publisher,dirtyBeforePending,confirmed:confirmed.response.data,marker:JSON.parse(await fs.readFile(integrity.sessionMarkerPath(),'utf8')),capture:captured!,qualification,relocation:'PASS',history,runtimeUnchanged:true,replay:false},null,2));
+console.log(JSON.stringify({kind:'RUN34_LIFECYCLE',root,mode,publisher,dirtyBeforePending,restore:qualification.overall,relocation:'PASS',history}));process.exit(0);
