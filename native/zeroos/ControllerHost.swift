@@ -292,6 +292,7 @@ enum ControllerPhase:Equatable {case idle,checking,launching,observing,shutdownP
             launcher.cancelConsequence(nil)
             if launcher.exitCode==20 {presentCleanStartupFailure()}
             else if launcher.exitCode==22 {phase = .startupFailedClean;message=Self.updateInterruptedMessage}
+            else if launcher.exitCode==23 {phase = .startupFailedClean;message=Self.installationCheckMessage}
             else if launcher.exitCode==0 {phase = .shutdownComplete;message="Owned launcher settled successfully under its existing cleanup contract. Current lifecycle is shown separately."}
             else {phase = .uncertain;message="Launcher exited without confirmed clean shutdown. Inspect zeroOS status; no service was adopted or restarted."}
         } else if !shuttingDown && startFlight == nil && phase != .uncertain {
@@ -346,6 +347,7 @@ enum ControllerPhase:Equatable {case idle,checking,launching,observing,shutdownP
     // (exit 22) before it held or started anything.
     // SW-2: the same text as launcher.UPDATE_INTERRUPTED (INSTALLER-MISSING-APPS-RECOVERY-01).
     static let updateInterruptedMessage="zeroOS cannot start because an installation or update did not finish. zeroOS cannot repair this yet. Your data is safe. See the zeroOS FAQ on GitHub."
+    static let installationCheckMessage="zeroOS couldn’t verify the apps in Applications. Open the zeroOS installer and choose Check before trying again."
     private func presentCleanStartupFailure() {
         phase = .startupFailedClean
         message="Startup failed before handoff. That attempt confirmed its owned lifecycle and process cleanup. Current services are observed separately."

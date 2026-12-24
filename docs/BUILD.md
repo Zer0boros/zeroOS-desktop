@@ -4,7 +4,7 @@
 
 ## Build the web interface
 
-Use an Apple silicon Mac with Git, Node.js 24.19.0 and npm. Download the source ZIP from the main branch and open a terminal inside the extracted directory. Alternatively, run the following commands in a Git clone to export your current commit into an empty directory. The source-package checks expect the included `.zeroos-source-package` marker and no `.git` directory.
+Use an Apple silicon Mac with Git, Node.js 24.19.0 and npm. Open a terminal in the extracted source directory. Alternatively, run the following commands in a Git clone to export your current commit into an empty directory. The source-package checks expect the included `.zeroos-source-package` marker and no `.git` directory.
 
 ```sh
 preview=$(mktemp -d) &&
@@ -39,7 +39,7 @@ The build creates web assets in `dist/`. Some engineering tests need private his
 
 ## What we checked
 
-On the extracted desktop source, 511 packages installed offline with dependency scripts disabled. All three type checks, the web build and 54 repository privacy tests passed. Vite reported a large output chunk and npm flagged the older Recharts dependency. Neither warning stopped the build.
+The source checks exercise the web interface, shared contracts, server types and privacy rules. A successful build here does not produce a signed installer or qualify a model for use. The [desktop test report](../KNOWN_ISSUES.md) distinguishes the previous installed results from the new preview.
 
 The public tree excludes tests tied to private checkout fixtures, including a health import sample and its internal inventory check. No health records or sample export are required for the commands above. The internal test totals are recorded separately in [known issues](../KNOWN_ISSUES.md).
 

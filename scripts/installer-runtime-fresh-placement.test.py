@@ -401,7 +401,7 @@ class MappedFreshTests(unittest.TestCase):
         self.assertLess(codes.index(0xe4), codes.index(0xe9))
         self.assertLess(codes.index(0xe9), codes.index(6))
 
-    def _launcher_check(self, service, release=None):
+    def _launcher_check(self, service, release=None, media_host=None):
         from contextlib import ExitStack, nullcontext
         import installer_mapped_fresh_launch as launch_receipt
         import installer_volume_identity
@@ -414,7 +414,7 @@ class MappedFreshTests(unittest.TestCase):
               patch.object(installer_volume_identity, 'system_data_volume', side_effect=lambda: nullcontext(j.volume)),
               (release/'.zeroos-runtime'/'launcher.lock').open('ab') as lock):
             return launcher.hold_layer_one_locks(stack, home=service.home, configuration=j.config,
-                                                 own_lock=lock, data=j.data,
+                                                 own_lock=lock, data=j.data, media_host=media_host,
                                                  mapped_release=(release, service.manifest['runtimeInventorySha256']))
 
     def _installed_fresh(self, service):
@@ -429,6 +429,103 @@ class MappedFreshTests(unittest.TestCase):
             {'status': 'PASS', 'releaseID': service.manifest['releaseID']}, {}, service.driver.old_slots['runtime'])
         receipt = service.install(j.token)
         return receipt, json.loads(receipt.read_bytes())['placement']['target']
+
+    def test_start_parent_policy_and_both_signed_inventories(self):
+        import installer_mapped_fresh_launch as launch
+        from contextlib import ExitStack
+        from unittest.mock import call
+
+        for uid, gid, mode in [(0,80,0o775), (0,80,0o755), (501,80,0o775), (0,20,0o775), (0,80,0o777)]:
+            info = SimpleNamespace(st_uid=uid, st_gid=gid, st_mode=mode)
+            if uid == 0 and gid == 80 and mode != 0o777:
+                launch._require_system_parent(info)
+            else:
+                with self.assertRaises(ValueError):
+                    launch._require_system_parent(info)
+        manifest = dict(signing={}, apps={name:[name] for name in launch.installer.APPS})
+        with ExitStack() as stack:
+            def mock(name, **kwargs):
+                return stack.enter_context(patch(name, **kwargs))
+            mock('installer_public_signing.public_signing_line', return_value='expected')
+            mock('installer_signing_trust.read_manifest_signing', return_value='candidate')
+            signed = mock('installer_signing_trust.verify_official_artifact')
+            hashes = mock('installed_controller_handoff.code_directory_hash', return_value='fixed')
+            contents = mock('rollback_kit.inventory', side_effect=lambda app:[app.name])
+            launch._verify_pair(manifest)
+            self.assertEqual(signed.call_args_list, [
+                call('expected','candidate',name,launch._APPLICATIONS/name) for name in launch.installer.APPS])
+            hashes.side_effect = ['a','a','b','c']
+            with self.assertRaises(ValueError):
+                launch._verify_pair(manifest)
+            hashes.side_effect = None
+            contents.side_effect = lambda app:['changed'] if app.name == 'ZER0.app' else [app.name]
+            with self.assertRaises(ValueError):
+                launch._verify_pair(manifest)
+
+    def test_start_only_with_authenticated_replacement_parent(self):
+        from hashlib import sha256
+        from installer_enrollment import seal_path
+        import installer_mapped_fresh_launch as launch
+
+        j = self.joined
+        with self.admitted() as (s, _, _), patch.object(launch, '_APPLICATIONS', s.applications):
+            receipt, target = self._installed_fresh(s)
+            raw = receipt.read_bytes()
+            seal = seal_path(s.driver.root)
+            original = seal.read_bytes()
+            args = dict(home=s.home, release=s.driver.old_slots['runtime'],
+                        inventory_pin=target['inventorySHA256'], volume=j.volume)
+            def start():
+                return launch.verify_replaced_parent(receipt, raw, data=j.data, config=j.config, **args)
+            baseline = launch.observe_committed(receipt, raw, **args)
+            root = s.applications
+            old = root.with_name('old-app-parent')
+            root.rename(old)
+            root.mkdir()
+            for child in old.iterdir():
+                child.rename(root/child.name)
+            with self.assertRaises(ValueError):
+                launch.observe_committed(receipt, raw, **args)
+            with self.assertRaises(ValueError):
+                start()
+            with patch.object(launch, '_require_system_parent'), patch.object(
+                    launch, '_reader_digest', return_value=sha256(original).hexdigest()) as reader, patch.object(
+                    launch, '_verify_pair') as pair:
+                for _ in range(2):
+                    interpreter, proof = start()
+                    self.assertEqual(interpreter, baseline)
+                    self.assertEqual(len(proof), 4)
+                self.assertEqual(pair.call_count, 2)
+                import launcher
+                host = SimpleNamespace(media_workspace=None)
+                self.assertEqual(self._launcher_check(s, media_host=host)[1], baseline)
+                self.assertEqual(host.media_workspace, proof)
+                with self.assertRaises(launcher.InstallationCheckRequired):
+                    self._launcher_check(s)
+                reader.return_value = '0'*64
+                with self.assertRaises(launcher.InstallationCheckRequired):
+                    self._launcher_check(s, media_host=SimpleNamespace())
+                with self.assertRaises(ValueError):
+                    start()
+                reader.return_value = sha256(original).hexdigest()
+                j.fence.mkdir()
+                try:
+                    with self.assertRaises(ValueError):
+                        start()
+                finally:
+                    j.fence.rmdir()
+                pair.side_effect = ValueError('invalid signature')
+                with self.assertRaises(ValueError):
+                    start()
+                def change_child(*args):
+                    app = root/'ZER0.app'
+                    app.rename(old/app.name)
+                    app.mkdir()
+                pair.side_effect = change_child
+                with self.assertRaises(ValueError):
+                    start()
+                self.assertEqual(seal.read_bytes(), original)
+                self.assertEqual(receipt.read_bytes(), raw)
 
     def test_media_workspace_requires_exact_authenticated_fresh_archive_and_current_roots(self):
         from hashlib import sha256

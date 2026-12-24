@@ -8,8 +8,8 @@
 
 [![Apple silicon](https://img.shields.io/badge/macOS-Apple%20silicon-181b22?logo=apple&logoColor=white)](docs/INSTALL.md)
 [![Local models](https://img.shields.io/badge/models-local%20MLX-6f42c1)](docs/MODELS.md)
-[![Version](https://img.shields.io/badge/private-build%20222-2563eb)](KNOWN_ISSUES.md)
-[![Status](https://img.shields.io/badge/target-v0.1%20%2F%20223-b45309)](docs/BUILD.md)
+[![Version](https://img.shields.io/badge/preview-v0.1-2563eb)](KNOWN_ISSUES.md)
+[![Status](https://img.shields.io/badge/desktop-build%20224-b45309)](docs/BUILD.md)
 [![License](https://img.shields.io/badge/license-MIT-15803d)](LICENSE)
 
 [Features](docs/FEATURES.md) · [Getting started](docs/INSTALL.md) · [Models](docs/MODELS.md) · [ZER0 Coding](docs/ZER0-CODING.md) · [Known issues](KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md)
@@ -27,29 +27,24 @@ Turn an Apple silicon Mac into a personal AI server. Ask questions about your fi
 - 🛠️ **ZER0 Coding** — use a separate coding workspace and review proposed changes before applying them.
 - 🔒 **Local controls** — choose which folders a project can use and see what needs your approval.
 
-## 🚀 Quick start
+## 🚀 Try v0.1 · Desktop preview
 
-**This private snapshot contains build 222. Build 223 is planned as the first public release, v0.1.** The [installer status](docs/INSTALL.md#the-installer) explains why there is no public DMG yet. Existing users should keep their current installations and data.
+**[Download for Apple silicon · 709 MB](https://github.com/Zer0boros/zeroOS-desktop/releases/download/v0.1/zeroOS-v0.1-macOS-arm64.dmg)** · [SHA-256](https://github.com/Zer0boros/zeroOS-desktop/releases/download/v0.1/zeroOS-v0.1-macOS-arm64.dmg.sha256) · [Installation guide](docs/INSTALL.md)
 
-1. Download the [current source ZIP](https://github.com/Zer0boros/zeroOS-desktop/archive/refs/heads/main.zip) and unpack it.
-2. Follow the [build guide](docs/BUILD.md) to prepare the locked dependencies. The project defaults to offline npm operation.
-3. Run the web build from the extracted folder.
+**Fresh installs only · macOS 26.2 or later.** If you already use zeroOS, keep your apps and workspace until an updater is available.
 
-```sh
-npm run build
-```
+1. Open the signed disk image and choose **Install**. Approve the installation on your Mac.
+2. Open **zeroOS**, unlock it and choose **Start**. Wait for **READY**.
+3. Choose a local [Chat model](docs/MODELS.md) in **Settings → Models**. Bring your own generative model weights. The installer includes the small search model for Recall.
+4. For coding, open **ZER0** and compare the two codes on first use.
 
-This produces web assets. The native apps need additional runtime and signing inputs. If you already have the signed pair, start zeroOS first and wait for **READY** before opening ZER0.
-
-## Install on a Mac
-
-If you already have a signed test installer, **Install** is for a fresh setup and **Check** inspects an existing or interrupted setup. Preserve your workspace. Read the [installer FAQ](docs/FAQ.md) before attempting recovery.
+Developers can [build the web interface from source](docs/BUILD.md). The native apps require additional tools and signing inputs.
 
 ## 🧪 How did it run?
 
-We tested build 222 on a **MacBook Pro with Apple M5, 24 GB unified memory and macOS 27.2.1**. Of 78 desktop checks, **59 passed, 7 failed, 10 were partial and 2 were blocked**. Read [what worked, what failed and what we tried](KNOWN_ISSUES.md).
+On an **Apple M5 MacBook Pro with 24 GB of unified memory**, build 224 passed **54 of 78** installed desktop checks. Three failed, 11 were partial, four had mixed results, one was blocked and five remain untested. See [known issues and workarounds](KNOWN_ISSUES.md) before trying this preview.
 
-Imagine currently accepts two verified 4-bit packages. If you have more memory, you still face the same software limitation. [v0.1, build 223](docs/ROADMAP.md) aims to let you bring compatible community models without waiting for each one to be added by name.
+Build 224 adds three experimental [Imagine packages](docs/MODELS.md#imagine-in-build-224) and recognizes some local fine-tunes. It also simplifies the Admin badge and removes build-only files from installer inputs. On the test Mac, unloading an idle Imagine model freed enough memory for Chat to respond again.
 
 ## 📚 Learn more
 
@@ -66,7 +61,7 @@ Imagine currently accepts two verified 4-bit packages. If you have more memory, 
 | [Roadmap](docs/ROADMAP.md) | Planned fixes and the tests they need to pass |
 | [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) | Development history and how to report a problem |
 
-The repository includes the desktop apps, web interface, server and installer source. Model weights, the native iPhone app, personal data and private signing inputs are excluded.
+The repository includes the desktop apps, web interface, server and installer source. Model weights, the native iPhone app, personal data and private signing inputs are excluded from this repository. The native runtime includes a small multilingual E5 model for Recall. You supply your own Chat, Coding, Vision and Imagine models.
 
 ## 📄 License
 

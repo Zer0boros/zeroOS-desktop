@@ -28,7 +28,11 @@ struct ControllerPresentation {
             title = "zeroOS is off"; guidance = "Shut down finished. Press Start to use it again."
             tone = .quiet; moving = false
         case .startupFailedClean:
-            title = "Startup failed"; guidance = "That startup attempt stopped safely."
+            if host.message == ControllerHost.installationCheckMessage {
+                title = "Installation check needed"; guidance = host.message
+            } else {
+                title = "Startup failed"; guidance = "That startup attempt stopped safely."
+            }
             tone = .caution; moving = false
         case .uncertain:
             title = "Outcome unconfirmed"; guidance = host.packagedHelpersDamaged ? "Please reinstall zeroOS." : "Keep this window open. Press Start again; a stale run cleans itself up."

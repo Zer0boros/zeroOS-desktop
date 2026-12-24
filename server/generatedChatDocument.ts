@@ -224,10 +224,14 @@ export async function conversionSource(turns: readonly {role: string; content: s
     }
     const stored = storedDocxSource(bytes,true);
     const charts = stored?.sourceCharts;
-    if (charts && /\b(?:keep|preserve|keeping|preserving)\b/i.test(request)) {
+    const preserve = /\b(?:keep|preserve|keeping|preserving)\b/i.test(request);
+    const plainPdf = !chartConversion && plainConversionFormat(request) === 'pdf';
+    // A bare conversion keeps the preceding file's printed title, even if the
+    // model echoes the filename. Explicit preservation also verifies the table.
+    if (charts && (preserve || (plainPdf && charts.length === 1))) {
       // Only preserve data we can attest from the generated file. A plain
       // table and an unrelated chart cannot stand in for a verified pair.
-      if (charts.length !== 1 || !charts[0].headers ||
+      if (charts.length !== 1 || (preserve && !charts[0].headers) ||
           (/\bpie chart\b/i.test(request) && charts[0].style !== 'pie') ||
           (/\bbar chart\b/i.test(request) && charts[0].style !== 'bar')) throw new MissingDocumentChart();
       const xml = zipEntry(bytes, 'word/document.xml')?.toString('utf8') ?? '';
@@ -237,7 +241,7 @@ export async function conversionSource(turns: readonly {role: string; content: s
       if (!documentTitle) throw new MissingDocumentChart();
       return {sourceCharts:[{...charts[0], documentTitle}]};
     }
-    if (stored) return !chartConversion && plainConversionFormat(request) === 'pdf'
+    if (stored) return plainPdf
       ? stored : {sourceCharts:stored.sourceCharts};
   } catch { /* Never substitute model output for an unavailable source. */ }
   throw new Error('The previous Word document could not be verified.');

@@ -14,7 +14,7 @@ import {getCachedRuntimePreferences} from './runtimePreferences.js';
 import {defaultRamLimits, modelFitsWithReserve, type RuntimePreferencesView} from '../shared/contracts/runtimePreferences.js';
 import {browseModelFolder, FolderPickerTimedOut} from './storageFolderChooser.js';
 import {
-  canonicalModelDirectory, contained, discoverLocalModels, inspectMediaArtifact, inspectModelArtifact, measureVariant, observeModelFolder, readModelVolume,
+  createLocalTransformerVerifier, canonicalModelDirectory, contained, discoverLocalModels, inspectMediaArtifact, inspectModelArtifact, measureVariant, observeModelFolder, readModelVolume,
   relativeModelPath, safeModelName, sameModelFolder, volumeForModelDirectory,
   type DiscoveredModel, type ModelArtifact, type ModelDetails, type ModelFolderIdentity,
 } from './modelLibraryScan.js';
@@ -23,6 +23,8 @@ import {
   type ImageProfile, type MediaRole, type ModelFolderView, type ModelLibraryAction, type ModelLibraryView, type ModelRole,
 } from '../shared/contracts/modelLibrary.js';
 
+import {LOCAL_IMAGE} from '../shared/contracts/modelLibrary.js';
+import {supportsLocalTransformer} from './imageSizes.js';
 import mediaProfiles from '../shared/media-model-profiles.json' with {type:'json'};
 import { PERSONAL_MODEL_SELECTION_COPY } from '../shared/contracts/personalReply.js';
 
@@ -172,6 +174,10 @@ type SharedLibrary = Omit<Library, 'version' | 'assignments' | 'approvals'> & {
 };
 
 /** Decode a settings snapshot. Reading an assignment grants no permission to load its model. */
+function isImageProfile(value: unknown): value is ImageProfile {
+  return mediaProfiles.some(row => row.role === 'image' && row.id === value);
+}
+
 export function decodeSharedLibrary(bytes: Buffer, visionArchitectures: ReadonlySet<string>): SharedLibrary {
   try {
     return decodeSnapshot(bytes, visionArchitectures);
@@ -210,7 +216,7 @@ function decodeSnapshot(bytes: Buffer, visionArchitectures: ReadonlySet<string>)
     if (!isId(id) || !isId(folderId) || !relativeModelPath(relative) || id !== modelId(folderId, relative) || !isId(pinned)) throw invalidStore();
     const approval = {id, folderId, relative, identity: identityFrom(identity), fingerprint: pinned, details: detailsFrom(details)};
     if (!tagged) return approval;
-    if (profile !== 'flux2-klein-4b-4bit-mlx' && profile !== 'z-image-turbo-4bit-mflux') throw invalidStore();
+    if (!isImageProfile(profile)) throw invalidStore();
     return {...approval, profile};
   });
   const approved = new Map(approvals.map(row => [row.id, row]));
@@ -255,6 +261,11 @@ function parseAction(value: unknown): ModelLibraryAction {
       case 'remove-folder': {
         const {folderId} = record(value, ['action', 'folderId']);
         if (isId(folderId)) return {action, folderId};
+        break;
+      }
+      case 'approve-local-image': {
+        const {modelId, offer} = record(value, ['action','modelId','offer']);
+        if (isId(modelId) && isId(offer)) return {action,modelId,offer};
         break;
       }
       case 'approve':
@@ -424,6 +435,8 @@ export function createModelLibrary({
     return totalGb === selected.totalGb ? selected : {limits:defaultRamLimits(totalGb)};
   },
 }: Options = {}) {
+  const {prove:proveLocal, lookup:cachedLocal} = createLocalTransformerVerifier();
+
   function enableMedia(store: Library, directory: string) {
     const guard = captureMediaSelection(directory);
     if (!guard) throw libraryError('This installation could not confirm the workspace for media models.');
@@ -733,7 +746,7 @@ export function createModelLibrary({
     } catch { return null; }
   }
 
-  async function inventory(store: Library) {
+  async function inventory(store: Library, offerRevision?: string) {
     const found = await Promise.all((await sources(store)).map(locate));
     const approved = new Map(store.approvals.map(row => [row.id, row]));
     const models = new Map<string, Candidate>();
@@ -762,14 +775,27 @@ export function createModelLibrary({
         if (previous && !approvedFolder(folder, previous.identity).identity) continue;
         const differentFolder = previous && !sameModelFolder(identity, previous.identity) && !sameModelFolder(durable, previous.identity);
         if (differentFolder && systemPin(folder, durable)) continue;
-        const changed = previous && (differentFolder || !candidate.artifact || !matchesApproval(candidate.artifact, previous.fingerprint));
-        const details = candidate.details;
-        const mediaRole = candidate.artifact?.mediaProfile === 'qwen3-vl-2b-4bit-mlx' ? 'vision' :
+        // Listing a folder must never stream every multi-GB model. A cold
+        // selection is unverified until resolveMedia checks the persisted pin.
+        const priorLocal = previous?.profile && previous.details.architecture === LOCAL_IMAGE;
+        const localCandidate = priorLocal && !differentFolder && !folder.builtIn
+          && candidate.artifact?.localTransformerAvailable ? candidate.artifact : undefined;
+        const proof = localCandidate && cachedLocal(localCandidate);
+        const verifyOnLoad = !!localCandidate && !proof;
+        const changed = previous && (differentFolder || !candidate.artifact || (priorLocal
+          ? !localCandidate || !!proof && !matchesApproval(proof,previous.fingerprint)
+          : !matchesApproval(candidate.artifact, previous.fingerprint)));
+        const details = priorLocal ? previous.details : candidate.details;
+        const mediaRole = priorLocal ? 'image' : candidate.artifact?.mediaProfile === 'qwen3-vl-2b-4bit-mlx' ? 'vision' :
           candidate.artifact?.mediaProfile ? 'image' : undefined;
         const selectable = mediaRole !== 'image' || !!captureMediaSelection(configurationDirectory());
         models.set(id, {found: source, relative: candidate.relative, artifact: candidate.artifact,
-          view: {...details, ...(mediaRole ? {mediaRole} : {}), id, folderId: folder.id, approved: !!previous, fit: fitOnMac(details.memoryBytes, total),
-            ...(changed && candidate.artifact && selectable ? {reapprovalAvailable: true} : {}),
+          view: {...details, ...(verifyOnLoad ? {verifyOnLoad:true} : {}), ...(offerRevision && !previous && !folder.builtIn && candidate.artifact?.localTransformerAvailable ? {
+            localTransformerOffer:fingerprint('local-transformer-offer',offerRevision,id,candidate.artifact.modelFingerprint),
+            name:safeModelName(path.basename(candidate.artifact.modelPath)),
+          } : {}),
+            ...(mediaRole ? {mediaRole} : {}), id, folderId: folder.id, approved: !!previous, fit: fitOnMac(details.memoryBytes, total),
+            ...(changed && candidate.artifact && selectable && previous?.details.architecture !== LOCAL_IMAGE ? {reapprovalAvailable: true} : {}),
             availability: changed ? 'changed' : selectable && candidate.artifact ? 'available' : 'unsupported'}});
       }
     }
@@ -793,7 +819,7 @@ export function createModelLibrary({
   }
 
   async function view(store: Library, selectionRevision: string): Promise<ModelLibraryView> {
-    const {folderViews, models} = await inventory(store);
+    const {folderViews, models} = await inventory(store, selectionRevision);
     return {folders: folderViews, models: [...models.values()].map(row => row.view).sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id)),
       mediaSetupAvailable: !!captureMediaSelection(configurationDirectory()),
       assignments: store.assignments, autoPick: store.autoPick, selectionRevision};
@@ -834,7 +860,7 @@ export function createModelLibrary({
     check();
     const originalRoot = sync.lstatSync(directory, {bigint: true, throwIfNoEntry: false});
     if (originalRoot) requireStoreStat(originalRoot, true);
-    const expected = action.action === 'assign'
+    const expected = action.action === 'approve-local-image' ? selectionRevision(directory, readBytes(directory)) : action.action === 'assign'
       ? action.selectionRevision ?? selectionRevision(directory, readBytes(directory)) : undefined;
     const picked = action.action === 'choose-folder' ? await pickFolder().catch(error => {
       if (error instanceof FolderPickerTimedOut) throw libraryError('The folder picker timed out. Click Choose folder again.');
@@ -875,17 +901,28 @@ export function createModelLibrary({
           for (const approval of store.approvals) if (approval.folderId === action.folderId) revoke(store, approval.id);
           break;
         }
+        case 'approve-local-image':
         case 'approve': {
-          const row = (await inventory(store)).models.get(action.modelId);
+          const row = (await inventory(store, expected)).models.get(action.modelId);
           if (!row?.artifact || !row.found.identity || !row.found.location) throw unavailable();
           const {found, artifact, relative} = row;
           const identity = row.found.identity;
           const imageProfile = artifact.mediaProfile && artifact.mediaProfile !== 'qwen3-vl-2b-4bit-mlx' ? artifact.mediaProfile : undefined;
           if (imageProfile) checkMedia = enableMedia(store, directory);
-          const current = await verify(found.folder, identity, relative, artifact.approvalFingerprint, imageProfile, 'observation');
+          const local = action.action === 'approve-local-image';
+          if (local && action.offer !== row.view.localTransformerOffer) throw changedOffer();
+          // Hold the observation from before the first await through publication.
+          if (local) {
+            if (!imageProfile || !checkMedia) throw unavailable();
+            const stillCurrent = captureModelFiles(artifact.modelPath, imageProfile);
+            const workspace = checkMedia;
+            checkMedia = () => { workspace(); stillCurrent(); };
+          }
+          const current = await verify(found.folder, identity, relative, artifact.approvalFingerprint, imageProfile, 'observation', local);
+          if (local && current.localTransformer?.length !== 2) throw unavailable();
           if (store.approvals.length >= MAX_APPROVALS && !row.view.approved) throw libraryError('There are too many approved models.');
           recordApproval(store, {id: action.modelId, folderId: found.folder.id, identity, relative,
-            details: artifact.details, ...(imageProfile ? {profile:imageProfile} : {})}, found.folder, current);
+            details: current.details, ...(imageProfile ? {profile:imageProfile} : {})}, found.folder, current);
           break;
         }
         case 'remove': revoke(store, action.modelId); break;
@@ -913,7 +950,7 @@ export function createModelLibrary({
   }
 
   async function verify(folder: Folder, identity: ModelFolderIdentity, relative: string, expected: string,
-    profile?: ImageProfile, input: 'approval' | 'observation' = 'approval') {
+    profile?: ImageProfile, input: 'approval' | 'observation' = 'approval', local = false) {
     // During approval, verify both the picked folder registration and the
     // current operation's raw device observation. Do not persist the latter.
     const observed = input === 'observation' && !folder.builtIn;
@@ -925,12 +962,16 @@ export function createModelLibrary({
       const dir = path.resolve(first.location,relative);
       // Include the full image hash during explicit approval between the same
       // two folder probes as the artifact check.
-      const artifact = profile ? await inspectMediaArtifact(dir, first.location, input === 'observation')
+      if (local && (folder.builtIn || !supportsLocalTransformer(profile))) throw unavailable();
+      const stillCurrent = local && profile ? captureModelFiles(dir,profile) : undefined;
+      const offer = profile ? await inspectMediaArtifact(dir, first.location, !local && input === 'observation')
         : await inspectModelArtifact(dir, first.location);
-      if (!artifact || (profile && artifact.mediaProfile !== profile)) throw unavailable();
+      if (!offer || (profile && offer.mediaProfile !== profile)) throw unavailable();
+      const artifact = local ? await proveLocal(offer, first.location, input === 'observation') : offer;
       const last = await locate(pinned);
+      stillCurrent?.();
       if (last.location === first.location && last.identity && sameModelFolder(first.identity, last.identity)
-        && matchesApproval(artifact, expected)) {
+        && matchesApproval(local && input === 'observation' ? offer : artifact, expected)) {
         return {...artifact, sourceLocation:first.location, sourceIdentity:first.identity};
       }
     } catch { /* Only safe, plain availability errors leave the model library. */ }
@@ -960,13 +1001,20 @@ export function createModelLibrary({
     if (!approval || (role==='image')!==!!approval.profile) throw unavailable();
     const folder = (await sources(store)).find(row=>row.id===approval.folderId);
     if (!folder) throw unavailable();
-    const artifact = await verify(folder,approval.identity,approval.relative,approval.fingerprint,approval.profile);
-    const media = await inspectMediaArtifact(artifact.modelPath, artifact.sourceLocation, confirmFiles);
+    const local = role === 'image' && approval.details.architecture === LOCAL_IMAGE;
+    const artifact = await verify(folder,approval.identity,approval.relative,approval.fingerprint,approval.profile,'approval',local);
+    const stillCurrent = local && approval.profile ? captureModelFiles(artifact.modelPath,approval.profile) : undefined;
+    const offer = await inspectMediaArtifact(artifact.modelPath, artifact.sourceLocation, !local && confirmFiles);
+    const media = local && offer ? await proveLocal(offer, artifact.sourceLocation, confirmFiles) : offer;
+    if (role === 'image' && (!media || media.modelFingerprint !== artifact.modelFingerprint
+        || media.approvalFingerprint !== approval.fingerprint)) throw unavailable();
     const located = await locate(approvedFolder(folder, approval.identity));
+    stillCurrent?.();
     if (located.location !== artifact.sourceLocation || !located.identity || !sameModelFolder(located.identity, artifact.sourceIdentity)) throw unavailable();
     if (!media?.mediaProfile || media.mediaProfile !== (role==='image'?approval.profile:'qwen3-vl-2b-4bit-mlx')) throw unavailable();
-    if (fitOnMac(approval.details.memoryBytes,totalMemory())!=='fits') throw libraryError('This model is too big to use on this computer.');
-    return {id, name:approval.details.name, profile:media.mediaProfile, modelPath:artifact.modelPath, modelFingerprint:artifact.modelFingerprint};
+    if (fitOnMac(local ? media.details.memoryBytes : approval.details.memoryBytes,totalMemory())!=='fits') throw libraryError('This model is too big to use on this computer.');
+    return {id, name:approval.details.name, profile:media.mediaProfile, modelPath:artifact.modelPath,
+      ...(media.localTransformer ? {localTransformer:media.localTransformer} : {}), modelFingerprint:artifact.modelFingerprint};
   }
 
   function getSelectedMediaModels() {
@@ -1022,7 +1070,7 @@ export function createModelLibrary({
         return commit();
       });
     }
-    return {...selected,check,publish};
+    return {...selected,check,checkWorkspace:guard,publish};
   }
 
   async function refreshMediaAvailability() {

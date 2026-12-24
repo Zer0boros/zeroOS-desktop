@@ -120,6 +120,30 @@ test('a generic ticket and the trusted origin cannot read or change Model Librar
   assert.deepEqual(calls,[]);
 });
 
+test('a local image approval needs the Mac Admin through the settings write', async () => {
+  const body = {action: 'approve-local-image', modelId: 'a'.repeat(64), offer: 'b'.repeat(64)};
+  const admin = {origin: TRUSTED_UI_ORIGIN, admitted: true, body};
+  calls.length = 0;
+  let read = false;
+  for (const denied of [{localAdmin: false}, {origin: CONTENT_UI_ORIGIN}, {admitted: false}]) {
+    const response = await request('/model-library', 'POST', {...admin, ...denied, onBody: () => { read = true; }});
+    assert.equal(response.status, 403);
+  }
+  assert.equal(read, false);
+  const expired = await request('/model-library', 'POST', {...admin,
+    onBody: () => { read = true; },
+    checkLocalAdmin: () => { if (read) throw new Error('Admin expired'); },
+  });
+  assert.equal(read, true);
+  assert.equal(expired.status, 409);
+  assert.equal((await request('/model-library/tester', 'POST', admin)).status, 409);
+  assert.equal((await request('/conversations/models?experience=zer0', 'POST',
+    {origin: CONTENT_UI_ORIGIN, admitted: true, principal: 'studio', body})).status, 409);
+  assert.deepEqual(calls, []);
+  assert.equal((await request('/model-library', 'POST', admin)).status, 200);
+  assert.deepEqual(calls, [['update', body]]);
+});
+
 test('lost local Admin admission after the request body cannot reach the settings writer', async()=>{
   let allowed=true;
   calls.length=0;

@@ -43,8 +43,9 @@ class PublicBoundary(unittest.TestCase):
         self.addCleanup(stack.close)
         self.stack = stack
         self.bundle = fixture('installer-official-package.test.py', 'HeldPackageTests')()
-        if getattr(getattr(self, self._testMethodName, None), 'mapped_runtime', False):
-            self.bundle.dependency_case = 'ai-mapped'
+        mapping = getattr(getattr(self, self._testMethodName, None), 'mapped_runtime', False)
+        if mapping:
+            self.bundle.dependency_case = 'ai-venv' if mapping == 'venv' else 'ai-mapped'
         self.addCleanup(self.bundle.doCleanups)
         self.bundle.setUp()
         self.fx = self.bundle.fx
@@ -804,6 +805,168 @@ class PublicBoundary(unittest.TestCase):
         with self.assertRaises(issuer.CutoverRefusal):
             row['running_issuer']()
         self.assert_fresh_released()
+
+    @mapped_runtime
+    def test_fresh_click_reads_signed_ai_contents_once_and_standalone_check_still_walks(self):
+        import installer_runtime_package as runtime
+        self.clean_mac()
+        seen = self.fresh_spy()
+        leaf = self.bundle.runtime/'ai-runtime/lib/site-packages/fixture.py'
+        observed = []
+        open_file = Path.open
+
+        def counted(path, *args, **kwargs):
+            if path == leaf:
+                observed.append(path)
+            return open_file(path, *args, **kwargs)
+
+        with (patch.object(carrier, '_read_only', return_value=True),
+              patch.object(runtime, '_file_matches', wraps=runtime._file_matches) as hashed,
+              patch.object(self.bundle.package, '_stamp', wraps=self.bundle.package._stamp) as stamp,
+              patch.object(Path, 'open', counted)):
+            self.assertEqual(self.action('install', fresh_only=True), 0)
+            self.assertEqual(observed, [leaf])
+            self.assertEqual(hashed.call_count, 0)
+            # Admission (2), destination (2), coordinator construction and one spy recheck.
+            self.assertEqual(stamp.call_count, 6)
+            self.assertEqual(self.bundle.release_check.call_count, 1)
+            self.assertIn('_fresh_package_fd', self.bundle.release_check.call_args.kwargs)
+            self.assertTrue(seen[0]['real']._fresh_runtime())
+            self.assertTrue(seen[0]['reverified'])
+            self.assertEqual(self.fresh_native, [(1, b'a'*64)])
+            self.assertEqual(self.action('check'), (0, 'check-install'))
+            self.assertEqual(observed, [leaf, leaf])
+            self.assertGreater(hashed.call_count, 0)
+            self.assertEqual(self.bundle.release_check.call_count, 2)
+            self.assertNotIn('_fresh_package_fd', self.bundle.release_check.call_args.kwargs)
+
+    def test_fresh_click_retains_the_alias_link_count_rule(self):
+        self.clean_mac()
+        seen = self.fresh_spy()
+        alias = self.bundle.runtime/'ai-runtime/bin/python'
+        with patch.object(carrier, '_read_only', return_value=True):
+            os.link(alias, self.scratch/'same-link', follow_symlinks=False)
+            self.assertEqual(alias.lstat().st_nlink, 2)
+            self.assertEqual(self.action('install', fresh_only=True), 76)
+            self.assertFalse(seen)
+            self.assertFalse(self.install_base.exists())
+            (self.scratch/'same-link').unlink()
+            self.assertEqual(self.action('install', fresh_only=True), 0)
+            self.assertEqual(seen[0]['real']._fresh_runtime()['layout'], 'venv')
+    test_fresh_click_retains_the_alias_link_count_rule.mapped_runtime = 'venv'
+
+    @mapped_runtime
+    def test_read_only_mount_changed_during_classification_refuses(self):
+        import installer_runtime_package as runtime
+        self.clean_mac()
+        seen = self.fresh_spy()
+        original = runtime.verified_runtime_projection
+        def changed(*args):
+            result = original(*args)
+            read_only.return_value = False
+            return result
+        with (patch.object(carrier, '_read_only', return_value=True) as read_only,
+              patch.object(runtime, 'verified_runtime_projection', side_effect=changed)):
+            self.assertEqual(self.action('install', fresh_only=True), 76)
+        self.assertFalse(seen)
+        self.assertFalse(self.install_base.exists())
+        self.assertEqual(self.fresh_native, [])
+
+    @mapped_runtime
+    def test_writable_fresh_click_still_reads_the_runtime_tree(self):
+        import installer_runtime_package as runtime
+        self.clean_mac()
+        self.fresh_spy()
+        with (patch.object(carrier, '_read_only', return_value=False),
+              patch.object(runtime, '_file_matches', wraps=runtime._file_matches) as hashed):
+            self.assertEqual(self.action('install', fresh_only=True), 0)
+            self.assertGreater(hashed.call_count, 0)
+            self.assertGreater(self.bundle.release_check.call_count, 1)
+            for call in self.bundle.release_check.call_args_list:
+                self.assertNotIn('_fresh_package_fd', call.kwargs)
+
+    @mapped_runtime
+    def test_fresh_refuses_a_stable_ai_stat_size_disagreement_before_approval(self):
+        import rollback_kit
+        self.clean_mac()
+        seen = self.fresh_spy()
+        leaf = self.bundle.runtime/'ai-runtime/lib/site-packages/fixture.py'
+        original = leaf.stat()
+        data = leaf.read_bytes()
+        readings = []
+        real_stat, real_fstat, real_lstat = os.stat, os.fstat, Path.lstat
+
+        class WrongSize:
+            st_size = original.st_size + 1
+
+            def __getattr__(self, name):
+                return getattr(original, name)
+
+        def altered(info, kind):
+            if os.path.samestat(info, original):
+                readings.append(kind)
+                return WrongSize()
+            return info
+
+        # Both named and opened observations agree forever, including every stamp.
+        # Only the comparison with the actual and signed length can reject this.
+        with (patch.object(carrier, '_read_only', return_value=True),
+              # Python 3.9 Path.lstat uses its own accessor, separate from os.stat.
+              patch.object(Path, 'lstat', lambda path: altered(real_lstat(path), 'lstat')),
+              patch.object(os, 'stat', lambda *a, **kw: altered(real_stat(*a, **kw), 'name')),
+              patch.object(os, 'fstat', lambda fd: altered(real_fstat(fd), 'fd')),
+              patch.object(rollback_kit, 'refuse', wraps=rollback_kit.refuse) as refused):
+            self.assertEqual(self.action('install', fresh_only=True), 10)
+        refused.assert_called_once_with('FILE_SIZE_MISMATCH: ai-runtime/lib/site-packages/fixture.py')
+        self.assertEqual(set(readings), {'name', 'lstat', 'fd'})
+        self.assertEqual(leaf.read_bytes(), data)
+        self.assertFalse(seen)
+        self.assertFalse(self.install_base.exists())
+        self.assertEqual(self.fresh_native, [])
+
+    @mapped_runtime
+    def test_tampered_ai_file_before_fresh_admission_never_reaches_approval(self):
+        self.clean_mac()
+        path = self.bundle.runtime/'ai-runtime/lib/site-packages/fixture.py'
+        path.chmod(0o644)
+        path.write_bytes(b'altered')
+        path.chmod(0o444)
+        before = self.snapshot()
+        with patch.object(carrier, '_read_only', return_value=True):
+            self.assertEqual(self.action('install', fresh_only=True), 10)
+        self.assertEqual(self.snapshot(), before)
+        self.assertEqual(self.fresh_native, [])
+
+    @mapped_runtime
+    def test_mutation_during_fresh_classification_refuses_before_approval(self):
+        import installer_runtime_package as runtime
+        self.clean_mac()
+        seen = self.fresh_spy()
+        original = runtime.verified_runtime_projection
+        def changed(*args):
+            result = original(*args)
+            leaf = self.bundle.runtime/'ai-runtime/lib/site-packages/fixture.py'
+            leaf.chmod(0o644)
+            leaf.write_bytes(b'altered')
+            leaf.chmod(0o444)
+            return result
+        with (patch.object(carrier, '_read_only', return_value=True),
+              patch.object(runtime, 'verified_runtime_projection', side_effect=changed) as projection):
+            self.assertEqual(self.action('install', fresh_only=True), 76)
+        self.assertTrue(projection.called)
+        self.assertFalse(seen)
+        self.assertFalse(self.install_base.exists())
+        self.assertEqual(self.fresh_native, [])
+
+    @mapped_runtime
+    def test_fresh_admission_still_requires_the_runtime_platform(self):
+        import installer_runtime_package as runtime
+        self.clean_mac()
+        with (patch.object(carrier, '_read_only', return_value=True),
+              patch.object(runtime.platform, 'system', return_value='unsupported')):
+            self.assertEqual(self.action('install', fresh_only=True), 76)
+        self.assertFalse(self.install_base.exists())
+        self.assertEqual(self.fresh_native, [])
 
     def test_clean_read_only_install_verifies_the_package_once(self):
         self.clean_mac()

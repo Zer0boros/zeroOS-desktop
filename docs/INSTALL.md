@@ -4,19 +4,25 @@
 
 ## Before you start
 
-Use an **Apple silicon Mac running macOS 26.2 or later**. We tested a MacBook Pro with an Apple M5 and 24 GB of unified memory running macOS 27.2.1. A larger model or render may need substantially more memory. Leave space for the installed runtime, your workspace and the weights you choose.
+Use an **Apple silicon Mac running macOS 26.2 or later**. We tested a MacBook Pro with an Apple M5 and 24 GB of unified memory running macOS 27.3.1. A larger model or render may need substantially more memory. Leave space for the installed runtime, your workspace and the weights you choose.
 
-**Build 222 supports a fresh installation.** If you already have zeroOS or a workspace on this Mac, preserve both. This build does not offer a supported in-place upgrade. Do not delete your existing data to get past a check.
+**Preserve your workspace.** Build 224 supports fresh installations only. An in-place upgrade has yet to be qualified. Keep the existing installation and data until a supported upgrade is available.
 
 ## The installer
 
-**Build 222 is private. The first public installer is planned for build 223 (v0.1).** The tested 722 MB disk image passed Apple signature, notarization and Gatekeeper checks. During the additional public distribution review, we found internal planning documents and a development cache with local paths in the signed payload. We withheld that image. The separate source export excludes those files.
+**[Download for Apple silicon · 709 MB](https://github.com/Zer0boros/zeroOS-desktop/releases/download/v0.1/zeroOS-v0.1-macOS-arm64.dmg)** · [SHA-256](https://github.com/Zer0boros/zeroOS-desktop/releases/download/v0.1/zeroOS-v0.1-macOS-arm64.dmg.sha256)
 
-The installer and the source archive used different exclusion lists. The installer tests wrongly required two internal documents to be copied. The prepared dependency folder also carried development output. A matching checksum confirmed the contents were unchanged, but could not tell us whether those files belonged in a public release.
+Save both files to Downloads. To check the download in Terminal, run
 
-A replacement must exclude internal material, pass a new content and notice review, and be signed, notarized and checked again. When a public installer is available, use its own matching checksum on the [GitHub releases page](https://github.com/Zer0boros/zeroOS-desktop/releases). The automatic source ZIP does not install the desktop apps.
+```sh
+cd ~/Downloads && shasum -a 256 -c zeroOS-v0.1-macOS-arm64.dmg.sha256
+```
 
-## If you already have the signed test pair
+Look for **OK**. If verification fails, stop and download both files again. Open the disk image, launch the installer and choose **Install**. Approve the installation when prompted. The source ZIP is for developers.
+
+Build 224 passed signature, notarization and Gatekeeper checks. We withheld an earlier image after finding internal planning files and a development cache. The packaging step now excludes them. A comparison of 31,161 files in the new payload against 291 excluded files found no exact matches.
+
+## Start zeroOS
 
 Open **zeroOS** from Applications and unlock the administrator session. Choose **Start** and wait for **READY**. Opening the controls while AI is off does not load a model. The built-in Recall model handles search. Choose a separate model for Chat.
 

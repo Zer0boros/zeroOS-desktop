@@ -1,7 +1,8 @@
 export const MODEL_ROLES = ['chat', 'coding', 'research'] as const;
 export type ModelRole = typeof MODEL_ROLES[number];
 export type MediaRole = 'vision' | 'image';
-export type ImageProfile = 'flux2-klein-4b-4bit-mlx' | 'z-image-turbo-4bit-mflux';
+export type ImageProfile = `flux2-klein-${'4b'|'9b'}-${'4bit'|'8bit'}-mlx` | 'z-image-turbo-4bit-mflux';
+export const LOCAL_IMAGE = 'Local Imagine fine-tune';
 export type MediaProfile = ImageProfile | 'qwen3-vl-2b-4bit-mlx';
 export type ModelAvailability = 'available' | 'disconnected' | 'changed' | 'unsupported';
 export type ModelFit = 'fits' | 'too-large' | 'unknown';
@@ -21,6 +22,8 @@ export type ModelEntryView = {
   name: string;
   architecture: string | null;
   mediaRole?: MediaRole;
+  localTransformerOffer?: string;
+  verifyOnLoad?: boolean;
   parameters: number | null;
   quantizationBits: number | null;
   contextTokens: number | null;
@@ -58,6 +61,7 @@ export type ModelLibraryAction =
   | {action: 'choose-folder'}
   | {action: 'remove-folder'; folderId: string}
   | {action: 'approve' | 'remove'; modelId: string}
+  | {action: 'approve-local-image'; modelId: string; offer:string}
   | {action: 'assign'; role: ModelRole | MediaRole; modelId: string | null; selectionRevision?: string}
   | {action: 'auto-pick'; enabled: boolean};
 

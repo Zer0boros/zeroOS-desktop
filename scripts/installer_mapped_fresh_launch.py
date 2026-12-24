@@ -25,7 +25,11 @@ def _check(condition):
         raise ValueError(_ERROR)
 
 
-def _corroborate_seal(seal, path, raw, pin, releases, volume, *, authenticated_digest=None):
+class ApplicationsChanged(ValueError):
+    """A separate startup proof is required. All other consumers still refuse."""
+
+
+def _corroborate_seal(seal, path, raw, pin, releases, volume, *, authenticated_digest=None, replacement=None):
     # The launcher has no Keychain authority. The installed seal corroborates the exact
     # receipt bytes here. Only the issuer authenticates the seal for maintenance writes.
     private_directory(seal.parent.parent)
@@ -40,13 +44,25 @@ def _corroborate_seal(seal, path, raw, pin, releases, volume, *, authenticated_d
     artifacts = {'apps': {uuid.UUID(path.stem).hex: sha256(raw).hexdigest()}, 'checkpoints': {}}
     _check(type(body['format']) is int and body['format'] == 2 and body['installed'] == pin
            and body['folders']['maintenance'] == volume.identity_at(seal.parent.parent)
-           and body['folders']['applications'] == volume.identity_at(_APPLICATIONS)
            and body['folders']['releases'] == volume.identity_at(releases)
            and body['archive'] == _archive_digest({}, artifacts) and read_file(seal) == seal_raw)
+    saved = body['folders']['applications']
+    current = volume.identity_at(_APPLICATIONS)
+    if replacement is None:
+        if saved != current:
+            raise ApplicationsChanged(_ERROR)
+    else:
+        _check(authenticated_digest is not None and current == replacement and saved != current
+               and type(saved) is list and len(saved) == 2 and type(saved[0]) is int
+               and saved[0] == current[0] and type(saved[1]) is int and 0 < saved[1] < 2**64)
     return body
 
 
 def observe_committed(path, raw, *, home, release, inventory_pin, volume):
+    return _committed(path, raw, home=home, release=release, inventory_pin=inventory_pin, volume=volume)
+
+
+def _committed(path, raw, *, home, release, inventory_pin, volume, replacement=None, digest_pin=None):
     """Corroborate an observation, without reading the enrollment credential or granting recovery."""
     import installer_fresh as fresh
     from installer_mapped_fresh_publication import read_completion_attempt
@@ -95,6 +111,8 @@ def observe_committed(path, raw, *, home, release, inventory_pin, volume):
     seal = seal_path(support/'installer-cutover')
     has_fence, has_seal = os.path.lexists(fence), os.path.lexists(seal)
     _check(has_fence or has_seal)
+    if replacement is not None:
+        _check(has_seal and not has_fence)
     if has_fence:
         import installer_apply as apply
 
@@ -116,7 +134,8 @@ def observe_committed(path, raw, *, home, release, inventory_pin, volume):
         }], parents)
         _check(tx._bound(moves, anchors) == row['binding'] and read_completion_attempt(support) == attempt)
     if has_seal:
-        _corroborate_seal(seal, path, raw, pin, release.parent, volume)
+        _corroborate_seal(seal, path, raw, pin, release.parent, volume,
+                          authenticated_digest=digest_pin, replacement=replacement)
     # This observation now supplies an executable. Match the bytes, not just
     # the installed directory identities, before handing it to the API.
     with _opened(None, runtime, directory=True) as (parent, info):
@@ -281,7 +300,7 @@ def observe_finished(path, raw, *, home, volume, releases=None):
     return placement
 
 
-def observe_media_workspace(path, raw, *, home, release, inventory_pin, data, config, volume, authenticated_digest):
+def observe_media_workspace(path, raw, *, home, release, inventory_pin, data, config, volume, authenticated_digest, replacement=None):
     """Match the issuer-authenticated Fresh seal to this launch under the launcher's installation locks.
 
     The caller has already checked the installed slot bytes with observe_committed.
@@ -314,7 +333,8 @@ def observe_media_workspace(path, raw, *, home, release, inventory_pin, data, co
             _check(first is not None and first.name == path.name and next(entries, None) is None)
         _check(tx._read_private_record(path) == raw)
         body = _corroborate_seal(seal_path(root), path, raw, target['manifestSHA256'],
-                                 release.parent, volume, authenticated_digest=authenticated_digest)
+                                 release.parent, volume, authenticated_digest=authenticated_digest,
+                                 replacement=replacement)
         identities = {role: volume.identity_at(folder) for role, folder in (('data', data), ('config', config))}
         _check(all(pair is not None and pair[0] == volume_uuid and body['folders'][role] == pair
                    for role, pair in identities.items()))
@@ -325,7 +345,7 @@ def observe_media_workspace(path, raw, *, home, release, inventory_pin, data, co
     return before[1]
 
 
-def verified_media_selection(path, raw, *, home, release, inventory_pin, data, config, volume):
+def _reader_digest(raw, *, home, release, inventory_pin):
     """Run only inside the ordinary launcher's already-held original Fresh selection."""
     import re
     import subprocess
@@ -391,8 +411,17 @@ def verified_media_selection(path, raw, *, home, release, inventory_pin, data, c
                 child.kill()
                 child.wait()
     _check(os.getppid() == parent_pid and process_identity(parent_pid) == parent)
-    ids = observe_media_workspace(path, raw, home=home, release=release, inventory_pin=inventory_pin,
-                                  data=data, config=config, volume=volume, authenticated_digest=response[:-1].decode('ascii'))
+    return response[:-1].decode('ascii')
+
+
+def verified_media_selection(path, raw, *, home, release, inventory_pin, data, config, volume):
+    digest = _reader_digest(raw, home=home, release=release, inventory_pin=inventory_pin)
+    return _media_proof(path, raw, home=home, release=release, inventory_pin=inventory_pin,
+                        data=data, config=config, volume=volume, authenticated_digest=digest)
+
+
+def _media_proof(path, raw, *, data, config, volume, **options):
+    ids = observe_media_workspace(path, raw, data=data, config=config, volume=volume, **options)
     # BigInt-safe, short-lived identities. The API checks the same named directories when it writes.
     proof = []
     for role, directory in (('data',data),('config',config)):
@@ -409,3 +438,61 @@ def observe_superseded(path, raw, *, home, release, fresh, volume):
     """
     placement = observe_finished(path, raw, home=home, volume=volume, releases=release.parent)
     _check(placement['target']['manifestSHA256'] == fresh)
+
+
+def _require_system_parent(info):
+    import stat
+    _check(_APPLICATIONS == Path('/Applications') and info.st_uid == 0 and info.st_gid == 80
+           and stat.S_IMODE(info.st_mode) in (0o755, 0o775))
+
+
+def _verify_pair(manifest):
+    from installer_public_signing import public_signing_line
+    from installer_signing_trust import read_manifest_signing, verify_official_artifact
+    from installed_controller_handoff import code_directory_hash
+    from rollback_kit import inventory
+
+    expected = public_signing_line(manifest['signing'])
+    candidate = read_manifest_signing(manifest)
+    for name in installer.APPS:
+        app = _APPLICATIONS/name
+        before = code_directory_hash(app)
+        _check(inventory(app) == manifest['apps'][name])
+        verify_official_artifact(expected, candidate, name, app)
+        _check(code_directory_hash(app) == before)
+
+
+def verify_replaced_parent(path, raw, *, home, release, inventory_pin, data, config, volume):
+    """Start only. Never rewrite the saved parent or grant maintenance authority."""
+    import installer_fresh as fresh
+    support = home/installer.SUPPORT
+    row = committed_archive_record(raw)
+    target = row['placement']['target']
+    args = dict(home=home, release=release, inventory_pin=inventory_pin)
+    with _opened(None, _APPLICATIONS, directory=True) as (fd, info):
+        _require_system_parent(info)
+        current = volume.identity(fd)
+        _check(current[0] == target['volumeUUID'] and current == volume.identity_at(_APPLICATIONS))
+        receipt_id = volume.identity_at(path)
+        slots = installer.targets(_APPLICATIONS, home, release.name)
+
+        def stable():
+            _check(volume.identity_at(_APPLICATIONS) == current and volume.identity_at(path) == receipt_id
+                   and tx._read_private_record(path) == raw and not os.path.lexists(support/fresh.FRESH_ATTEMPT)
+                   and not os.path.lexists(support/fresh.FRESH_INVENTORY_PARTIAL))
+            for step, identity in zip(row['steps'], row['identities']):
+                child = slots[step.removeprefix('publish-')]
+                _check(volume.identity_at(child) == identity and child.lstat().st_uid == os.getuid())
+
+        stable()
+        digest = _reader_digest(raw, **args)
+        pin = target['manifestSHA256']
+        kept = read_file(support/'installer-starting'/(pin+'.json'), fresh.MAX_KEPT_MANIFEST)
+        _check(sha256(kept).hexdigest() == pin)
+        media = dict(**args, data=data, config=config, volume=volume, replacement=current, authenticated_digest=digest)
+        proof = _media_proof(path, raw, **media)
+        _verify_pair(json.loads(kept))
+        interpreter = _committed(path, raw, **args, volume=volume, replacement=current, digest_pin=digest)
+        _check(_media_proof(path, raw, **media) == proof)
+        stable()
+        return interpreter, proof

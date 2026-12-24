@@ -18,14 +18,15 @@ import release_profile_mint as mint
 spec=importlib.util.spec_from_file_location('reports_out_of_build',HERE/'reports-out-of-build.test.py');rob=importlib.util.module_from_spec(spec);spec.loader.exec_module(rob)
 
 ROOT_PAPERS=['AGENTS.md','A6-STOP-CODES.md','CR-HANDOFF.md','SERVER-AUTOSAVE-REMOVAL.md',
-             'UIP-ConversationWorkspace.patch','UIP-ConversationWorkspace.d994e46.patch','docs/INCIDENTS.md']
+             'UIP-ConversationWorkspace.patch','UIP-ConversationWorkspace.d994e46.patch','docs/INCIDENTS.md',
+             'docs/PRODUCT-BLUEPRINT.md','docs/architecture-change-gate.md']
 FOLDERS=['docs/incidents/','docs/architecture-gates/']
 MARK='SYNTHETIC-INTERNAL-PAPER'
 PAPERS=ROOT_PAPERS+['docs/incidents/ongoing/X-01.md','docs/incidents/fixed/Y-02.md','docs/incidents/legacy.md',
                     'docs/architecture-gates/2026-12-08-synthetic.md']
 # Same-named or similar files elsewhere still ship: a ZER0 project's AGENTS.md is a product input, not ours.
 NEIGHBOURS=['LICENSE','README.md','CHANGELOG.md','THIRD-PARTY-NOTICES.md','docs/CONNECT-AN-IPHONE.md','docs/security/INVARIANTS.md',
-            'docs/PRODUCT-BLUEPRINT.md','docs/architecture-change-gate.md','docs/third-party/python-runtime/README.md',
+            'docs/PRODUCT-BLUEPRINT.md.txt','docs/nested/architecture-change-gate.md','docs/third-party/python-runtime/README.md',
             'docs/third-party/node-24.19.0/LICENSE',
             'docs/third-party/libarchive-3.8.9/COPYING',
             'docs/third-party/libarchive-3.8.9/COMPONENTS.txt',
@@ -40,7 +41,8 @@ class Predicate(unittest.TestCase):
         self.assertEqual(dr.INTERNAL_PAPER_FOLDERS,tuple(FOLDERS))
     def test_papers_out_of_runtime_and_product_but_kept_for_source_packages(self):
         for p in PAPERS+['agents.md','cr-handoff.MD','DOCS/INCIDENTS/x.md','docs/Architecture-Gates/a.md',
-                         'docs/incidents','AGENTS.md/inner.md']:
+                         'docs/incidents','AGENTS.md/inner.md','DOCS/PRODUCT-blueprint.md',
+                         'Docs/Architecture-Change-Gate.md/inner.md']:
             self.assertTrue(dr.internal_paper(p),p)
             self.assertTrue(dr.excluded_from_runtime(p),p);self.assertTrue(dr.excluded_from_product_inventory(p),p)
             self.assertTrue(dr.excluded_from_runtime(p,source_helper_only=False),p)

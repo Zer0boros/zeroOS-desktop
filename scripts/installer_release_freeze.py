@@ -144,6 +144,9 @@ def source_inputs(release):
     rows = inventory(qualified)
     require(rows == approved_rows and record['digest'] == inventory_digest(rows) == inventory_digest(approved_rows),
             'The complete qualification tree differs from the approved rows.')
+    # A prior dependency approval can include local development paths.
+    for row in rows:
+        desktop.reject_build_debris(row['path'])
     require(not any(dependency_path(row['path']) and release_tool_member(row['path']) for row in rows),
             'The qualified source contains an excluded dependency member.')
     source = Path(inputs['sourceCheckout'])

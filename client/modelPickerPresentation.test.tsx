@@ -255,6 +255,71 @@ test('Models offers both selected media roles on demand before the worker first 
  }
 });
 
+test('Models keeps the selected image on demand while a previous model can be unloaded explicitly',async t=>{
+ const {ModelsView}=await import('../src/components/zeroos/workspace');
+ const {useZeroOS}=await import('../src/lib/zeroos/store');
+ const previousWindow=Object.getOwnPropertyDescriptor(globalThis,'window');
+ let poll!:()=>void;
+ Object.defineProperty(globalThis,'window',{configurable:true,value:{setTimeout:(fn:()=>void)=>{poll=fn;return 1;},clearTimeout:()=>{}}});
+ const before=useZeroOS.getState();
+ useZeroOS.setState({access:'user',localSeat:true});
+ const runtime={state:'ready',runtime:'mlx-lm',model:'local',loaded:false,imageModel:'New model',
+  imageAvailable:true,imageLoaded:false,previousImageLoaded:true,visionAvailable:true,visionLoaded:false};
+ const requests:string[]=[];
+ t.mock.method(globalThis,'fetch',async (input:RequestInfo | URL,init?:RequestInit)=>{
+  const {pathname}=new URL(String(input));
+  if(pathname==='/lifecycle/status')return Response.json({lifecycle:'ready',runtime});
+  if(pathname==='/ram-police/status')return data(null);
+  if(pathname==='/runtime/availability')return new Response(null,{status:503});
+  assert.equal(init?.method,'POST');
+  requests.push(pathname);
+  // Control replies report the worker, which can still refer to the old model.
+  if(pathname.endsWith('/image/load'))return Response.json({error:{message:'Not enough memory.'}},{status:409});
+  return Response.json({state:'ready',imageModel:'Old model',imageLoaded:pathname.endsWith('/vision/load'),visionLoaded:true});
+ });
+ const ui=harness(ModelsView);
+ const roles=()=>{
+  const panel=elements(ui.render()).find(item=>item.type===ModelLibraryPanel);
+  assert.ok(panel);
+  return (panel.props as unknown as {sidebar:{roles:(v:ModelLibraryView)=>React.ReactNode}}).sidebar.roles(view);
+ };
+ const button=(label:string)=>elements(roles()).find(item=>item.props['aria-label']===label);
+ try{
+  roles();ui.flush();await settle();
+  assert.match(words(roles()),/New model\s+ON DEMAND/);
+  assert.match(words(roles()),/previous image model.*free memory/i);
+  assert.equal(button('Load Image Generation')?.props.disabled,false);
+  assert.equal(button('Unload Previous image model')?.props.disabled,false);
+  assert.equal(button('Unload Image Generation'),undefined);
+  assert.deepEqual(requests,[]);
+  useZeroOS.setState({localSeat:false});
+  const remote=ui.render();
+  assert.ok(!elements(remote).some(item=>item.props['aria-label']==='Unload Previous image model'));
+  assert.doesNotMatch(words(remote),/Unload to free memory/);
+  useZeroOS.setState({localSeat:true});
+  runtime.state='stopped';poll();await settle();
+  assert.equal(button('Unload Previous image model'),undefined);
+  runtime.state='ready';poll();await settle();
+  button('Load Image Generation')?.props.onClick?.();await settle();
+  assert.equal(button('Unload Previous image model')?.props.disabled,false);
+  assert.deepEqual(requests,['/ai-runtime/capabilities/image/load']);
+  button('Load Vision')?.props.onClick?.();await settle();
+  assert.match(words(roles()),/New model\s+ON DEMAND/);
+  button('Unload Previous image model')?.props.onClick?.();
+  assert.equal(button('Load Image Generation')?.props.disabled,true);
+  await settle();
+  assert.match(words(roles()),/New model\s+ON DEMAND/);
+  assert.doesNotMatch(words(roles()),/previous image model|Old model/i);
+  assert.equal(button('Load Image Generation')?.props.disabled,false);
+  assert.deepEqual(requests,['/ai-runtime/capabilities/image/load','/ai-runtime/capabilities/vision/load','/ai-runtime/capabilities/image/unload']);
+ }finally{
+  ui.restore();
+  useZeroOS.setState({access:before.access,localSeat:before.localSeat});
+  if(previousWindow)Object.defineProperty(globalThis,'window',previousWindow);
+  else Reflect.deleteProperty(globalThis,'window');
+ }
+});
+
 test('unavailable media roles use the matching model check before suggesting runtime repair',async t=>{
  const {ModelsView}=await import('../src/components/zeroos/workspace');
  const {useZeroOS}=await import('../src/lib/zeroos/store');
@@ -839,6 +904,8 @@ test("Models separates memory fit from verified Vision and Imagine eligibility",
  assert.match(options,/Qwen3-VL/);
  assert.match(markup,/FLUX.2 Klein/);
  assert.match(markup,/Z-Image Turbo/);
+ assert.match(markup,/Experimental.*9B.*8-bit/);
+ assert.match(markup,/separate.*terms/i);
 });
 
 test('a device-only manual model folder explains restart limits before approval',()=>{
@@ -1048,4 +1115,12 @@ test('Coding61 consumes only the matching acknowledgement once, then trusts fres
   enabled=true;await render();assert.equal(label(),'Check model');
   assert.equal(reads,4);
  }finally{presenter.restore();}
+});
+test('only a compatible user folder offers explicit approval of a local fine-tune', () => {
+ const model = {...approved,approved:false,architecture:'Image generation pipeline',mediaRole:'image' as const};
+ const render = (offer?:string) => renderToStaticMarkup(<ModelLibrarySettings
+   view={{...view,models:[{...model,localTransformerOffer:offer}]}} busy={false} onAction={()=>{}}/>);
+ assert.doesNotMatch(render(),/Approve fine-tune|Verified Imagine/);
+ assert.match(render('b'.repeat(64)),/Approve fine-tune for Qwen 9B/);
+ assert.doesNotMatch(render('b'.repeat(64)),/b{64}/);
 });

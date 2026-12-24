@@ -90,21 +90,60 @@ def _presenter_authority(delivery, progress_enabled=False):
     return PresenterAuthority()
 
 
-def _runtime_descriptor(delivery, manifest, runtime_memo):
-    """RM5: one packaged-runtime classification (a full packaged-tree walk) per official action.
+def _admitted_runtime_descriptor(delivery):
+    """Classify a freshly inventoried read-only release within the same issuer action."""
+    from installer_production_issuer import _AuthenticatedEnrolledDelivery
+    from installer_public_delivery import _read_only
+    from installer_release_description import _parse
+    from installer_runtime_package import RUNTIME, _bound_runtime_inventory, _opened, _require
+
+    _require(type(delivery) is _AuthenticatedEnrolledDelivery and delivery._admission_stamp is not None,
+             'The read-only package admission is unavailable.')
+    manifest = _parse(delivery.target_manifest_bytes())
+    held = delivery._held
+    _require(_read_only(held) and held.package == delivery.package[0],
+             'The admitted package changed.')
+    # The pristine inventory already checked all bytes, names, modes, sizes and alias targets.
+    # Keep the descriptor and OS checks and the runtime reader's extra alias link-count check.
+    with _bound_runtime_inventory(held.package, manifest['releaseID'], manifest['runtimeInventorySha256'],
+                                  legacy=True) as mapped:
+        descriptor = None
+        if mapped is not None:
+            release, device, _, rows, descriptor = mapped
+            with _opened(release, RUNTIME, directory=True, device=device) as (tree, _):
+                for row in rows:
+                    if row['type'] == 'symlink':
+                        # The descriptor permits interpreter aliases only under bin.
+                        parent, leaf = row['path'].split('/')
+                        with _opened(tree, parent, directory=True, device=device) as (folder, _):
+                            info = os.stat(leaf, dir_fd=folder, follow_symlinks=False)
+                            _require(info.st_dev == device and info.st_nlink == 1 and
+                                     os.readlink(leaf, dir_fd=folder) == row['target'],
+                                     'A runtime alias differs from the signed inventory.')
+    # Keep this destination's full namespace stamp after the reads, before any use.
+    _require(delivery.fresh_destination_manifest() == manifest, 'The admitted manifest changed.')
+    return manifest, descriptor
+
+
+def _destination_runtime(delivery, runtime_memo):
+    """RM5: one packaged-runtime classification per official action.
 
     Reused only while the same read-only admission holds (fresh_destination_manifest re-proves it on every
     call) and only for the same declared runtime. The locked publication checks still walk the packaged tree."""
     from installer_runtime_package import fresh_runtime_descriptor
 
-    key = (manifest['releaseID'], manifest['runtimeInventorySha256'])
-    if runtime_memo is not None and delivery._admission_stamp is not None and runtime_memo.get('key') == key:
-        return runtime_memo['descriptor']
-    descriptor = fresh_runtime_descriptor(delivery.package, manifest)
+    if runtime_memo and runtime_memo.get('fresh_only') and delivery._admission_stamp is not None:
+        manifest, descriptor = _admitted_runtime_descriptor(delivery)
+    else:
+        manifest = delivery.fresh_destination_manifest()
+        key = (manifest['releaseID'], manifest['runtimeInventorySha256'])
+        if runtime_memo is not None and delivery._admission_stamp is not None and runtime_memo.get('key') == key:
+            return manifest, runtime_memo['descriptor']
+        descriptor = fresh_runtime_descriptor(delivery.package, manifest)
     if runtime_memo is not None:
         runtime_memo.clear()
-        runtime_memo.update(key=key, descriptor=descriptor)
-    return descriptor
+        runtime_memo.update(key=(manifest['releaseID'], manifest['runtimeInventorySha256']), descriptor=descriptor)
+    return manifest, descriptor
 
 
 def _checked_destination(delivery, volume, authority, *, finder_guard=None, runtime_memo=None):
@@ -190,9 +229,8 @@ def _checked_destination(delivery, volume, authority, *, finder_guard=None, runt
     if result is CheckResult.CHECK_INSTALL:
         from installer_leftover_runtime import QUARANTINE, inspect as leftover_inspect
         authority.progress(8)
-        manifest = delivery.fresh_destination_manifest()
-        mapped = _runtime_descriptor(delivery, manifest, runtime_memo) is not None
-        if mapped and (present(support/'runtimes') or present(support/QUARANTINE)):
+        manifest, descriptor = _destination_runtime(delivery, runtime_memo)
+        if descriptor is not None and (present(support/'runtimes') or present(support/QUARANTINE)):
             # X26 (gate 2026-12-07-205-installer-remove §4.2): Remove is offered only for this package's exact
             # signed runtime; unproven leftovers keep the existing hold. Check found no ZeroOS entry here (an
             # install offer), so the row is the installer's own files (206 integration).
@@ -272,7 +310,7 @@ def _confirmed_install(delivery, volume, authority, *, progress_enabled=False, c
     created = []
     offer = None
     cancelled = False
-    runtime_memo = {}  # RM5: one packaged-runtime classification for this Install
+    runtime_memo = {'fresh_only': fresh_only}  # RM5: one classification for this Install
     try:
         if not os.path.lexists(support):
             # A clean Mac has no installer folder yet. Create it only for a checked Fresh install.
@@ -566,7 +604,8 @@ def _official_action(action, members, signing, *, progress_enabled=False, cancel
     delivery_verified = False
     try:
         _progress(progress_enabled, 1)
-        with system_data_volume() as volume, verified_enrolled_delivery(signing, members, volume) as delivery:
+        with system_data_volume() as volume, verified_enrolled_delivery(
+                signing, members, volume, fresh_only=fresh_only and action == '--finder-install') as delivery:
             authority = _presenter_authority(delivery, progress_enabled)
             delivery_verified = True
             if action == '--finder-install':

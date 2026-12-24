@@ -44,6 +44,32 @@ class Output(io.StringIO):
 
 
 class ImageExecutionTests(unittest.TestCase):
+    def test_klein_uses_selected_variant_only(self):
+        config = sys.modules['mflux.models.common.config.model_config'].ModelConfig
+        config.flux2_klein_4b = lambda: '4b'
+        config.flux2_klein_9b = lambda: '9b'
+        variants = sys.modules['mflux.models.flux2.variants']
+        view = self.worker.media_files['image']
+        for size in ('4b', '9b'):
+            for bits in (4, 8):
+                profile = f'flux2-klein-{size}-{bits}bit-mlx'
+                self.worker.media_files['image'] = view
+                self.worker.IMAGE_MODEL = 'synthetic'
+                self.worker.media_files['image'].profile['id'] = profile
+                with patch.object(variants, 'Flux2Klein', wraps=variants.Flux2Klein) as load:
+                    self.worker.load_image_model()
+                    load.assert_called_once_with(model_config=size, model_path='.')
+                self.worker.check_image_size(1024, 1024, None)
+                if size != '4b' or bits != 4:
+                    with self.assertRaisesRegex(ValueError, 'resolution'):
+                        self.worker.check_image_size(2048, 1152, None)
+                self.worker.unload_image_model()
+        self.worker.media_files['image'] = view
+        self.worker.IMAGE_MODEL = 'synthetic'
+        self.worker.media_files['image'].profile['id'] = 'unknown'
+        with self.assertRaises(ValueError):
+            self.worker.load_image_model()
+
     def setUp(self):
         spec = importlib.util.spec_from_file_location('s07_worker', pathlib.Path(__file__).with_name('mlxRuntimeWorker.py'))
         self.worker = importlib.util.module_from_spec(spec)

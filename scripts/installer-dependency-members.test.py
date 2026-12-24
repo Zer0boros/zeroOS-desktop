@@ -107,9 +107,65 @@ class DependencyMembers(unittest.TestCase):
         self.assert_preflight_refusal()
         self.assertTrue(source.is_file())
 
+    def test_vite_cache_refused_before_viewer_build_even_with_matching_inventory(self):
+        self.file('node_modules/.vite/deps/_metadata.json')
+        manifest = self.qualified.parent / 'release-inventory.json'
+        desktop_release.write_release_inventory(self.qualified, manifest)
+        self.profile['qualifiedInventorySha256'] = desktop_release.sha(manifest)
+        with mock.patch.object(desktop_release, 'resolve_owned_node',
+                               side_effect=AssertionError('Cache reached the runtime resolver')):
+            with self.assertRaisesRegex(ValueError, 'Vite cache'):
+                desktop_release.verify_qualified(self.qualified, self.profile)
+
+    def test_rejects_development_metadata_even_with_a_matching_supplier(self):
+        marker = self.file('node_modules/example/.cache/vite/compiled.js')
+        with self.assertRaisesRegex(ValueError, 'development data'):
+            self.public_assembly(self.record())
+        self.assertTrue(marker.is_file())
+        self.assertFalse((self.base / 'pair/releases' / self.profile['releaseID']).exists())
+
+    def test_dependency_debris_and_source_only_files_are_never_runtime_inputs(self):
+        for marker in ('.git/index','.cache/store','.DS_Store','.env.local','__pycache__/module.pyc',
+                       '.agents/skills/skill.md','npm-debug.log','tmp.tsbuildinfo','.eslintcache'):
+            path='node_modules/example/'+marker
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, 'development data'):
+                desktop_release.reject_build_debris(path)
+            self.assertTrue(desktop_release.excluded_from_runtime('src/'+marker),marker)
+        for member in ('native/zer0/assets/README.md','native/zeroos/README.md','scripts/environment-contracts/README.md',
+                       'native/zer0/README.md','.gitignore','server/ruling16Guard.allowlist.txt',
+                       'SERVER/RULING16GUARD.ALLOWLIST.TXT'):
+            self.assertTrue(desktop_release.excluded_from_runtime(member))
+            self.assertTrue(desktop_release.excluded_from_product_inventory(member))
+        for required in ('docs/FAQ.md','docs/security/INVARIANTS.md','docs/third-party/npm/saxes/LICENSE',
+                         'README.md','THIRD-PARTY-NOTICES.md','server/document-fonts/NOTICE.md','.npmrc',
+                         'server/ruling16Guard.allowlist.txt.bak','docs/server/ruling16Guard.allowlist.txt'):
+            self.assertFalse(desktop_release.excluded_from_runtime(required),required)
+        for member in ('node_modules/vite/index.js','node_modules/real/.env.example','node_modules/tsx/dist/index.js',
+                       'node_modules/agent/.agents-guide.md','node_modules/typer/.cachetools/readme.md'):
+            desktop_release.reject_build_debris(member)
+
+    def test_direct_public_assembly_refuses_even_an_approved_vite_cache(self):
+        cache = self.file('node_modules/.vite/deps/_metadata.json')
+        with self.assertRaisesRegex(ValueError, 'Vite cache'):
+            self.public_assembly(self.record())
+        with self.assertRaisesRegex(ValueError, 'Vite cache'):
+            desktop_release.reject_build_debris('node_modules/vendor/.vite/deps/_metadata.json')
+        self.assertTrue(cache.is_file())
+        self.assertFalse((self.base / 'pair/releases' / self.profile['releaseID']).exists())
+
+    def test_direct_assembly_refuses_empty_vite_temp_even_without_external_evidence(self):
+        cache = self.qualified / 'node_modules/.VITE-Temp'
+        cache.mkdir(parents=True)
+        with self.assertRaisesRegex(ValueError, 'Vite cache'):
+            assembly.Assembly.assemble(self, self.profile)
+        self.assertTrue(cache.is_dir())
+        self.assertFalse((self.base / 'pair/releases' / self.profile['releaseID']).exists())
+
     def test_needed_upstream_names_match_the_approved_bytes(self):
         wanted = ('node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_spec.js',
-                  'node_modules/safe-regex-test/index.js')
+                  'node_modules/safe-regex-test/index.js', 'node_modules/vite/index.js',
+                  'node_modules/.vite-extra/index.js', 'node_modules/.vite-temp2/index.js',
+                  'node_modules/vendor/.vite/index.js')
         for name in wanted:
             self.file(name)
         destination, _ = self.public_assembly(self.record())

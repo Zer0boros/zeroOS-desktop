@@ -1,5 +1,7 @@
 # zeroOS Security Invariants v0.1
 
+This document records engineering decisions over time. References to internal reviews and architecture decisions describe their historical context. Those documents are absent from this source snapshot. See the [current privacy guide](../SECURITY-PRIVACY.md) for user-facing controls.
+
 ## 6 November — failed-start cleanup result (source candidate)
 
 Reserved launcher status 20 reports only an actual native-controller pre-handoff startup failure after positive existing lifecycle/process cleanup and completed required raw-log settlement. Cancellation, partial spawn, post-handoff failure and missing/false/non-boolean cleanup proof cannot issue it. Startup remains failed and nonzero. Only normal exit of the retained release-pinned Process is interpreted; signal termination has no result authority. Current service observation is separate from the stopped attempt. Maintenance remains restricted to its prior code-0/no-owner guard. No recovery, root, timing or phone authority changes. See the gate.

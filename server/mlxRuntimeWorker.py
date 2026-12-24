@@ -258,7 +258,9 @@ def load_image_model():
             from mflux.models.z_image.variants.z_image import ZImage
             candidate = ZImage(model_config=ModelConfig.z_image_turbo(),model_path=str(view.path))
         else:
-            candidate = Flux2Klein(model_config=ModelConfig.flux2_klein_4b(),model_path=str(view.path))
+            size = klein_parameters(view.profile['id'])
+            config = ModelConfig.flux2_klein_9b() if size == 9 else ModelConfig.flux2_klein_4b()
+            candidate = Flux2Klein(model_config=config,model_path=str(view.path))
         candidate.callbacks.register(_ImageCancellation())
         image_model = candidate
         image_resident_bytes = max(0, mx.get_active_memory() - before_load)
@@ -298,11 +300,35 @@ def unload_image_model():
         pass
 
 
-@lru_cache(maxsize=2)
-def image_size_profile(profile=None):
-    filename = 'z-image-turbo-sizes.json' if profile == 'z-image-turbo-4bit-mflux' else 'flux2-klein-image-sizes.json'
+def shared_image_data(filename):
     with open(os.path.join(os.path.dirname(__file__), '..', 'shared', filename), encoding='utf-8') as file:
         return json.load(file)
+
+
+@lru_cache(maxsize=4)
+def klein_parameters(profile):
+    if profile == 'flux2-klein-4b-4bit-mlx':
+        return 4
+    for row in shared_image_data('media-model-profiles.json'):
+        if row['role'] == 'image' and row['id'] == profile:
+            variant = row.get('previewKlein', {})
+            size, bits = variant.get('parametersB'), variant.get('bits')
+            if size in (4, 9) and bits in (4, 8) and profile == f'flux2-klein-{size}b-{bits}bit-mlx':
+                return size
+    raise ValueError('Choose a supported Imagine model in Settings → Models.')
+
+
+@lru_cache(maxsize=6)
+def image_size_profile(profile=None):
+    if profile == 'z-image-turbo-4bit-mflux':
+        return shared_image_data('z-image-turbo-sizes.json')
+    sizes = shared_image_data('flux2-klein-image-sizes.json')
+    if profile is not None and profile != sizes['profile']:
+        klein_parameters(profile)
+        sizes['profile'] = profile
+        sizes['maxSide'] = sizes['standardMaxSide']
+        sizes['presets'] = [p for p in sizes['presets'] if max(p['width'], p['height']) <= sizes['maxSide']]
+    return sizes
 
 
 def check_image_size(width, height, available_bytes):

@@ -1340,6 +1340,44 @@ class StageWiringTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'qualified source contains an excluded dependency member'):
             stage.source_inputs(release)
 
+    def test_signing_input_refuses_top_level_vite_caches_even_with_fresh_inventory(self):
+        from types import SimpleNamespace
+        import installer_release_freeze as stage
+        release = self.release(SimpleNamespace(check_source=lambda *args: None))
+        source = Path(__file__).resolve().parents[1]
+        release.inputs['sourceCheckout'] = str(source)
+        qualified = self.workspace/release.inputs['qualifiedRuntime']
+        for field in ('frontendHelper', 'aiRuntimeLock'):
+            path = self.workspace/release.inputs[field]
+            path.parent.mkdir(parents=True)
+            path.touch()
+        deps = qualified/'node_modules'
+        for name in ('vite', '.vite-extra', '.vite-temp2', 'another/.vite'):
+            (deps/name).mkdir(parents=True)
+        manifest = qualified.parent/'release-inventory.json'
+
+        def inspect(reason):
+            stage.desktop.write_release_inventory(qualified, manifest)
+            release.inputs['qualifiedInventorySha256'] = command.measure(manifest)
+            with self.assertRaisesRegex(ValueError, reason):
+                stage.source_inputs(release)
+
+        # Ordinary dependencies must pass this check and reach the next missing input.
+        inspect('qualified recovery observer')
+        for name in ('.vite', '.vite-temp', '.ViTe', '.VITE-TEMP'):
+            with self.subTest(name=name):
+                # Exercise both a populated dependency cache and an empty temp directory.
+                cache = deps/name
+                cache.mkdir()
+                if name.lower() == '.vite':
+                    (cache/'deps').mkdir()
+                    (cache/'deps'/'_metadata.json').write_text('synthetic')
+                try:
+                    inspect('Vite cache')
+                    self.assertTrue(cache.is_dir())
+                finally:
+                    shutil.rmtree(cache)
+
     def test_source_admission_requires_source_named_private_observer(self):
         from types import SimpleNamespace
         import installer_release_freeze as stage
@@ -1455,6 +1493,9 @@ class StageWiringTests(unittest.TestCase):
         q=self.workspace/'approved'
         (q/'runtime').mkdir(parents=True)
         (q/'node_modules').mkdir()
+        # Match the 0755 staging root regardless of the test process umask.
+        # Otherwise the fixture fails before observing either metadata mutation.
+        q.chmod(0o755)
         rows=inventory(q)
         raw=stage.desktop.release_inventory_bytes(rows)
         (self.workspace/'release-inventory.json').write_bytes(raw)

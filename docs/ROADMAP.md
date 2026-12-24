@@ -1,26 +1,20 @@
-# zeroOS v0.1 · Build 223 plans
+# After v0.1 · Proposed improvements
 
-These are development targets. [Build 222](../KNOWN_ISSUES.md) is the private test baseline. We plan to release build 223 as v0.1 when its installer and source are ready. Each proposed improvement needs an end-to-end test before we can call it fixed.
+The [build 224 test report](../KNOWN_ISSUES.md) guides the next round of work. These are priorities for testing, without a promised release date.
 
-## Before distributing an installer
+## Switching between Chat and Imagine
 
-Use the same privacy rules for the source and the installed payload. Keep internal papers and development caches out of both. Inspect the final disk image, check the third-party notices and test a fresh installation from the exact file offered for download. See [installer status](INSTALL.md#the-installer).
+Make it clear when an idle image model is occupying memory. Test switching on a 24 GB Mac and concurrent use on larger Macs, with a clear recovery option when a model cannot load.
 
 ## Bring your own image model
 
-Pick a local file or folder. Imagine should show which engine can open it, which components it needs, what resolutions it supports and what will fit in available memory. A community fine-tune should work without waiting for its name to appear in a zeroOS release.
+The [current loader](MODELS.md#imagine-in-build-224) recognizes five specific packages, plus compatible local fine-tunes of the two original 4-bit layouts. Test offline rendering, switching, reopening and invalidation after a file changes. Check different memory capacities and resolutions.
 
-- Keep the verified mflux packages available. Identify compatible variants by their actual tensor layout, precision, text encoder, tokenizer and decoder. Remember the exact files approved locally and detect subsequent changes.
-- Evaluate [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) alongside [mflux](https://github.com/mflux-community/mflux), starting with Stable Diffusion 1.5 and SDXL. Test Safetensors and GGUF separately. Start with data-only formats. Keep model downloads and executable model code out of the import path. Give a specific reason when an engine, component or format is missing.
-- Check available memory at the requested resolution, including other loaded models. Offer a smaller compatible size where possible. Avoid a fixed ceiling based on the development Mac.
-- Test a previously unseen community model offline, render an image, restart, render again and check that changing a required file invalidates the prior approval. Test incomplete, incompatible and over-budget inputs as well.
-- Work toward per-model size choices and edits that save a new image while preserving the original. Keep future clients able to discover the server’s available options.
-
-We compiled a second engine with Metal support. In a controlled disk-image comparison the engine added about 23 MB compressed. That is an estimate for one component. The size of the final v0.1 installer remains unmeasured. Compilation alone does not demonstrate image generation. Larger Klein packages, additional engines and image editing are still experimental. Users supply their own image weights. The target installer size is under 2 GB before user-supplied models.
+Further engines, flexible checkpoint layouts and image editing remain future work. A server-side prototype explores how clients could request sizes and save an edit as a new image. No phone editing endpoint is enabled. We are targeting a Mac installer below 2 GB, with generative weights supplied separately.
 
 ## Other priorities
 
-The sidebar will show **Admin** alone when the Mac has confirmed administrator access. Sign-in and access warnings will still appear when needed.
+The new source shows **Admin** alone after a verified local sign-in. Check that other access states still explain any restriction.
 
 | Area | Change to test | Evidence needed |
 | --- | --- | --- |

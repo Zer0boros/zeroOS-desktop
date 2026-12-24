@@ -34,6 +34,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~
 
+## Supplemental npm notices
+
+The six packages below ship without a standalone license file in their npm archives. The links point to local copies for offline reading. The inventory at the end of this file records the original package contents.
+
+- [binary 0.3.0](docs/third-party/npm/binary-chainsaw-MIT.txt) and [chainsaw 0.1.0](docs/third-party/npm/binary-chainsaw-MIT.txt) both name James Halliday as author. The [binary release](https://registry.npmjs.org/binary/0.3.0) declares MIT and the [chainsaw release](https://registry.npmjs.org/chainsaw/0.1.0) declares MIT/X11. We include the [standard MIT terms](https://opensource.org/license/mit). [Debian’s chainsaw record](https://sources.debian.org/data/main/n/node-chainsaw/0.1.0-5/debian/copyright) identifies the Expat license and explains its attribution. Neither archive includes a copyright line.
+- [https 1.0.0](docs/third-party/npm/https-ISC.txt) consists only of [package metadata](https://registry.npmjs.org/https/1.0.0). It credits hardus van der berg and declares ISC. We supply the [standard ISC terms](https://opensource.org/license/isc). This entry concerns the npm package. Node.js has its own notice below.
+- [natural-compare 1.4.0](docs/third-party/npm/natural-compare-MIT.txt) carries the attribution “Copyright (c) 2012-2015 Lauri Rooden” in the [release README](https://github.com/litejs/natural-compare-lite/blob/eec83eee67cfac84d6db30cdd65363f155673770/README.md). We include the [author’s MIT text](https://lauri.rooden.ee/mit-license.txt) verbatim.
+- [react-remove-scroll-bar 2.3.8](docs/third-party/npm/react-remove-scroll-bar-2025-LICENSE) declares MIT and names Anton Korzunov. We include the [upstream MIT notice added after 2.3.8](https://github.com/theKashey/react-remove-scroll-bar/blob/7301c160fda44cb8cf2b9fdfde61efad35736196/LICENSE) verbatim. Its 2025 date belongs to that later notice.
+- [saxes 5.0.1](docs/third-party/npm/saxes-5.0.1-LICENSE) includes the complete [upstream license at the 5.0.1 tag](https://github.com/lddubeau/saxes/blob/6ef6a275b20f19cb67808daf0d8f64e06aaf5b0e/LICENSE) here, including the original credits and historical license text.
+
 ## jszip 3.10.2
 
 **zeroOS uses JSZip under the MIT option.** The selected notice from JSZip’s exact package distribution follows.
@@ -187,7 +197,7 @@ See the [Python runtime notices and per-crate licence index](docs/third-party/py
 
 ## multilingual-e5-small, revision 614241f622f53c4eeff9890bdc4f31cfecc418b3 (built-in Recall model)
 
-zeroOS ships the nine model files of `intfloat/multilingual-e5-small` at the revision above, unmodified, in `models/recall/multilingual-e5-small-614241f622f53c4eeff9890bdc4f31cfecc418b3/` of the release (weights, configuration, tokenizer and SentencePiece files; the pinned list with sizes and SHA-256 is `SEMANTIC_MODEL_FILES` in `server/semanticExecution.ts`). The model card's README is not shipped. The model card declares the MIT License (`license: mit`); the model repository has no separate license file and states no copyright line. Attribution, as given in the model card's citation: Liang Wang, Nan Yang, Xiaolong Huang, Linjun Yang, Rangan Majumder and Furu Wei, "Multilingual E5 Text Embeddings: A Technical Report", arXiv:2402.05672, 2024. zeroOS runs the model with its own MLX encoder (`server/semanticRecallEncoder.py`); no third-party code is copied. Gate: `docs/architecture-gates/2026-12-07-205-recall-e5.md`.
+zeroOS ships the nine model files of `intfloat/multilingual-e5-small` at the revision above, unmodified, in `models/recall/multilingual-e5-small-614241f622f53c4eeff9890bdc4f31cfecc418b3/` of the release (weights, configuration, tokenizer and SentencePiece files; the pinned list with sizes and SHA-256 is `SEMANTIC_MODEL_FILES` in `server/semanticExecution.ts`). The model card's README is not shipped. The model card declares the MIT License (`license: mit`); the model repository has no separate license file and states no copyright line. Attribution, as given in the model card's citation: Liang Wang, Nan Yang, Xiaolong Huang, Linjun Yang, Rangan Majumder and Furu Wei, "Multilingual E5 Text Embeddings: A Technical Report", arXiv:2402.05672, 2024. zeroOS runs the model with its own MLX encoder (`server/semanticRecallEncoder.py`); no third-party code is copied.
 
 MIT License
 

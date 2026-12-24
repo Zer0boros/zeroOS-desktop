@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useId,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
-import {MODEL_ROLES,type ModelEntryView,type ModelLibraryAction,type ModelLibraryView,type MediaRole,type ModelRole,type OmlxInstallationStatus} from '../../../../shared/contracts/modelLibrary';
+import {LOCAL_IMAGE,MODEL_ROLES,type ModelEntryView,type ModelLibraryAction,type ModelLibraryView,type MediaRole,type ModelRole,type OmlxInstallationStatus} from '../../../../shared/contracts/modelLibrary';
 import {MODEL_TESTER_STOP_UNCONFIRMED, type ModelTesterView} from '../../../../shared/contracts/modelTester';
 import {modelLibraryApi,ModelLibraryRequestError,type TesterAction} from '@/lib/zeroos/modelLibraryApi';
 import {Button} from '@/components/ui/button';
@@ -11,6 +11,7 @@ const confirmation={
   'choose-folder':'The folder could not be added.',
   'remove-folder':'The folder could not be removed.',
   approve:'The model could not be approved.',
+  'approve-local-image':'Check that only the transformer weights differ from the original 4-bit package.',
   remove:'Model removal could not be confirmed.',
   assign:'The assignment could not be saved.',
   'auto-pick':'The automatic choice setting could not be saved.',
@@ -26,6 +27,7 @@ export function modelAvailabilityText(model:ModelEntryView){
   if(model.availability==='unsupported')return 'Unsupported format';
   if(model.fit==='too-large')return 'Too big for this computer';
   if(model.fit==='unknown')return 'Memory fit unknown';
+  if(model.verifyOnLoad)return 'Files will be verified before use';
   return 'Fits in memory';
 }
 
@@ -48,7 +50,10 @@ function ModelDetails({model}:{model:ModelEntryView}){
     <p className="mt-1 text-xs text-muted">{modelAvailabilityText(model)}</p>
     {model.availability==='available' && <p className="mt-1 text-xs text-muted">{
       model.mediaRole==='vision' ? 'Verified Vision profile for picture attachments'
-        : model.mediaRole==='image' ? 'Verified Imagine profile for image generation'
+        : model.mediaRole==='image' ? model.localTransformerOffer
+          ? 'Choose Approve for the original model. For a fine-tune, only the weights in the two transformer files can differ.'
+          : model.architecture === LOCAL_IMAGE ? 'Local Imagine fine-tune · experimental. If you change the weights, remove approval and approve the fine-tune again.'
+          : model.approved ? 'Approved Imagine model' : 'Imagine candidate · files checked on approval'
         : 'No verified Vision profile or Imagine profile for these files.'
     }</p>}
   </>;
@@ -112,6 +117,8 @@ function ModelLibrarySources({view,busy,onAction}:SettingsProps){
           <div className="min-w-0"><ModelDetails model={model}/>
             {model.availability==='changed'&&<p className="mt-1 text-xs text-muted">{model.reapprovalAvailable
               ? reapprovalHint(model)
+              : model.architecture === LOCAL_IMAGE
+              ? 'To use changed weights, remove approval and choose Approve fine-tune again.'
               : unavailableLocal.has(model.folderId) ? `See ${unavailableLocal.get(model.folderId)} in Model folders.`
               : 'Check the model folder, then choose Refresh models.'}</p>}
           </div>
@@ -130,6 +137,9 @@ function ModelLibrarySources({view,busy,onAction}:SettingsProps){
           <div className="min-w-0"><ModelDetails model={model}/></div>
           {model.availability==='available'&&<Button type="button" variant="outline" size="sm" aria-label={`Approve ${model.name}`} disabled={busy}
             onClick={()=>onAction({action:'approve',modelId:model.id})}>Approve</Button>}
+          {model.availability==='available' && model.localTransformerOffer &&
+            <Button type="button" variant="outline" size="sm" aria-label={`Approve fine-tune for ${model.name}`} disabled={busy}
+              onClick={()=>onAction({action:'approve-local-image',modelId:model.id,offer:model.localTransformerOffer!})}>Approve fine-tune</Button>}
         </li>)}
       </ul>:<p className="text-sm text-muted">{approved.length?'All discovered models are approved.':'Choose a model folder to get started.'}</p>}
     </Section>
@@ -170,7 +180,7 @@ function ModelDefaultSettings({view,busy,onAction}:SettingsProps){
         </select>
         {hint && <span className="block text-xs text-muted">{hint}</span>}
         {media && view.mediaSetupAvailable && <span className="block text-xs text-muted">
-          {role==='vision' ? 'Supported weights include Qwen3-VL-2B 4-bit MLX.' : 'Supported weights include FLUX.2 Klein 4B and Z-Image Turbo in the verified 4-bit formats.'}
+          {role==='vision' ? 'Supported weights include Qwen3-VL-2B 4-bit MLX.' : 'Imagine supports FLUX.2 Klein 4B and Z-Image Turbo (4-bit). Experimental options include Klein 4B (8-bit) and 9B (4-bit or 8-bit). The 9B model has separate non-commercial terms. Local 4-bit fine-tunes of Klein 4B and Z-Image Turbo are experimental.'}
         </span>}
       </label>;})}
     </div>

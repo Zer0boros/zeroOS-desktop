@@ -64,6 +64,10 @@
   },
   {
     "id": "flux2-klein-4b-4bit-mlx",
+    "localHeaders": [
+      {"bytes": 45260, "sha256": "a61c02c33732bacaa416299336b6704a16d0ca4cc14c61532cb7e9ce5dea6f05"},
+      {"bytes": 1353, "sha256": "a582b0da823b8a8295fd76391c43e0409763954e1f5911ed9d9326abf1b849be"}
+    ],
     "role": "image",
     "repository": "mlx-community/flux2-klein-4b-4bit",
     "revision": "860e87183ceb29e39627c0612ebd66d8ea66e68c",
@@ -127,6 +131,10 @@
   },
   {
     "id": "z-image-turbo-4bit-mflux",
+    "localHeaders": [
+      {"bytes": 72461, "sha256": "f4176d68efa849732b11bf637ce48a1ac52b178bf713e146dc9438e8655558b4"},
+      {"bytes": 43260, "sha256": "3763454546e7d2ae87fef1eadc12b4b75d4515b9ec3d236cc5d5a4fb52d2e05b"}
+    ],
     "role": "image",
     "repository": "filipstrand/Z-Image-Turbo-mflux-4bit",
     "revision": "b3a8f31115a11f2f9e2fa0bfbc8d78dcc3e6568b",
@@ -207,5 +215,236 @@
         "sha256": "eb1eb483645f78002af507c36f28576a068ef1a9ec9edb3bcce3c4c53e778b3c"
       }
     ]
+  },
+  {
+    "id": "flux2-klein-4b-8bit-mlx",
+    "role": "image",
+    "repository": "mlx-community/flux2-klein-4b-8bit",
+    "revision": "9beac1a3ad296d9e5e3f8845674e6577fa8654ec",
+    "files": [
+      {
+        "file": "text_encoder/0.safetensors",
+        "bytes": 2145931342,
+        "sha256": "7ade633770cf559682796c8c121e23bacde8f2c7829a443e7cffe6b74c608945"
+      },
+      {
+        "file": "text_encoder/1.safetensors",
+        "bytes": 2128222177,
+        "sha256": "2ea6adf4f44137d63dd5153e4dbac1be61536cbe209d34036f982e6bee077640"
+      },
+      {
+        "file": "text_encoder/model.safetensors.index.json",
+        "bytes": 51369,
+        "sha256": "7bcbbb3af5bee3a91a53437b6bb310610240c1081a53495aee7a56eb7ee1f746"
+      },
+      {
+        "file": "tokenizer/chat_template.jinja",
+        "bytes": 4168,
+        "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+      },
+      {
+        "file": "tokenizer/tokenizer.json",
+        "bytes": 11422650,
+        "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+      },
+      {
+        "file": "tokenizer/tokenizer_config.json",
+        "bytes": 703,
+        "sha256": "12d954e6dd43cefa344345292406442871ea7f3237065d2f068f6a0402f92bf6"
+      },
+      {
+        "file": "transformer/0.safetensors",
+        "bytes": 2142058135,
+        "sha256": "6993922ef397f120ce3a92da9674634ff72e0191968e9cae4801446644083c27"
+      },
+      {
+        "file": "transformer/1.safetensors",
+        "bytes": 1975761735,
+        "sha256": "67bafc58092d7388230a4132bf09b978712b3d12db7ea34ffdc90c0951227c35"
+      },
+      {
+        "file": "transformer/model.safetensors.index.json",
+        "bytes": 26945,
+        "sha256": "ceef4ba56251fbdc0c1d1dd18c84e20d61364faf6df137fc3fe8855da29a787e"
+      },
+      {
+        "file": "vae/0.safetensors",
+        "bytes": 166156527,
+        "sha256": "20beef4ab71c0ff1963a44f6af5d9318d7d7eefef67c415f734764cfc2f0d6f6"
+      },
+      {
+        "file": "vae/model.safetensors.index.json",
+        "bytes": 17584,
+        "sha256": "0ee52467813c9e31e649d40b952405a4f283713cf9c9fbe0b8125ec23182769d"
+      }
+    ],
+    "previewKlein": {
+      "parametersB": 4,
+      "bits": 8
+    }
+  },
+  {
+    "id": "flux2-klein-9b-4bit-mlx",
+    "role": "image",
+    "repository": "mlx-community/flux2-klein-9b-4bit",
+    "revision": "f0c62655b9da432932ba24d4bfce8a96800cf0bd",
+    "files": [
+      {
+        "file": "text_encoder/0.safetensors",
+        "bytes": 2138739359,
+        "sha256": "2050f247d1168d697f2a21f14cd326ba00edcd98aa6a20e5de696c0b0034aa88"
+      },
+      {
+        "file": "text_encoder/1.safetensors",
+        "bytes": 2119029370,
+        "sha256": "4f800449ddcfd11ee8d436664e7ae17aef5935860192cd6ba005bdd9f05aa478"
+      },
+      {
+        "file": "text_encoder/model.safetensors.index.json",
+        "bytes": 51369,
+        "sha256": "9ce0e8a88567394aa73be3ebd10dd90cdb77d43c26d2f01fc9a0f5847a9a534b"
+      },
+      {
+        "file": "tokenizer/chat_template.jinja",
+        "bytes": 4168,
+        "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+      },
+      {
+        "file": "tokenizer/tokenizer.json",
+        "bytes": 11422650,
+        "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+      },
+      {
+        "file": "tokenizer/tokenizer_config.json",
+        "bytes": 703,
+        "sha256": "12d954e6dd43cefa344345292406442871ea7f3237065d2f068f6a0402f92bf6"
+      },
+      {
+        "file": "transformer/0.safetensors",
+        "bytes": 2143173629,
+        "sha256": "9907eded27da95dacc904879e438e0fed75e897dfce758714ff1efd9a2446eb3"
+      },
+      {
+        "file": "transformer/1.safetensors",
+        "bytes": 2085643481,
+        "sha256": "f00716ba6eb8d1f8a285ad4020e3be44f837ffae27052b2b47a3e0526895e196"
+      },
+      {
+        "file": "transformer/2.safetensors",
+        "bytes": 877964238,
+        "sha256": "46f4d6eced84fba5841cfae7d1b68e0731d3ce58d0665076da5c924b0ec8eb2e"
+      },
+      {
+        "file": "transformer/model.safetensors.index.json",
+        "bytes": 37361,
+        "sha256": "98a1e8a523713539173e634b1c00038b419c5fa97edf2e6c4e876107ae9a550c"
+      },
+      {
+        "file": "vae/0.safetensors",
+        "bytes": 165107943,
+        "sha256": "efd1802b013d6b17f30946574b1d23c89b8c8e8181876220c00089efac6a0a2c"
+      },
+      {
+        "file": "vae/model.safetensors.index.json",
+        "bytes": 17584,
+        "sha256": "99aab8da8867a7c654e91e3e882179c5d38b9edd993e5d3059c45045c079b3ee"
+      }
+    ],
+    "previewKlein": {
+      "parametersB": 9,
+      "bits": 4
+    }
+  },
+  {
+    "id": "flux2-klein-9b-8bit-mlx",
+    "role": "image",
+    "repository": "mlx-community/flux2-klein-9b-8bit",
+    "revision": "07c85fd971952e5959a9314f4f2da446ff1b59b2",
+    "files": [
+      {
+        "file": "text_encoder/0.safetensors",
+        "bytes": 2140922116,
+        "sha256": "0d173ece1d01b6a7ea439d7f55cff44e1acf35c9563f0cd6f23397797293a590"
+      },
+      {
+        "file": "text_encoder/1.safetensors",
+        "bytes": 2103639732,
+        "sha256": "110702a4ad27a365ec5d56a90a9b73f1c34331da9e612a1e9fb35b8692fecc4d"
+      },
+      {
+        "file": "text_encoder/2.safetensors",
+        "bytes": 2103639841,
+        "sha256": "b8b4ec4fc1777b2c0b3b2230f451ba6b55476e92504cda3bdfb0bb8c0645c6ea"
+      },
+      {
+        "file": "text_encoder/3.safetensors",
+        "bytes": 1693615963,
+        "sha256": "9b61f166e9242e203f694e40c88b5671364680ad5c1514a88d4d0deddaff7729"
+      },
+      {
+        "file": "text_encoder/model.safetensors.index.json",
+        "bytes": 51369,
+        "sha256": "14ab65eae0f7e3c0c8a53d38e1f98d16c13a2be920da764d9ee3eb519f86a657"
+      },
+      {
+        "file": "tokenizer/chat_template.jinja",
+        "bytes": 4168,
+        "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+      },
+      {
+        "file": "tokenizer/tokenizer.json",
+        "bytes": 11422650,
+        "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+      },
+      {
+        "file": "tokenizer/tokenizer_config.json",
+        "bytes": 703,
+        "sha256": "12d954e6dd43cefa344345292406442871ea7f3237065d2f068f6a0402f92bf6"
+      },
+      {
+        "file": "transformer/0.safetensors",
+        "bytes": 2140791100,
+        "sha256": "519e7103898ab95c82ebf6267cec63c9ff3041a77a2e1c7e81fb0e2c36db9b08"
+      },
+      {
+        "file": "transformer/1.safetensors",
+        "bytes": 2139119991,
+        "sha256": "2b5bbe0ae834802be3c0c0d89698baa737f2c0535475f1b68b2ae7d0cc0ce0d6"
+      },
+      {
+        "file": "transformer/2.safetensors",
+        "bytes": 2085631376,
+        "sha256": "a44ac93e4aa6b2f6234d58796f0422120467b7aea90e5357006e05d310c9243d"
+      },
+      {
+        "file": "transformer/3.safetensors",
+        "bytes": 2085631446,
+        "sha256": "cdb8231a161bc01b85ea1237927ba9d2b297285c4b26e1fd8e417a5cad4a03c4"
+      },
+      {
+        "file": "transformer/4.safetensors",
+        "bytes": 1194893332,
+        "sha256": "a062416bd0ff853e1ed7941604b75b2853a5ee3a3288dc673e995746eab555ca"
+      },
+      {
+        "file": "transformer/model.safetensors.index.json",
+        "bytes": 37361,
+        "sha256": "d3485ba8aedd804b8226009ff7386c7828830b712de679cc3649ce84df2ed2bb"
+      },
+      {
+        "file": "vae/0.safetensors",
+        "bytes": 166156527,
+        "sha256": "20beef4ab71c0ff1963a44f6af5d9318d7d7eefef67c415f734764cfc2f0d6f6"
+      },
+      {
+        "file": "vae/model.safetensors.index.json",
+        "bytes": 17584,
+        "sha256": "0ee52467813c9e31e649d40b952405a4f283713cf9c9fbe0b8125ec23182769d"
+      }
+    ],
+    "previewKlein": {
+      "parametersB": 9,
+      "bits": 8
+    }
   }
 ]

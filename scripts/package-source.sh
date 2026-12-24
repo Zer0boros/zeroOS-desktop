@@ -160,6 +160,9 @@ from desktop_release import internal_paper
 
 # Also exclude the owner's roadmap and gate notebook from public sources.
 private = {"docs/product-blueprint.md", "docs/architecture-change-gate.md", "native/zer0/helper"}
+# Keep private fixture tests in the internal review archive only.
+private.update((Path(folder) / filename).as_posix().casefold() for folder, filename in (
+    ("scripts", "docs-out-of-build.test.py"), ("server", "appleHealth.test.ts")))
 binaries = {bytes.fromhex(magic) for magic in (
     "cffaedfe", "cefaedfe", "feedface", "feedfacf", "cafebabe",
     "bebafeca", "cafebabf", "bfbafeca", "7f454c46")}

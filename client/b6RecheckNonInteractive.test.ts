@@ -90,14 +90,14 @@ test('B6 Send is disabled (and Enter does nothing) while the recheck is pending,
 test('B6 an admin change is picked up by the recheck (admin rights are never cached)', async () => {
   await allowed();
   assert.equal(studio.studioAccess.get().admin, true);
-  assert.match(identityChipWhere(true, studio.studioAccess.get()), /administration available/i);
+  assert.equal(identityChipWhere(true, studio.studioAccess.get()), '');
   studio.pauseStudioContent();
-  assert.doesNotMatch(identityChipWhere(true, studio.studioAccess.get()), /administration available/i, 'admin is not claimed while checking');
+  assert.match(identityChipWhere(true, studio.studioAccess.get()), /checking administration/i);
   admin = false;
   await studio.revalidateStudioAccess();
   assert.equal(studio.studioAccess.get().phase, 'allowed');
   assert.equal(studio.studioAccess.get().admin, false, 'the fresh answer removes admin');
-  assert.doesNotMatch(identityChipWhere(true, studio.studioAccess.get()), /administration available/i);
+  assert.match(identityChipWhere(true, studio.studioAccess.get()), /administration not available/i);
 });
 
 test('B6 a signed-out answer to the recheck is not allowed (blocks at once)', async () => {

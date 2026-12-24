@@ -56,7 +56,7 @@ export function SidebarFooter({ children }: {
 export function IdentityChip({ name, where }: {
     name: string;
     where: string;
-}) { return <div className="min-w-0"><div data-identity-chip className="zero-identity zero-rail flex min-h-11 w-full items-center gap-2.5 rounded-md px-2.5 text-left"><span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-panel text-[11px] font-semibold" aria-hidden="true">{name.slice(0, 1).toUpperCase()}</span><span className="min-w-0 flex-1"><span className="block truncate text-[11px] font-medium">{name}</span><span className="block truncate text-[10px] text-subtle">{where}</span></span></div></div>; }
+}) { return <div className="min-w-0"><div data-identity-chip className="zero-identity zero-rail flex min-h-11 w-full items-center gap-2.5 rounded-md px-2.5 text-left"><span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-panel text-[11px] font-semibold" aria-hidden="true">{name.slice(0, 1).toUpperCase()}</span><span className="min-w-0 flex-1"><span className="block truncate text-[11px] font-medium">{name}</span>{where && <span className="block truncate text-[10px] text-subtle">{where}</span>}</span></div></div>; }
 export function ChatRowFrame({ active, children, ...props }: ComponentProps<'div'> & {
     active: boolean;
 }) { return <div {...props} data-lens-priority={active || undefined} className={cn('zero-nav-row group flex min-h-10 w-full min-w-0 items-center overflow-hidden rounded-md px-2.5 transition-colors duration-200', active ? 'zero-selected bg-elevated text-fg shadow-[var(--shadow-border)]' : 'text-muted')}>{children}</div>; }

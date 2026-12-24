@@ -3,11 +3,13 @@ import {constants, type BigIntStats} from 'node:fs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import {LOCAL_IMAGE} from '../shared/contracts/modelLibrary.js';
+import {previewImageMemoryBytes, supportsLocalTransformer} from './imageSizes.js';
 import {confirmedCommand} from './confirmedCommand.js';
 import mediaProfiles from '../shared/media-model-profiles.json' with {type:'json'};
 import type {MediaProfile, ModelEntryView} from '../shared/contracts/modelLibrary.js';
 
-export type ModelDetails = Omit<ModelEntryView, 'id' | 'folderId' | 'availability' | 'fit' | 'approved' | 'mediaRole' | 'reapprovalAvailable' | 'approvalVolumeChanged'>;
+export type ModelDetails = Omit<ModelEntryView, 'id' | 'folderId' | 'availability' | 'fit' | 'approved' | 'mediaRole' | 'reapprovalAvailable' | 'approvalVolumeChanged' | 'localTransformerOffer' | 'verifyOnLoad'>;
 export type ModelVolume = Readonly<{uuid: string; mount: string}>;
 export type ModelFolderIdentity = Readonly<{
   inode: string; birth: string; device: string | null; volume: {uuid: string; relative: string} | null;
@@ -22,6 +24,8 @@ export type ModelArtifact = Readonly<{
   /** Stable between scans of the same complete text model inventory. */
   inventoryFingerprint?: string;
   mediaProfile?: MediaProfile;
+  localTransformer?: readonly string[];
+  localTransformerAvailable?: boolean;
 }>;
 export type DiscoveredModel = {relative: string; details: ModelDetails; artifact?: ModelArtifact};
 
@@ -323,9 +327,16 @@ export async function inspectModelArtifact(directory: string, folder: string, co
     modelFingerprint: runtime.digest('hex'), approvalFingerprint: durable.digest('hex')};
 }
 
+const localFingerprint = (profile: string, base: string, hashes: readonly string[]) =>
+  createHash('sha256').update(['zeroos-local-transformer-v1', profile, base, ...hashes].join('\0')).digest('hex');
+
 /** Identify release-qualified media weights in an owner-selected folder. Browsing
  * reads sizes and small metadata only. Approval streams the exact chosen files once. */
-export async function inspectMediaArtifact(directory: string, folder: string, full = false): Promise<ModelArtifact | null> {
+export function inspectMediaArtifact(directory: string, folder: string, full = false) {
+  return inspectMediaFiles(directory, folder, full, false);
+}
+
+async function inspectMediaFiles(directory: string, folder: string, full: boolean, local: boolean): Promise<ModelArtifact | null> {
   const root = await canonicalModelDirectory(directory);
   if (!contained(folder, directory) || root.dev !== (await canonicalModelDirectory(folder)).dev) throw invalidFiles();
   const repo = path.dirname(path.dirname(directory));
@@ -334,8 +345,17 @@ export async function inspectMediaArtifact(directory: string, folder: string, fu
   const blobs = snapshot && contained(folder, path.join(repo, 'blobs')) ? path.join(repo, 'blobs') : null;
   const names = await boundedNames(directory, MAX_INVENTORY);
   const documents = new Set(['.gitattributes','LICENSE','LICENSE.txt','README.md']);
+  // The published Klein snapshots can include a Finder file. It never enters the loader view.
+  if (names.includes('.DS_Store')) {
+    await collectFile(directory, '.DS_Store', blobs);
+    documents.add('.DS_Store');
+  }
   const children = names.filter(name => !documents.has(name));
+  if (local && (!full || snapshot || path.basename(path.dirname(directory)) === 'snapshots')) return null;
   for (const profile of mediaProfiles) {
+    if (local && (!supportsLocalTransformer(profile.id) || profile.localHeaders?.length !== 2)) continue;
+    const hashes: string[] = [];
+    let different = false;
     const expected = new Set(profile.files.map(row => row.file.split('/')[0]));
     if (expected.size !== children.length || children.some(name => !expected.has(name))) continue;
     const runtime = createHash('sha256'), durable = createHash('sha256');
@@ -362,7 +382,18 @@ export async function inspectMediaArtifact(directory: string, folder: string, fu
       if (file.selected.size !== BigInt(row.bytes) || file.source.dev !== root.dev || file.selected.dev !== root.dev) {
         matches=false; break;
       }
+      if (local && file.link) return null;
       const weight = name.endsWith('.safetensors');
+      // Only tensor data can differ. Exact header bytes pin every tensor, offset,
+      // dtype and mflux flag. The index and every companion stay catalog-pinned.
+      const transformer = local && weight && row.file.startsWith('transformer/');
+      if (transformer) {
+        const pin = profile.localHeaders?.[hashes.length];
+        if (!pin || row.file !== 'transformer/'+hashes.length+'.safetensors') return null;
+        const head = await boundedRead(file, SHARD_HEADER_BYTES, 8 + pin.bytes);
+        if (head.readBigUInt64LE() !== BigInt(pin.bytes)
+          || createHash('sha256').update(head.subarray(8)).digest('hex') !== pin.sha256) return null;
+      }
       if (weight) weights += row.bytes;
       // Hash one small identifying config/index while browsing. Other metadata and
       // all weights are checked at explicit approval and in the loader.
@@ -373,7 +404,11 @@ export async function inspectMediaArtifact(directory: string, folder: string, fu
           const hash = createHash('sha256');
           for await (const chunk of handle.createReadStream({autoClose:false})) hash.update(chunk);
           if (!sameStat(file.selected,await handle.stat({bigint:true}))) throw invalidFiles();
-          if (hash.digest('hex')!==row.sha256) {matches=false;break;}
+          const digest = hash.digest('hex');
+          if (transformer) {
+            hashes.push(digest);
+            different ||= digest !== row.sha256;
+          } else if (digest!==row.sha256) {matches=false;break;}
         } finally {await handle.close();}
       }
       files.push(file);
@@ -392,12 +427,45 @@ export async function inspectMediaArtifact(directory: string, folder: string, fu
     }
     const vision = profile.role==='vision';
     const details = unknownDetails(safeModelName(profile.repository.split('/')[1]),vision?'Qwen3VLForConditionalGeneration':'Image generation pipeline',weights);
-    details.quantizationBits=4;
-    details.memoryBytes=Math.ceil(weights*1.15+2*GIB);
+    details.quantizationBits=profile.previewKlein?.bits ?? 4;
+    details.memoryBytes=previewImageMemoryBytes(profile.id, local) ?? Math.ceil(weights*1.15+2*GIB);
+    const modelFingerprint = runtime.digest('hex'), approvalFingerprint = durable.digest('hex');
+    const localTransformerAvailable = supportsLocalTransformer(profile.id) && profile.localHeaders?.length === 2 && !snapshot
+      && path.basename(path.dirname(directory)) !== 'snapshots' && files.every(f => !f.link);
+    if (local && (!localTransformerAvailable || hashes.length !== 2 || !different)) return null;
     return {details, modelPath:directory, modelSnapshot:snapshot?path.basename(directory):null,
-      modelFingerprint:runtime.digest('hex'),approvalFingerprint:durable.digest('hex'),mediaProfile:profile.id as MediaProfile};
+      ...(localTransformerAvailable ? {localTransformerAvailable:true} : {}),
+      modelFingerprint,approvalFingerprint,mediaProfile:profile.id as MediaProfile,
+      ...(local ? {localTransformer:Object.freeze(hashes)} : {})};
   }
   return null;
+}
+
+/** Never store a metadata-only alias for a local grant. The private worker
+ * independently measures the same stat fingerprint and both projected shards. */
+export function createLocalTransformerVerifier() {
+  const memo = new Map<string, ModelArtifact>();
+  const lookup = (offer: ModelArtifact) => {
+    const cached = memo.get(offer.modelFingerprint);
+    return cached?.modelPath === offer.modelPath ? cached : undefined;
+  };
+  const prove = async (offer: ModelArtifact, folder: string, fresh = false) => {
+    if (!offer.localTransformerAvailable || offer.localTransformer) throw invalidFiles();
+    const key = offer.modelFingerprint;
+    const cached = lookup(offer);
+    if (!fresh && cached) return cached;
+    const proof = await inspectMediaFiles(offer.modelPath, folder, true, true);
+    if (!proof?.localTransformer || !proof.mediaProfile || proof.mediaProfile !== offer.mediaProfile || key !== proof.modelFingerprint
+        || offer.approvalFingerprint !== proof.approvalFingerprint) throw invalidFiles();
+    const pinned: ModelArtifact = {...proof,
+      details:{...proof.details, name:safeModelName(path.basename(proof.modelPath)), architecture:LOCAL_IMAGE},
+      modelFingerprint:localFingerprint(proof.mediaProfile,key,proof.localTransformer),
+      approvalFingerprint:localFingerprint(proof.mediaProfile,proof.approvalFingerprint,proof.localTransformer)};
+    if (memo.size >= 512 && !memo.has(key)) memo.delete(memo.keys().next().value!);
+    memo.set(key,pinned);
+    return pinned;
+  };
+  return {prove, lookup};
 }
 
 function unknownDetails(name: string, architecture: string | null, sizeBytes: number): ModelDetails {

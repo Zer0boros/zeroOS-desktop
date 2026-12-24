@@ -1,6 +1,38 @@
-# Private build 222 · What worked and what did not
+# Known issues and tests
 
-We tested desktop build **222** (macOS build number **69222**) on 22 December 2026. These results apply only to the private test build. Build 223 will need its own test report before release as v0.1. We did not reach our target for a stable desktop release.
+## Build 224 · v0.1 preview
+
+We tested build 224 on an Apple M5 MacBook Pro with 24 GB of unified memory and macOS 27.3.1.
+
+| Desktop checks | Passed | Failed | Partial | Mixed | Blocked | Untested |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 78 | 54 | 3 | 11 | 4 | 1 | 5 |
+
+### What to watch for
+
+- **Recall.** A new chat missed one of two facts after other messages intervened. Rephrasing the question helped find the conversation but did not reliably recover both facts. Open the cited conversation to verify the answer.
+- **Word to PDF.** Asking by filename can return instructions without creating a PDF. Immediately after generating the Word file, try “Convert the Word document to PDF.” Check that a PDF attachment appears and opens.
+- **Coding without a folder.** Qwen2-VL 2B twice described a JavaScript question instead of answering it. Three other model choices answered correctly. Try another compatible Coding model.
+- **Memory pressure.** A first Word request after image generation failed, although a cold run worked. When Vision and Imagine were both loaded, Chat refused twice. Unloading the idle image model allowed Chat to respond on the test Mac.
+- **PowerPoint.** Chart values were read correctly, but the answer confused the subtitle with the title. The reader retained both text boxes. Check labels against the slide.
+
+### Remaining verification
+
+The mixed results cover model selection, Word generation, heading edits and starting Chat with other models loaded. Both heading-edit engines worked on retest. A removable drive was unavailable. Five installer checks still need direct observation on a clean test Mac. Automated installer tests do not replace those checks.
+
+Normal startup and reconnect worked. We have not repeated a macOS upgrade with build 224 installed. Only fresh installation is supported. Keep your existing workspace until a compatible updater is available. 
+
+### Phone and memory
+
+An iPhone Chat retry succeeded after unloading the idle Imagine model on the Mac. A 9B Chat model and Z-Image can exceed the available memory on a 24 GB Mac when switching tasks. This test did not establish reliable concurrent use, a second invitation or reconnect. A customized Tailscale policy can prevent setup. Use a dedicated empty network and preserve existing shared rules. The native iPhone app is outside this release.
+
+### Automated checks
+
+Across 575 test files, the combined phase reruns recorded 6,353 passes, 10 failures, 26 skips and one pending case. Seven failures passed individual retests. Three still require a missing historical receipt. These results combine multiple runs and are separate from the installed checks above. See [public source checks](docs/BUILD.md#checking-a-public-source-build).
+
+## Earlier installed baseline · Build 222
+
+We tested desktop build **222** (macOS build number **69222**) on 22 December 2026. These results apply only to the private test build. We did not reach our target for a stable desktop release.
 
 | Installed desktop checks | Passed | Failed | Partial | Blocked | Untested |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -60,7 +92,7 @@ The signed test installer passed Apple’s checks. A later review found internal
 - **8 · Installer recovery.** Testing destination, space and integrity failures needs a disposable installation target to protect the active workspace.
 - **25 · Removable storage.** Unplugging and reconnecting a model drive requires a physical external drive.
 
-## Source testing
+## Build 222 source testing
 
 The complete engineering run across 574 test files recorded **6,365 passes, 3 failures, 5 skips and 1 pending**. All three failures require the same unavailable historical receipt. They remain visible. Rerunning current tests cannot recover that original evidence. The pending case belongs to phone testing.
 

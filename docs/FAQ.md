@@ -2,6 +2,8 @@
 
 This page explains every message the zeroOS installer can show when something is wrong, and the one message zeroOS shows when it cannot start. Each entry gives the words as you see them, what they mean, an example of why it happens, and what to do.
 
+**v0.1 preview** · See the [signed installer and checksum](INSTALL.md#the-installer). This preview supports fresh installations only. Keep your current apps and workspace.
+
 ## Can this installer update this computer?
 
 Check the release notes for your installer. If zeroOS is already installed, open the installer and choose **Check**. An installer that supports updating your installed build offers **Update** when its checks pass. An installer released for fresh installation can offer **Install** on an eligible computer. If it says it cannot update your build, keep your existing installation and workspace.
@@ -19,7 +21,7 @@ Check the release notes for your installer. If zeroOS is already installed, open
 ### "This installer could not be verified. Download the installer again."
 - **What it means:** the installer checked its own files and they are not exactly what was published.
 - **Why:** for example, the download stopped part-way, or the disk image was changed after it was published.
-- **What to do:** delete this copy. Download the installer again from the zeroOS GitHub page and open the new copy. Nothing on this computer was changed.
+- **What to do:** close the installer. Use a fresh copy from the official GitHub release when one is available. Nothing on this computer was changed.
 
 ### "zeroOS cannot run on this computer. Use a computer with Apple silicon and macOS 26.2 or later."
 - **What it means:** this computer has an Intel processor, or its macOS is too old.
@@ -36,7 +38,7 @@ Check the release notes for your installer. If zeroOS is already installed, open
 
 ### "Installer verification failed. See the zeroOS FAQ on GitHub."
 - **What it means:** the installer could not verify its signature or package before starting the installation.
-- **What to do:** eject the disk image, open it again from Finder and retry. If verification keeps failing, get a fresh copy from the zeroOS GitHub page.
+- **What to do:** eject the disk image, open it again from Finder and retry. If verification keeps failing, stop. Wait for a verified replacement on the official GitHub release page.
 
 ### "The installer could not check this computer. Click Check to try again."
 ### "The installer could not check the zeroOS on this computer. Click Check to try again."
@@ -128,7 +130,7 @@ Click **Update** and keep the installer open until it finishes. If you see a dif
 
 ### "This installer does not match the zeroOS on this computer. Download the latest installer."
 - **Why:** for example, the zeroOS on this computer is a build this installer does not know.
-- **What to do:** download the latest installer from the zeroOS GitHub page and click **Check** in it.
+- **What to do:** keep your current installation. When a release supports your installed build, open its installer and click **Check**.
 
 ### "A newer zeroOS is already installed. You can close this installer."
 - **Why:** this installer is older than the zeroOS on this computer.

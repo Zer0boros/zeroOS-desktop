@@ -30,6 +30,55 @@ class VerificationTests(unittest.TestCase):
   for n in ['api.log','ui.log','attempt.json']:(a/n).write_text('opaque');(a/n).chmod(0o600)
   for n in ['api-tail','ui-tail']:(a/n).mkdir(mode=0o700)
   (a/'api-tail/00000000000000000123.raw').write_text('opaque');(a/'api-tail/00000000000000000123.raw').chmod(0o600)
+ def fresh_product(self):
+  package=self.parent.resolve()
+  (package/'releases').mkdir()
+  self.root=self.root.rename(package/'releases'/self.profile['releaseID'])
+  self.frontend['helper']=self.root/'assets/helper'
+  self.proof=package/'release-inventory.json'
+  leaf='server/mlx_worker.py'
+  hashes={leaf:release.sha(self.root/leaf)}
+  (self.root/'product-source-inventory.json').write_text(json.dumps(hashes))
+  self.profile['productInventorySha256']=release.source_inventory_digest(hashes)
+  self.seal()
+  fd=os.open(package,os.O_RDONLY|os.O_DIRECTORY)
+  self.addCleanup(os.close,fd)
+  return fd,self.root/leaf
+ def test_read_only_fresh_profile_reuses_only_the_measured_file_digest(self):
+  fd,leaf=self.fresh_product()
+  original=Path.open
+  observed=[]
+  def counted(path,*args,**kwargs):
+   if path==leaf:observed.append(path)
+   return original(path,*args,**kwargs)
+  with mock.patch.object(Path,'open',counted),mock.patch.object(os,'fstatvfs',return_value=mock.Mock(f_flag=os.ST_RDONLY)):
+   release.verify_release(self.root,self.proof,profile=self.profile,_fresh_package_fd=fd)
+   self.assertEqual(observed,[leaf])
+   observed.clear()
+   release.verify_release(self.root,self.proof,profile=self.profile)
+   self.assertEqual(observed,[leaf,leaf])
+ def test_read_only_fresh_profile_refuses_changed_bytes_even_with_new_inventory(self):
+  fd,leaf=self.fresh_product()
+  leaf.write_bytes(b'wrong bytes')
+  with mock.patch.object(os,'fstatvfs',return_value=mock.Mock(f_flag=os.ST_RDONLY)):
+   with self.assertRaisesRegex(ValueError,'inventory mismatch'):
+    release.verify_release(self.root,self.proof,profile=self.profile,_fresh_package_fd=fd)
+   self.seal()
+   with self.assertRaisesRegex(ValueError,'Packaged product source changed'):
+    release.verify_release(self.root,self.proof,profile=self.profile,_fresh_package_fd=fd)
+   leaf.unlink()
+   leaf.symlink_to('../scripts/launcher.py')
+   self.seal()
+   with self.assertRaisesRegex(ValueError,'Packaged product source changed'):
+    release.verify_release(self.root,self.proof,profile=self.profile,_fresh_package_fd=fd)
+ def test_read_only_fresh_profile_refuses_wrong_folder_or_writable_mount(self):
+  fd,leaf=self.fresh_product()
+  other=os.open(self.root,os.O_RDONLY|os.O_DIRECTORY)
+  self.addCleanup(os.close,other)
+  for selected,flag in ((other,os.ST_RDONLY),(fd,0)):
+   with self.subTest(fd=selected),mock.patch.object(os,'fstatvfs',return_value=mock.Mock(f_flag=flag)),self.assertRaises(ValueError):
+    release.verify_release(self.root,self.proof,profile=self.profile,_fresh_package_fd=selected)
+
  def test_reply_package_binding_survives_actual_release_verification(self):
   import personal_preview as pp
   policy={'schema':1,'mode':'production-required','scope':'preview','account':'synthetic','uid':os.getuid(),'home':str(self.parent),'namespace':'zeroos-p2-preview-synthetic'}

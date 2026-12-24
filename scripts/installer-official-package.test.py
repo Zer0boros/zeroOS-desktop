@@ -159,8 +159,11 @@ class HeldPackageTests(unittest.TestCase):
         scope.enter_context(patch.object(helper,'observe_signature',return_value=helper.HelperSignature(b'fixture requirement',True,digest,cdhash)))
         scope.enter_context(patch.object(delivery,'self_cdhash',return_value=self.value['cutover']['issuerCDHash']))
         self.issuer_check = scope.enter_context(patch.object(delivery,'verify_public_issuer'))
-        def fixture_release(runtime, proof, *, profile, context):
-            if context != 'pristine' or desktop.release_inventory_bytes(inventory(runtime)) != proof.read_bytes():
+        def fixture_release(runtime, proof, *, profile, context, _fresh_package_fd=None):
+            if _fresh_package_fd is not None:
+                self.assertTrue(os.path.samestat(os.fstat(_fresh_package_fd), self.root.lstat()))
+            rows = desktop._pristine_inventory(runtime, _fresh_package_fd)
+            if context != 'pristine' or desktop.release_inventory_bytes(rows) != proof.read_bytes():
                 raise ValueError('Synthetic closure differs.')
         self.release_check = scope.enter_context(patch.object(package,'verify_release',side_effect=fixture_release))
         import installer_issuer_runtime as issuer
@@ -245,7 +248,11 @@ class HeldPackageTests(unittest.TestCase):
         rows.append(fixture['regular'](vendor))
         if variant == 'ai-tool':
             rows.append(fixture['regular']('lib/installer_release_command.py'))
-        descriptor = fixture['descriptor'](rows)
+        if variant == 'ai-venv':
+            rows.append(fixture['alias']('bin/python', 'python3.12'))
+            descriptor = fixture['descriptor'](rows, layout='venv', interpreter='bin/python')
+        else:
+            descriptor = fixture['descriptor'](rows)
         if variant == 'ai-missing':
             rows.pop()
         if variant == 'ai-extra':
@@ -255,6 +262,9 @@ class HeldPackageTests(unittest.TestCase):
             path = ai/row['path']
             if row['type'] == 'directory':
                 path.mkdir()
+            elif row['type'] == 'symlink':
+                path.symlink_to(row['target'])
+                os.lchmod(path, row['mode'])
             else:
                 path.write_bytes(b'changed' if variant == 'ai-byte' and row['path'] == vendor else b'fixture')
                 path.chmod(0o555 if variant == 'ai-mode' and row['path'] == vendor else row['mode'])

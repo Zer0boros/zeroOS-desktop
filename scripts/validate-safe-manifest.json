@@ -401,6 +401,7 @@
     "server/personalMemoryAccess.test.ts",
     "server/personalBioVaultAccess.test.ts",
     "server/personalImagineAccess.test.ts",
+    "server/personalImagineCapabilities.test.ts",
     "server/personalImageEngine.test.ts",
     "server/personalGrantLifetime.test.ts",
     "client/personalLibraryPresentation.test.ts",

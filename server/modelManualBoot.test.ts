@@ -267,3 +267,52 @@ for (const [name,uuid] of [['verified',UUID],['missing',null],['invalid','malfor
   await sample.unchanged();
  });
 }
+
+test('Klein preview packages work from local and Hub folders and reject substituted files', async t => {
+  const {options, folder, model} = await setup(t);
+  const media = {...options, totalMemory: () => 256 * 1024 ** 3, captureMediaSelection: () => check};
+  const library = createModelLibrary(media);
+  for (const profile of mediaProfiles.filter(row => row.previewKlein)) {
+    const original = profile.files;
+    t.after(() => { profile.files = original; });
+    const repo = path.join(folder, 'models--' + profile.repository.replace('/', '--'));
+    const snapshot = path.join(repo, 'snapshots', profile.revision);
+    const blobs = path.join(repo, 'blobs');
+    await fs.mkdir(blobs, {recursive:true});
+    const directory = profile.previewKlein!.parametersB === 4 ? snapshot : path.join(folder, profile.id);
+    // Tiny files use the real package layout. Never fetch model data for this test.
+    profile.files = await Promise.all(original.map(async ({file}) => {
+      const filename = path.join(directory, file);
+      await fs.mkdir(path.dirname(filename), {recursive:true});
+      const bytes = Buffer.from(profile.id + '/' + file);
+      const sha256 = createHash('sha256').update(bytes).digest('hex');
+      if (directory === snapshot) {
+        await fs.writeFile(path.join(blobs,sha256), bytes);
+        await fs.symlink('../../../blobs/'+sha256, filename);
+      } else await fs.writeFile(filename, bytes);
+      return {file,bytes:bytes.length,sha256};
+    }));
+    const finder = path.join(directory, '.DS_Store');
+    if (directory === snapshot) {
+      const name = 'f'.repeat(40);
+      await fs.writeFile(path.join(blobs, name), 'Finder');
+      await fs.symlink('../../blobs/'+name, finder);
+    } else await fs.writeFile(finder, 'Finder');
+    const view = await library.getModelLibrary();
+    const entry = view.models.find(row => row.name === profile.repository.split('/')[1]);
+    assert.equal(entry?.mediaRole, 'image', profile.id);
+    assert.equal(entry?.quantizationBits, profile.previewKlein!.bits);
+    assert.equal(entry?.fit, 'fits');
+    const modelId = entry!.id;
+    await library.updateModelLibrary({action:'approve', modelId}, check);
+    await library.updateModelLibrary({action:'assign', role:'image', modelId}, check);
+    const restarted = createModelLibrary(media);
+    assert.equal((await restarted.resolveMediaSelection('image')).profile, profile.id);
+    assert.equal((await restarted.resolveModelSelection('chat')).model.id, model.id);
+    const weight = path.join(directory, 'transformer/0.safetensors');
+    const bytes = await fs.readFile(weight);
+    bytes[0] ^= 1;
+    await fs.writeFile(weight, bytes);
+    await assert.rejects(restarted.resolveMediaSelection('image'));
+  }
+});

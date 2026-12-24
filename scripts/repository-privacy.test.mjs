@@ -200,6 +200,55 @@ test("only reviewed matches in an exact generated dependency survive a build sca
   assert.equal(await count(), 2, "a byte change invalidates the exception before decoding");
 });
 
+test("supplemental npm notices match the locked packages and preserve exact contact checks", async () => {
+  const bytes = file => readFile(new URL("../" + file, import.meta.url));
+  const index = (await bytes("THIRD-PARTY-NOTICES.md")).toString("utf8");
+  const { packages } = JSON.parse(await bytes("package-lock.json"));
+  // A changed package, including a repack of the same version, needs notice review.
+  for (const [name, version, license, notice, integrity] of [
+    ["binary", "0.3.0", "MIT", "binary-chainsaw-MIT.txt",
+      "sha512-D4H1y5KYwpJgK8wk1Cue5LLPgmwHKYSChkbspQg5JtVuR5ulGckxfR62H3AE9UDkdMC8yyXlqYihuz3Aqg2XZg=="],
+    ["chainsaw", "0.1.0", "MIT/X11", "binary-chainsaw-MIT.txt",
+      "sha512-75kWfWt6MEKNC8xYXIdRpDehRYY/tNSgwKaJq+dbbDcxORuVrrQ+SEHoWsniVn9XPYfP4gmdWIeDk/4YNp1rNQ=="],
+    ["https", "1.0.0", "ISC", "https-ISC.txt",
+      "sha512-4EC57ddXrkaF0x83Oj8sM6SLQHAWXw90Skqu2M4AEWENZ3F02dFJE/GARA8igO79tcgYqGrD7ae4f5L3um2lgg=="],
+    ["natural-compare", "1.4.0", "MIT", "natural-compare-MIT.txt",
+      "sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw=="],
+    ["react-remove-scroll-bar", "2.3.8", "MIT", "react-remove-scroll-bar-2025-LICENSE",
+      "sha512-9r+yi9+mgU33AKcj6IbT9oRCO78WriSj6t/cF8DWBZJ9aOGPOTEDvdUDz1FwKim7QXWwmHqtdHnRJfhAxEG46Q=="],
+    ["saxes", "5.0.1", "ISC", "saxes-5.0.1-LICENSE",
+      "sha512-5LBh1Tls8c9xgGjw3QrMwETmTMVk0oFgvrFSvWx62llR2hcEInrKNZ2GZCCuuy2lvWrdl5jhbpeqc5hRYKFOcw=="],
+  ]) {
+    const pkg = packages["node_modules/" + name];
+    assert.deepEqual([pkg.version, pkg.license, pkg.integrity], [version, license, integrity], name);
+    assert.ok(index.includes("[" + name + " " + version + "](docs/third-party/npm/" + notice + ")"), name);
+  }
+  for (const [file, expected] of Object.entries({
+    "docs/third-party/npm/binary-chainsaw-MIT.txt": "4b062784f7c0f62442c2568151219cdb18fd200dc0fb4de4f6a5d18050f92090",
+    "docs/third-party/npm/https-ISC.txt": "fc26e43710b3af4b29224a3cb3c9792a04f7e547fc505d355259d1b3dd7d68c3",
+    "docs/third-party/npm/natural-compare-MIT.txt": "353fe762ba595bf1ffe786acf0f5984bb164205901d74f258af195fc8228c67d",
+    "docs/third-party/npm/react-remove-scroll-bar-2025-LICENSE": "a79aae0c0f21990d9d963bb3c5a79cdcea9a46f8523ba55c58d7fe776b6ebc84",
+    "docs/third-party/npm/saxes-5.0.1-LICENSE": "0fac2374380621b22e6b50451057721a9c52935b02d16d106a9f04897f061d0e",
+  })) {
+    const raw = await bytes(file);
+    assert.equal(createHash("sha256").update(raw).digest("hex"), expected, file);
+    const text = raw.toString("utf8");
+    assert.deepEqual(auditPrivacyText(file, text, reviewed, raw), emptyPrivacyCounts());
+    const contacts = [...privacyCandidates(text)].filter(row => row.kind === "email");
+    if (!contacts.length) {
+      assert.equal(reviewed.generatedAssets[file], undefined);
+      continue;
+    }
+    assert.equal(contacts.length, 1);
+    assert.deepEqual(reviewed.generatedAssets[file], {
+      sha256: expected, matches: [privacyFingerprint("email", contacts[0].value)],
+    });
+    const changed = Buffer.concat([raw, Buffer.from(" ")]);
+    assert.equal(auditPrivacyText(file, changed.toString("utf8"), reviewed, changed).email, 1);
+    assert.equal(auditPrivacyText("moved.txt", text, reviewed, raw).email, 1);
+  }
+});
+
 test("Mac runtime credits match the reviewed distribution and retain strict privacy checks", async () => {
   const bytes = file => readFile(new URL("../" + file, import.meta.url));
   const archive = JSON.parse(await bytes("server/archiveEngine.lock.json"));

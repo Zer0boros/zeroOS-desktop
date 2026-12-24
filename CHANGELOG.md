@@ -1,6 +1,14 @@
-## Unreleased · v0.1 planned for desktop build 223
+## v0.1 · Desktop build 224 · Public preview
 
-Build 222 remains a private test build. No v0.1 installer or tag has been released. See [the 222 test results](KNOWN_ISSUES.md) and the [v0.1 roadmap](docs/ROADMAP.md). Earlier entries describe development builds.
+- Startup handles a changed Applications folder after verifying the original volume, both apps and workspace. Installer writes still use the original checks.
+- Imagine recognizes three additional experimental Klein packages and some local fine-tunes of the original 4-bit layouts. Check [formats and memory estimates](docs/MODELS.md).
+- The local Admin badge drops a redundant line after sign-in.
+- Installer assembly excludes internal papers, test-only records and browser build metadata. Fresh installation reuses measurements when it can verify that the source is still unchanged.
+- [Known issues](KNOWN_ISSUES.md) lists the installed results and remaining gaps for 224.
+
+## Earlier engineering history
+
+Older entries refer to development plans, incident reports and test records kept outside this desktop source snapshot. For the current build, see [the preview guide](README.md).
 
 ## 2026-12-07 — Recall's built-in model: multilingual-e5-small on MLX (205 S6, engineering candidate)
 

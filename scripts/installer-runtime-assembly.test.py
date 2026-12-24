@@ -347,7 +347,8 @@ class AssemblyTests(unittest.TestCase):
                 self.check_refused(fixture)
 
     def test_refuses_unstripped_wheels_bytecode_and_nested_python_app(self):
-        for relative in ('unused.whl', SITE+'/cache.pyc', 'Python.app/Contents/Info.plist'):
+        for relative in ('unused.whl', SITE+'/cache.pyc', 'Python.app/Contents/Info.plist',
+                         SITE+'/typer/.agents/skills/typer/SKILL.md', SITE+'/.Vite/test.json'):
             with self.subTest(relative=relative):
                 fixture = BuildWorkspace(self)
                 fixture.modify_runtime_leaf(relative, b'unstripped build fixture\n')

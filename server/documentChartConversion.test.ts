@@ -180,7 +180,7 @@ test('natural document wordings read the stored pie, never another turn', async 
     'Convert the previous Word document to PDF.', 'Convert this document to a PDF.', 'Turn this document into a PDF, please.']) {
     const turns = [user(cedarNamed), made(await cedarPie()), user(wording)];
     const source = await sourceOf(turns, turns);
-    assert.deepEqual(source, [{ ...(wording.includes('Keep the title') ? {documentTitle:'Cedar Reading Survey'} : {}), title: 'Cedar Reading Survey', headers:['Category','Count'], style: 'pie', values: cedar.map(([label, value]) => ({ label, value })) }], wording);
+    assert.deepEqual(source, [{ documentTitle: 'Cedar Reading Survey', title: 'Cedar Reading Survey', headers:['Category','Count'], style: 'pie', values: cedar.map(([label, value]) => ({ label, value })) }], wording);
     assert.deepEqual(decide(turns, source), { minimum: 1, pie: 1, bar: 0, table:true }, wording);
     const file = await gcd.createGeneratedDocument('pdf', barReply, undefined, undefined, { requestText: wording, charts: decide(turns, source), sourceCharts: source });
     assert.equal(await images('pdf', Buffer.from(file.data, 'base64')), 1, wording);
@@ -620,3 +620,17 @@ for (const [format,kind] of [['docx','pie'],['docx','chart'],['pdf','chart']] as
     }
   });
 }
+
+test('A plain conversion uses the printed Word title when the model repeats the filename stem', async () => {
+  const rows: Rows = [['North', 51], ['South', 33], ['East', 16]];
+  for (const title of ['Lantern 219', 'Harbor in July']) {
+    const original = await docx(title, table(rows), chart('Survey Results', rows, 'pie'));
+    const request = [user('Create a Word document with a chart.'), made(original), user(plain)];
+    const wrong = model(title.replaceAll(' ', ''), table(rows), chart('Survey Results', rows));
+    const converted = await convert(request, wrong);
+    assert.equal((await PDFDocument.load(converted.bytes)).getTitle(), title);
+    assert.equal(converted.pies, 1);
+    const attached = [...request.slice(0, -1), { ...user(plain), attachments: [{}] }];
+    assert.equal(await gcd.conversionSource(attached, attached), undefined);
+  }
+});

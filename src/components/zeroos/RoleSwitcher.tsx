@@ -36,15 +36,12 @@ export function useLocalMacSeat() {
   return localSeat;
 }
 
-/**
- * Fix 5 (the Owner t958u/t960u): the chip's second line reflects the server's real admin state
- * (GET /identity/context, subcontexts.admin), not the window width. The seat only says "This Mac".
- */
-export function identityChipWhere(localSeat: boolean | null, access: Pick<StudioAccess, "phase" | "admin">): string {
+// A verified local Admin needs only the account name. Keep other device and access states visible.
+export function identityChipWhere(localSeat: boolean | null, access: Pick<StudioAccess, "phase" | "admin" | "account">): string {
   if (localSeat !== true) return "This device";
   if (access.phase === "checking") return "This Mac · checking administration…";
   if (access.phase === "disabled") return "This Mac · Identity is off";
-  if (access.phase === "allowed" && access.admin === true) return "This Mac · administration available";
+  if (access.phase === "allowed" && access.account === "studio" && access.admin === true) return "";
   if (access.phase === "held") return "This Mac · administration held";
   if (access.phase === "no-session") return "This Mac · not signed in";
   return "This Mac · administration not available";

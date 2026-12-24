@@ -1,5 +1,17 @@
 {
   "generatedAssets": {
+    "docs/third-party/npm/natural-compare-MIT.txt": {
+      "sha256": "353fe762ba595bf1ffe786acf0f5984bb164205901d74f258af195fc8228c67d",
+      "matches": [
+        "4071b9c593d13fca9a7a05923d0926626c2acd6465994ecb673c1f1b9f300c9c"
+      ]
+    },
+    "docs/third-party/npm/react-remove-scroll-bar-2025-LICENSE": {
+      "sha256": "a79aae0c0f21990d9d963bb3c5a79cdcea9a46f8523ba55c58d7fe776b6ebc84",
+      "matches": [
+        "25e1b64f3483b531b6f5471f74b77c93d6f74462014bb218390d5ee41e43c532"
+      ]
+    },
     "docs/third-party/node-24.19.0/LICENSE": {
       "sha256": "148eacf7863ef4329224a29398623077200a27194aa075569faf4a0a85566ca5",
       "matches": [

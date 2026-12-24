@@ -817,6 +817,10 @@ UPDATE_INTERRUPTED = ('zeroOS cannot start because an installation or update did
                       'Your data is safe.' + SEE_FAQ)
 
 
+class InstallationCheckRequired(LayerOneRefusal):
+    pass
+
+
 class UpdateInterrupted(LayerOneRefusal):
     pass
 
@@ -998,8 +1002,22 @@ def hold_layer_one_locks(stack, *, home, configuration, own_lock, data=None, map
                                            volume=volume)
                         superseded.append(path)
                         return
-                    mapped_python = observe_committed(path, raw, home=Path(home), release=release,
-                                                      inventory_pin=inventory_pin, volume=volume)
+                    from installer_mapped_fresh_launch import ApplicationsChanged, verify_replaced_parent
+                    try:
+                        mapped_python = observe_committed(path, raw, home=Path(home), release=release,
+                                                          inventory_pin=inventory_pin, volume=volume)
+                    except ApplicationsChanged as mismatch:
+                        message = 'The apps in Applications need an installation check.'
+                        if media_host is None or not data or not configuration:
+                            raise InstallationCheckRequired(message) from mismatch
+                        try:
+                            mapped_python, media_host.media_workspace = verify_replaced_parent(
+                                path, raw, home=Path(home), release=release, inventory_pin=inventory_pin,
+                                data=Path(data), config=Path(configuration), volume=volume)
+                        except (OSError, ValueError, KeyError, TypeError, RuntimeError,
+                                subprocess.SubprocessError) as error:
+                            raise InstallationCheckRequired(message) from error
+                        return
                     if media_host is not None:
                         # Failure to prove media setup cannot close Chat, Coding or recovery.
                         from installer_mapped_fresh_launch import verified_media_selection
@@ -1397,7 +1415,8 @@ def main(*, startup_policy=None, browser_handoff=True, profile="development", st
                     raise LayerOneRefusal(str(error)) from error
         except LayerOneRefusal as error:
             layer_one.close()
-            code = UPDATE_INTERRUPTED_EXIT if isinstance(error, UpdateInterrupted) else 1
+            code = 23 if isinstance(error, InstallationCheckRequired) else (
+                UPDATE_INTERRUPTED_EXIT if isinstance(error, UpdateInterrupted) else 1)
             capture_event('launcher_refused', result='refused')
             capture_event('capture_end', exit_code=code)
             log(str(error))

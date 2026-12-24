@@ -61,7 +61,8 @@ export const REVIEWED_ROUTE_MODULES: Readonly<Record<string, string>> = {
   // Presentation instructions only. No change to route coverage or access checks.
   // 221 only narrows optional saved Memory. Paths, methods and admission are unchanged.
   // Image preparation, Recall and document timing stay inside the existing content routes.
-  "aiRuntime.ts": "78b0457ea8e6f1f8ac61ec8ff3130de2faae49971ab1760fa43ec5cb8bf856b7",
+  // 223 only adds image-model memory guidance to the existing Imagine refusal. Methods, paths and scopes are unchanged.
+  "aiRuntime.ts": "1d317b45e97e66c2037b336ce011097c3d960d314911e57a626f05adb1e38693",
   "assets.ts": "728b9468dd01482beae3f76f2ab69c640a302aca2970a3da9827b90a78be3271",
   // 217 Mac string sweep: only user/Admin wording in backup.ts changed; methods, paths and classes unchanged.
   "backup.ts": "e693077fbea3e29b9a4ccaf98b80701b3127b68a6f3e89fda77f41eaff274895",

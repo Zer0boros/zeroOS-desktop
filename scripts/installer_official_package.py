@@ -182,7 +182,7 @@ def _verify_issuer_dependencies(package, runtime, rows, evidence, manifest):
                  and stat.S_IMODE(copied.st_mode) == 0o555 and copied.st_size == source_row['bytes'])
 
 
-def _verify_runtime(package, manifest):
+def _verify_runtime(package, manifest, *, fresh_package_fd=None):
     profile = manifest['releaseProfile']
     _require({p.name for p in (package/'releases').iterdir()} == {profile['releaseID']})
     runtime = package/'releases'/profile['releaseID']
@@ -215,12 +215,13 @@ def _verify_runtime(package, manifest):
     adapter_pin = manifest['installationProfile']['installationToolSha256']
     _require(rows.get(adapter, {}).get('type') == 'file' and rows[adapter]['sha256'] == adapter_pin
              and sha256(_read(runtime/adapter, 4*1024*1024)).hexdigest() == adapter_pin)
-    verify_release(runtime, proof, profile=profile, context='pristine')
+    options = {} if fresh_package_fd is None else {'_fresh_package_fd':fresh_package_fd}
+    verify_release(runtime, proof, profile=profile, context='pristine', **options)
     _verify_issuer_dependencies(package, runtime, rows, evidence, manifest)
     return runtime
 
 
-def verify_held_package(held, sealed_members, *, remember_stamp=None):
+def verify_held_package(held, sealed_members, *, remember_stamp=None, fresh_only=False):
     """Return the manifest, incoming reference and measured running issuer only while custody is live."""
     try:
         _require(type(held) is delivery._HeldDelivery)
@@ -244,10 +245,15 @@ def verify_held_package(held, sealed_members, *, remember_stamp=None):
             _require(not os.path.lexists(grant_path(package)))
             release_fd = delivery._pin(stack, held.package_fd, 'releases', directory=True)
             delivery._pin(stack, release_fd, manifest['releaseID'], directory=True)
-            runtime = _verify_runtime(package, manifest)
+            fresh_fd = held.package_fd if fresh_only and remember_stamp is not None else None
+            if fresh_fd is not None:
+                _require(delivery._read_only(held))
+            runtime = _verify_runtime(package, manifest, fresh_package_fd=fresh_fd)
             digest = _verified_apps(package, manifest, held.signing, runtime, running['engine'])
             _require(decode(sealed_members[DESCRIPTION_MEMBER])['appsPayloadSha256'] == digest)
             _require(_stamp(held.package_fd) == initial)
+            if fresh_fd is not None:
+                _require(delivery._read_only(held))
         held.check_current()
         if remember_stamp is not None:
             remember_stamp(initial)

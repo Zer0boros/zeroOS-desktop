@@ -54,6 +54,35 @@ for (const name of ['index.html','personal.js','personal.css','metafile.json'])
                 self.assertFalse((self.release/'personal-dist').exists())
                 changed.write_bytes(original)
 
+    def test_private_build_still_requires_exactly_four_regular_outputs(self):
+        import desktop_release as desktop
+        import shutil, subprocess
+        node = os.environ.get('ZEROOS_QUALIFICATION_NODE') or shutil.which('node')
+        self.assertTrue(node)
+        builder = self.builder.read_text()
+        from validation_network import deny_build_arguments
+        def inherited_policy(args):
+            launch = deny_build_arguments(args)
+            self.assertIn('(deny network*)', launch[2])
+            return launch[3:]
+        for case, change in (
+            ('missing graph', "await fs.unlink(out+'/metafile.json');"),
+            ('missing page', "await fs.unlink(out+'/index.html');"),
+            ('unexpected file', "await fs.writeFile(out+'/extra.txt','extra');"),
+            ('linked graph', "await fs.unlink(out+'/metafile.json'); await fs.symlink('index.html',out+'/metafile.json');"),
+            ('linked script', "await fs.unlink(out+'/personal.js'); await fs.symlink('index.html',out+'/personal.js');"),
+        ):
+            with self.subTest(case=case):
+                self.builder.write_text(builder + change)
+                subprocess.run(['/usr/bin/git','-c','user.name=fixture','-c','user.email=fixture@localhost',
+                                'commit','-qam',case],cwd=self.source,check=True)
+                commit = subprocess.check_output(['/usr/bin/git','rev-parse','HEAD'],cwd=self.source,text=True).strip()
+                with mock.patch.object(desktop,'resolve_owned_node',return_value=node), \
+                        mock.patch('validation_network.deny_build_arguments',side_effect=inherited_policy):
+                    with self.assertRaisesRegex(ValueError,'Unexpected Personal browser output'):
+                        desktop.build_personal_assets(self.source,self.release,commit,self.expected)
+                self.assertFalse((self.release/'personal-dist').exists())
+
     def test_excluded_builder_resolves_only_private_measured_dependencies(self):
         import desktop_release as desktop
         import shutil
@@ -78,6 +107,8 @@ for (const name of ['index.html','personal.js','personal.css','metafile.json'])
                 mock.patch('validation_network.deny_build_arguments',side_effect=inherited_policy):
             pp.assemble_access(self.release,profile,binary,build,expected_caddy=pp.sha(binary))
         marker = json.loads((self.release/pp.ACCESS_MARKER).read_bytes())
+        # The builder must still emit its import audit, but only the three browser files ship.
+        self.assertEqual({p.name for p in (self.release/'personal-dist').iterdir()},set(pp.ASSETS))
         for name in pp.ASSETS:
             asset = self.release/'personal-dist'/name
             self.assertEqual(asset.read_bytes(),b'measured offline asset')

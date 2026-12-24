@@ -786,6 +786,19 @@ test('shared reader projects v1 without writing and reads an unassigned Image ap
   next.approvals[0].profile = 'flux2-klein-4b-4bit-mlx';
   const read = () => decodeSharedLibrary(Buffer.from(JSON.stringify(next)), new Set());
   assert.equal(read().approvals[0].profile, 'flux2-klein-4b-4bit-mlx');
+  for (const type of ['4b-8bit', '9b-4bit', '9b-8bit']) {
+    next.approvals[0].profile = 'flux2-klein-'+type+'-mlx';
+    next.assignments.image = model.id;
+    assert.equal(read().approvals[0].profile, next.approvals[0].profile);
+    next.assignments.coding = model.id;
+    assert.throws(read);
+    next.assignments.coding = null;
+  }
+  for (const profile of ['flux2-klein-9b-16bit-mlx', 'qwen3-vl-2b-4bit-mlx']) {
+    next.approvals[0].profile = profile;
+    assert.throws(read);
+  }
+  next.approvals[0].profile = 'flux2-klein-4b-4bit-mlx';
   next.assignments.image = model.id;
   assert.equal(read().assignments.image, model.id);
   for (const role of ['chat', 'research', 'coding', 'vision']) {
@@ -1126,4 +1139,14 @@ refused(lambda: MediaModelFiles(selection))
   for (const error of errors) assert.ok(!error.includes(folder) && !error.includes('Errno'));
   for (const error of errors.slice(0, -2)) assert.match(error, /Settings → Models/);
   for (const error of errors.slice(-2)) assert.match(error, /could not be verified/);
+});
+
+test('a local transformer grant cannot be supplied by the caller or attached to a text model', async t => {
+  const {library} = await setup(t);
+  const modelId = (await library.getModelLibrary()).models[0].id;
+  const action = {action:'approve-local-image',modelId,offer:'0'.repeat(64)};
+  await assert.rejects(library.updateModelLibrary({...action, localTransformer:['a'.repeat(64)]},check),/valid model setting/);
+  await assert.rejects(library.updateModelLibrary({...action,offer:''},check),/valid model setting/);
+  await assert.rejects(library.updateModelLibrary(action,check),/offer changed/);
+  assert.equal((await library.getModelLibrary()).models.some(row=>row.approved),false);
 });

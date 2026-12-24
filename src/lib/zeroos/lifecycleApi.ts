@@ -30,6 +30,7 @@ export type AIRuntimeStatus = {
   visionModel?: string;
   imageAvailable?: boolean;
   imageLoaded?: boolean;
+  previousImageLoaded?: boolean;
   imageModel?: string;
   /** When the last completed direct-MLX reply finished (epoch ms); the two figures below belong to that reply only. */
   lastReplyAt?: number;

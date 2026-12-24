@@ -39,3 +39,32 @@ test('#89: the size table follows the selected Imagine profile', () => {
   assert.equal(imageSizesForProfile(undefined).profile, klein.profile);
 });
 
+
+test('Optional Klein packages have distinct, bounded size tables and pinned file sets', async () => {
+  const {default:catalog} = await import('../shared/media-model-profiles.json', {with:{type:'json'}});
+  const expected = [
+    ['4b-8bit', 11, 8569653335],
+    ['9b-4bit', 12, 9541191855],
+    ['9b-8bit', 16, 17865575259],
+  ] as const;
+  for (const [variant, count, bytes] of expected) {
+    const id = 'flux2-klein-'+variant+'-mlx';
+    const matches = catalog.filter(row => row.id === id);
+    assert.equal(matches.length, 1, id);
+    const [row] = matches;
+    assert.equal(row.role, 'image');
+    assert.equal(row.repository, 'mlx-community/flux2-klein-'+variant);
+    assert.match(row.revision, /^[a-f0-9]{40}$/);
+    assert.equal(new Set(row.files.map(file => file.file)).size, count);
+    assert.equal(row.files.reduce((n, file) => n + file.bytes, 0), bytes);
+    for (const file of row.files) assert.match(file.sha256, /^[a-f0-9]{64}$/);
+    const sizes = imageSizesForProfile(id);
+    assert.equal(sizes.profile, id);
+    assert.equal(sizes.maxSide, 1024);
+    assert.ok(sizes.presets.every(s => Math.max(s.width,s.height)<=sizes.maxSide));
+    assert.ok(sizes.presets.some(s => s.width===sizes.defaultSize.width && s.height===sizes.defaultSize.height));
+  }
+  assert.throws(() => imageSizesForProfile('foreign-image-model'));
+  assert.throws(() => imageSizesForProfile('qwen3-vl-2b-4bit-mlx'));
+  assert.equal(imageSizesForProfile(klein.profile).maxSide, 4096);
+});

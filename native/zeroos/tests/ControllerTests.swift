@@ -42,6 +42,9 @@ import Foundation
   failed.exitCode=21
   await failure.refresh()
   expect(failure.phase == .uncertain && !failure.canMaintain && ControllerPresentation(host:failure).guidance == "Please reinstall zeroOS.","damaged helpers explain reinstall without granting maintenance")
+  failed.exitCode=23
+  await failure.refresh()
+  expect(failure.phase == .startupFailedClean && !failure.canMaintain && ControllerPresentation(host:failure).title == "Installation check needed","changed Applications folder needs explicit guidance without granting maintenance")
   enum Missing:Error {case release}
   let cleanFailure=FixtureLauncher()
   var cleanObservation=ControllerObservation(backend:.unavailable,frontend:.unavailable)

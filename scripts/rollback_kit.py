@@ -82,7 +82,7 @@ def qualify_link(root, link, target):
         refuse(outside)
 
 
-def inventory(root, allowed_root=None):
+def inventory(root, allowed_root=None, *, check_opened_sizes=False):
     root = Path(root).resolve(strict=True)
     allowed = Path(allowed_root).resolve(strict=True) if allowed_root else root
     entries = []
@@ -97,7 +97,19 @@ def inventory(root, allowed_root=None):
         elif stat.S_ISDIR(item.st_mode):
             row.update(type='directory', bytes=0)
         elif stat.S_ISREG(item.st_mode):
-            data = p.read_bytes()
+            if check_opened_sizes:
+                # Fresh uses this read for both the complete inventory and the runtime projection.
+                # A stable but wrong reported size must fail even when the bytes and SHA-256 agree.
+                with p.open('rb') as stream:
+                    observed = os.fstat(stream.fileno())
+                    if (not os.path.samestat(item, observed) or observed.st_mode != item.st_mode or
+                            observed.st_nlink != 1 or observed.st_size != item.st_size):
+                        refuse('FILE_OBSERVATION_MISMATCH: '+relative)
+                    data = stream.read()
+                    if len(data) != observed.st_size or len(data) != os.fstat(stream.fileno()).st_size:
+                        refuse('FILE_SIZE_MISMATCH: '+relative)
+            else:
+                data = p.read_bytes()
             row.update(type='file', bytes=len(data), sha256=digest(data))
         else:
             refuse('SPECIAL_ENTRY: '+relative)

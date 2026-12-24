@@ -67,6 +67,61 @@ class Assembly(unittest.TestCase):
             self.assemble(profile)
 
 class SourcePackage(unittest.TestCase):
+    def test_public_desktop_keeps_production_code_and_omits_internal_fixtures(self):
+        with tempfile.TemporaryDirectory(prefix='public-desktop-') as directory:
+            work = Path(directory)
+            repo = work / 'checkout'
+            scripts = repo / 'scripts'
+            scripts.mkdir(parents=True)
+            helpers = ('desktop_release.py', 'frontend_resources.py', 'installer_runtime_members.py',
+                       'installer_dependency_evidence.py', 'owned_runtime.py', 'rollback_kit.py', 'rollback_python.py',
+                       'package-source.sh', 'repository-privacy-gate.mjs', 'repository-privacy.mjs',
+                       'repository-privacy-fixtures.json')
+            for name in helpers:
+                shutil.copy2(HERE / name, scripts / name)
+            omit = (Path('server') / 'appleHealth.test.ts', Path('scripts') / 'docs-out-of-build.test.py')
+            keep = ('LICENSE', 'THIRD-PARTY-NOTICES.md', 'docs/security/INVARIANTS.md',
+                    'native/zer0-key-helper/main.swift', 'native/zer0-key-helper/v4/main.swift',
+                    'server/appleHealth.ts', 'server/appleHealthExtra.test.ts', 'scripts/docs-out-of-build-extra.test.py')
+            for name in keep:
+                path = repo / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('synthetic source\n')
+            marker = b'SYNTHETIC-INTERNAL-FIXTURE\n'
+            for name in omit:
+                (repo / name).write_bytes(marker)
+            env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+            env.update(TMPDIR=str(work), GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull)
+            shims = work / 'bin'
+            shims.mkdir()
+            for name, body in (('rsync', l7.RSYNC_SHIM), ('zip', l7.ZIP_SHIM)):
+                if shutil.which(name) is None:
+                    (shims / name).write_text(body)
+                    (shims / name).chmod(0o755)
+            env['PATH'] = str(shims) + os.pathsep + env.get('PATH', '')
+            def run(*args):
+                result = subprocess.run(args, cwd=repo, env=env, text=True, capture_output=True, timeout=60)
+                self.assertEqual(result.returncode, 0, result.stderr)
+            run('git', 'init', '-q')
+            run('git', 'add', '.')
+            run('git', '-c', 'user.name=QA', '-c', 'user.email=qa@example.invalid', 'commit', '-qm', 'fixture')
+            for public in (False, True):
+                target = work / ('public.zip' if public else 'internal.zip')
+                flags = ['--public-desktop'] if public else []
+                run('/bin/sh', str(scripts / 'package-source.sh'), *flags, str(target))
+                with zipfile.ZipFile(target) as archive:
+                    for name in keep:
+                        self.assertEqual(archive.read('zeroOS/' + name), b'synthetic source\n')
+                    for name in omit:
+                        key = 'zeroOS/' + name.as_posix()
+                        if public:
+                            self.assertNotIn(key, archive.namelist())
+                        else:
+                            self.assertEqual(archive.read(key), marker)
+                    if public:
+                        for name in archive.namelist():
+                            self.assertNotIn(marker, archive.read(name), name)
+
     def test_package_source_leaves_the_root_notes_out_and_keeps_neighbours(self):
         with tempfile.TemporaryDirectory(prefix='root-notes-out-') as d:
             work=Path(d);repo=work/'repo';shims=work/'bin';shims.mkdir()

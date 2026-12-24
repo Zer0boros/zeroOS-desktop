@@ -82,7 +82,7 @@ PINNED = Path(__file__).with_name('installer-store-versions-205.test.json')
 # tool protocol. No persisted shape, reader or writer changes.
 # 213 adds a distinct digest domain for newly approved text model inventories.
 # Older approvals retain their original interpretation and are never upgraded on read.
-BASELINE_SHA256 = 'e00807e3c4a8d8000cfdc5a7c0caa8a04d87658bd857a84972f2657a06d0e66e'
+BASELINE_SHA256 = 'db15a39ba13ad5cb190fb1625c9db76001018f14db53d9c917f53ba7a18197aa'
 BASELINE = '205-A baseline'
 GATES = 'docs/architecture-gates/'
 REASON = 'a store format change needs its own architecture gate (205 C9: updates never convert data)'

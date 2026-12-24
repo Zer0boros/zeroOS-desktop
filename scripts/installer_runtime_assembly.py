@@ -9,7 +9,7 @@ import stat
 from uuid import uuid4
 
 from backup_inventory import _rename_restore_exclusive
-from desktop_release import release_inventory_bytes
+from desktop_release import development_residue, release_inventory_bytes
 from installer_fixture_scope import component_test_root
 from installer_owned_python import _MAGIC
 from installer_runtime_contents import (
@@ -204,7 +204,7 @@ def _scan_tree(source, device, destination=None, *, normalize=False):
             path = relative + '/' + name if relative else name
             path_parts(path)
             if normalize:
-                _require(name.casefold() not in {'__pycache__', 'python.app'}
+                _require(not development_residue(name) and name.casefold() not in {'python.app', '.vite', '.vite-temp'}
                          and not name.casefold().endswith(('.pyc', '.pyo', '.whl', '.gguf', '.safetensors')),
                          'Runtime contains excluded build, bytecode, or model material.')
             item = os.stat(name, dir_fd=directory_fd, follow_symlinks=False)

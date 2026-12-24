@@ -6,10 +6,14 @@ import test,{mock} from 'node:test';
 import {EventEmitter,once} from 'node:events';
 import {PassThrough,Writable} from 'node:stream';
 import {createHash} from 'node:crypto';
+import * as childProcess from 'node:child_process';
 import type {RouteContext} from './routes/types.js';
 import type {RamPoliceStatus} from './ramPolice.js';
 
 const root=await fs.mkdtemp(path.join(os.tmpdir(),'s29-route-'));
+// Keep the live selection path in the switch test, with no interpreter or real worker.
+mock.module('node:child_process',{namedExports:{...childProcess,spawn:()=>child}});
+mock.module(new URL('./runtimePrerequisites.ts',import.meta.url).href,{namedExports:{supportsInstalledMedia:()=>true}});
 mock.module(new URL('./config.ts',import.meta.url).href,{namedExports:{...await import('./config.js'),configFilePath:()=>path.join(root,'config.json'),readConfig:async()=>({dataRoot:root})}});
 mock.module(new URL('./dataRoot.ts',import.meta.url).href,{namedExports:{acquireDataRootMutation:()=>()=>undefined}});
 mock.module(new URL('./semanticRecall.ts',import.meta.url).href,{namedExports:{flushSemanticWrites:async()=>undefined}});
@@ -22,10 +26,11 @@ const {createAIRuntime}=await import('./mlxRuntime.js');
 const {createModelProvider}=await import('./modelProvider.js');
 type Wire=Record<string,unknown>&{id:string;op:string};
 class Child extends EventEmitter {
+ stdio=[null,null,null,new PassThrough()];
  stdout=new PassThrough();stderr=new PassThrough();wires:Wire[]=[];
  stdin=new Writable({autoDestroy:false,write:(c,_e,cb)=>{const w=JSON.parse(c.toString()) as Wire;this.wires.push(w);this.emit('wire',w);cb();if(w.op!=='image')queueMicrotask(()=>this.reply(w,w.op==='health'?{ok:true,device:'synthetic',loaded:false,reasoningAvailable:false,visionAvailable:false,imageAvailable:true}:w.op==='load'?{ok:true,loaded:true,loadSeconds:0,reasoningAvailable:true,visionAvailable:true,imageAvailable:true}:w.op==='cancel'?{ok:true,cancelled:true,targetId:w.targetId}:{ok:true,loaded:true,capability:'image',model:'synthetic'}));}});
  kill(){this.emit('exit',0,'SIGTERM');return true;}
- reply(w:Wire,r:Record<string,unknown>){this.stdout.write(JSON.stringify({...r,protocol:1,id:w.id,op:w.op})+'\n');}
+ reply(w:Wire,r:Record<string,unknown>){this.stdout.write(JSON.stringify({...r,protocol:1,id:w.id,op:w.op,...(w.op==='unload_capability'?{loaded:false}:{})})+'\n');}
 }
 let child=new Child();
 const timers=new Map<number,()=>void>();
@@ -229,4 +234,68 @@ test('Imagine offers a smaller size when the extra memory check prevents generat
  assert.equal(child.wires.some(w => w.op === 'image'), false);
  await audit.flush();
  assert.equal((await audit.list()).length, before);
+});
+
+test('Imagine model switch reports the previous resident through a memory refusal until explicit unload', async () => {
+ await runtime.stopAIRuntime(0);
+ child=new Child();
+ const a={id:'a',name:'Same label',profile:'flux2-klein-4b-4bit-mlx' as const,available:true};
+ const b={...a,id:'b',profile:'flux2-klein-9b-8bit-mlx' as const};
+ let image: typeof a | typeof b = a;
+ let revision = 1;
+ let assigned=true,workspace=true;
+ const {bindMediaModelLibrary}=await import('./mediaModelBindings.js');
+ bindMediaModelLibrary({
+  getSelectedMediaModels:()=>assigned ? {image} : {},refreshMediaAvailability:async()=>assigned ? {image} : {},
+  captureMediaRequest:()=>({profile:image.profile,check:()=>{}}),
+  resolveMediaSelection:async()=>{
+   const current=revision;
+   return {...image,modelFingerprint:image.id+current,modelPath:'/synthetic/'+image.id,
+    checkWorkspace:()=>{if(!workspace)throw Error('workspace')},
+    check:()=>{if(!workspace||!assigned||current!==revision)throw Error('changed')},publish:commit=>commit()};
+  },
+ });
+ let headroomGb=1;
+ runtime=createAIRuntime({clock,exists:()=>true,canAcceptOptionalWork:()=>true,
+  sampleOptionalPolicy:async()=>({heavyWorkAllowed:true,reason:'synthetic'}),
+  sampleImageMemory:async()=>({headroomGb,policy:{heavyWorkAllowed:true,emergencyReserveGb:2}} as RamPoliceStatus)});
+ await runtime.loadCapability('image');
+ const status=runtime.getAIRuntimeStatus;
+ assert.equal(status().imageLoaded,true);
+ assert.ok(!status().previousImageLoaded);
+ image=b;
+ const response=await send(await seed());
+ assert.equal(response.body.request.status,'failed');
+ assert.equal(status().imageLoaded,false);
+ assert.equal(status().previousImageLoaded,true);
+ assert.match(response.body.request.assistant.content,/Imagine.*model.*Models.*Unload.*try again/i);
+ assert.doesNotMatch(response.body.request.assistant.content,/image size|provider failed|synthetic/i);
+ assert.deepEqual(child.wires.map(w=>w.op),['health','load_capability']);
+ await runtime.unloadCapability('image');
+ assert.ok(!status().previousImageLoaded);
+ assert.equal(status().imageLoaded,false);
+ headroomGb=128;
+ await runtime.loadCapability('image');
+ assert.equal(status().imageLoaded,true);
+ assert.ok(!status().previousImageLoaded);
+ assert.deepEqual(child.wires.map(w=>w.op),['health','load_capability','unload_capability','load_capability']);
+ // Same folder, label and ID. Only new bytes were approved.
+ revision++;
+ headroomGb=1;
+ await assert.rejects(runtime.loadCapability('image'));
+ assert.equal(status().imageLoaded,false);
+ assert.equal(status().previousImageLoaded,true);
+ headroomGb=128;
+ await runtime.loadCapability('image');
+ assert.equal(status().imageLoaded,true);
+ assert.equal(status().previousImageLoaded,false);
+ assigned=false;
+ assert.equal(status().imageLoaded,false);
+ assert.equal(status().previousImageLoaded,true);
+ assert.equal(status().imageModel,undefined);
+ workspace=false;
+ assert.equal(status().previousImageLoaded,false);
+ workspace=true;
+ await runtime.unloadCapability('image');
+ assert.equal(status().previousImageLoaded,false);
 });

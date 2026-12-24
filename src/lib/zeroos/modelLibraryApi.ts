@@ -57,7 +57,7 @@ export const modelLibraryApi={
     // A late receipt may trigger a refresh, but cannot clear a newer view's selection.
     const observers = new Set(modelChangeListeners);
     const mutation = action.action === 'auto-pick' ? undefined : ++latestMutation;
-    const view = await request<ModelLibraryView>('',action,action.action==='choose-folder'?150_000:15_000);
+    const view = await request<ModelLibraryView>('',action,action.action==='choose-folder'?150_000:['approve','approve-local-image','assign'].includes(action.action)?120_000:15_000);
     if (mutation !== undefined) {
       notifyModelChange(mutation === latestMutation && view.assignments?.chat === null ? observers : undefined);
     }

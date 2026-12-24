@@ -63,15 +63,32 @@ def rsync_excludes():
 # product inventory or its native plan. Exact repo-root paths and anchored folders, case-insensitive like not_shipped.
 # README, CHANGELOG, user guides, notices and docs/security/INVARIANTS.md still ship.
 INTERNAL_PAPER_PATHS=('AGENTS.md','A6-STOP-CODES.md','CR-HANDOFF.md','SERVER-AUTOSAVE-REMOVAL.md',
-                      'UIP-ConversationWorkspace.patch','UIP-ConversationWorkspace.d994e46.patch','docs/INCIDENTS.md')
+                      'UIP-ConversationWorkspace.patch','UIP-ConversationWorkspace.d994e46.patch','docs/INCIDENTS.md',
+                      'docs/PRODUCT-BLUEPRINT.md','docs/architecture-change-gate.md')
 INTERNAL_PAPER_FOLDERS=('docs/incidents/','docs/architecture-gates/')
 def internal_paper(path):
     lower=str(path).lower()
     return (any(part==exact.lower() for part in _path_and_ancestors(lower) for exact in INTERNAL_PAPER_PATHS)
             or any(lower==folder[:-1].lower() or lower.startswith(folder.lower()) for folder in INTERNAL_PAPER_FOLDERS))
+# First-party repo utilities and native build notes are never runtime guides.
+_SOURCE_ONLY_NOTES = frozenset({'.gitignore', 'native/zeroos/readme.md', 'native/zer0/readme.md',
+                               'native/zer0/assets/readme.md', 'scripts/environment-contracts/readme.md',
+                               'server/ruling16guard.allowlist.txt'})
+_DEVELOPMENT_PARTS = frozenset({'.git', '.cache', '.ds_store', '.agents', '.eslintcache', '__pycache__',
+                                '.env', '.env.local', '.env.production.local', '.env.development.local',
+                                '.env.test.local', 'npm-debug.log', 'yarn-error.log', '.pytest_cache', '.mypy_cache'})
+
+
+def development_residue(path):
+    return any(part in _DEVELOPMENT_PARTS or part.endswith(('.tsbuildinfo','.pyc','.pyo'))
+               for part in str(path).casefold().split('/'))
+
+
 def excluded_from_runtime(path,*,source_helper_only=True):
     """The source archive keeps build tools for the next build. Installed runtimes omit them."""
     # The exact supplier notice must be selected for hashing. The copy and package readers validate its row.
+    if str(path).casefold() in _SOURCE_ONLY_NOTES or development_residue(path):
+        return True
     return not_shipped(path) or internal_paper(path) or (path != P3_NOTICE_PATH and build_only_member(path)) or (source_helper_only and path in ('native/zer0/helper/zer0-key-helper','native/zer0/helper/helper-pin.json'))
 
 def excluded_from_product_inventory(path,*,source_helper_only=True):
@@ -174,6 +191,15 @@ def python_manifest_fields(profile):
     return {'pythonVersion':'3.9.6','pythonSha256':PYTHON_PINS['runtime/python/Python3.framework/Versions/3.9/bin/python3.9']}
 
 
+def reject_build_debris(path):
+    """Reject development data on new builds. Leave historical release readers unchanged."""
+    lower = path.casefold() + '/'
+    if lower.startswith(('node_modules/.vite/', 'node_modules/.vite-temp/')) or '/.vite/deps/' in lower:
+        raise ValueError('A qualified dependency contains a Vite cache. Use a clean dependency input.')
+    if development_residue(path):
+        raise ValueError('A qualified dependency contains development data. Use a clean dependency input.')
+
+
 def verify_qualified(root,profile=None,*,final_rows=None):
     if profile is not None and validate_profile(profile)['schema'] in (2,3):
         root=Path(root).resolve(strict=True);manifest=root.parent/'release-inventory.json'
@@ -187,6 +213,9 @@ def verify_qualified(root,profile=None,*,final_rows=None):
             compared = [row for row in actual if row['path']=='.' or dependency_path(row['path'])]
         if compared != expected or inventory_digest(compared) != proof['digest']:
             raise ValueError('Qualification closure inventory changed')
+        # The matched builder verifies these inputs before starting the viewer build.
+        for row in actual:
+            reject_build_debris(row['path'])
         resolve_owned_node(root)
         for path,pin in python_pins(profile).items():
             if sha(root/path)!=pin:raise ValueError('Qualified Python pin changed')
@@ -348,7 +377,9 @@ def _qualified_dependency_inventories(qualified, evidence):
         rows = inventory(directory, qualified)
         for row in rows:
             path = directory / row['path']
-            if release_tool_member(path.relative_to(qualified).as_posix()):
+            relative = path.relative_to(qualified).as_posix()
+            reject_build_debris(relative)
+            if release_tool_member(relative):
                 raise ValueError('A qualified dependency contains a build-only member.')
             if row['type'] == 'symlink':
                 target = path.resolve(strict=True).relative_to(qualified)
@@ -438,7 +469,13 @@ def build_personal_assets(source, release, commit, dependency_rows):
         if (output.is_symlink() or {p.name for p in output.iterdir()} != {*ASSETS, 'metafile.json'}
                 or any(p.is_symlink() or not p.is_file() for p in output.iterdir())):
             raise ValueError('Unexpected Personal browser output.')
-        shutil.copytree(output, release/'personal-dist')
+        # Keep the dependency graph inside the private build. Only the files
+        # pinned by both Personal profiles belong in the published runtime.
+        destination = release/'personal-dist'
+        destination.mkdir()
+        for name in ASSETS:
+            shutil.copy2(output/name, destination/name, follow_symlinks=False)
+        shutil.copystat(output, destination)
 
 
 def assemble_release(source,qualified,frontend,destination,release_id,*,profile=None,personal_caddy=None,p3_artifacts=None,prepared_helpers=None,final_rows=None,generated=None):
@@ -567,9 +604,19 @@ def release_inventory_bytes(rows):
 def write_release_inventory(root,path):
     value=_release_inventory_value(inventory(root));write_json(path,value);return value
 
-def verify_release(root,path,*,profile=None,context='pristine'):
+def _pristine_inventory(root, fresh_package_fd):
+    if fresh_package_fd is not None:
+        return inventory(root, check_opened_sizes=True)
+    return inventory(root)
+
+
+def verify_release(root,path,*,profile=None,context='pristine',_fresh_package_fd=None):
     if context not in ('pristine','post-use'):raise ValueError('Unknown release verification context')
     artifacts=None
+    if _fresh_package_fd is not None and (context!='pristine' or not profile or
+            Path(root)!=Path(path).parent/'releases'/profile['releaseID'] or
+            Path(path).name!='release-inventory.json'):
+        raise ValueError('The Fresh release is outside the held read-only package.')
     if context=='post-use':
         # Same owner used by Doctor. Never hash/read operational log payloads.
         from zeroos_doctor import real_path,proof_rows,preflight_runtime
@@ -581,12 +628,14 @@ def verify_release(root,path,*,profile=None,context='pristine'):
         if path.read_bytes()!=before:raise ValueError('Release inventory changed during verification')
         actual=expected['files']
     else:
-        root=Path(root).resolve(strict=True);expected=json.loads(Path(path).read_text());actual=inventory(root)
+        root=Path(root).resolve(strict=True);expected=json.loads(Path(path).read_text())
+        actual=_pristine_inventory(root, _fresh_package_fd)
         if actual!=expected['files'] or inventory_digest(actual)!=expected['digest']:raise ValueError('Release byte/mode/link inventory mismatch')
-    return _verify_release_profile(root, expected, actual, profile, context, artifacts)
+    return _verify_release_profile(root, expected, actual, profile, context, artifacts,
+                                   _fresh_package_fd=_fresh_package_fd)
 
 
-def _verify_release_profile(root, expected, actual, profile, context, artifacts):
+def _verify_release_profile(root, expected, actual, profile, context, artifacts, *, _fresh_package_fd=None):
     """Verify release bindings after the caller has verified the full inventory."""
     backend=json.loads((root/'backend-release.json').read_text())
     if sha(root/'scripts/launcher.py')!=backend['launcherSha256']:raise ValueError('Launcher pin mismatch')
@@ -598,7 +647,17 @@ def _verify_release_profile(root, expected, actual, profile, context, artifacts)
             raise ValueError('Critical launcher source pin mismatch')
         hashes=json.loads((root/'product-source-inventory.json').read_text())
         if source_inventory_digest(hashes)!=profile['productInventorySha256']:raise ValueError('Product source inventory pin mismatch')
-        if any((root/p).is_symlink() or sha(root/p)!=digest for p,digest in hashes.items()):raise ValueError('Packaged product source changed')
+        if _fresh_package_fd is not None:
+            # This action's pristine inventory already measured each regular file.
+            # The issuer pins the package and stamps its namespace around this call.
+            if (context!='pristine' or root.name!=profile['releaseID'] or root.parent.name!='releases' or
+                    not os.path.samestat(os.fstat(_fresh_package_fd),root.parent.parent.lstat()) or
+                    not os.fstatvfs(_fresh_package_fd).f_flag & os.ST_RDONLY):
+                raise ValueError('The Fresh release is outside the held read-only package.')
+            measured={row['path']:row['sha256'] for row in actual if row['type']=='file'}
+            if any(p not in measured or measured[p]!=digest for p,digest in hashes.items()):
+                raise ValueError('Packaged product source changed')
+        elif any((root/p).is_symlink() or sha(root/p)!=digest for p,digest in hashes.items()):raise ValueError('Packaged product source changed')
         signed=personal_inventory_pins(profile,actual)
         if p3_package_selected(profile):verify_p3_artifacts(root,hashes,profile['productInventorySha256'],root/'.zeroos-runtime',signed=signed)
         from self_fix_source import BUNDLE,READER,verify_bundle

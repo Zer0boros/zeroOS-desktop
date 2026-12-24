@@ -1,4 +1,5 @@
-import { modelLoadReserveGb } from '../shared/contracts/runtimePreferences.js';
+import { previewImageMemoryBytes } from './imageSizes.js';
+import { modelLoadAdmission, modelLoadReserveGb } from '../shared/contracts/runtimePreferences.js';
 import imageSizes from '../shared/flux2-klein-image-sizes.json' with { type: 'json' };
 import {PERSONAL_REPLY_LIMITS,PersonalRuntimeUnavailableError,PersonalReplyFailure,isFinishedCompletionReason,type PersonalFailureCode,type PersonalPhase} from '../shared/contracts/personalReply.js';
 import {effectiveReplyMode,replyQueueEnabled,personalReplyConcurrency} from './parallelReplies.js';
@@ -58,6 +59,7 @@ export type AIRuntimeStatus = {
   visionModel?: string;
   imageAvailable: boolean;
   imageLoaded?: boolean;
+  previousImageLoaded?: boolean;
   imageModel?: string;
   imageProfile?: string;
   contextWindowTokens?: number;
@@ -241,8 +243,9 @@ export function chatRuntimeTimeoutMs(mode:AIRuntimeMode,maxTokens:number):number
 }
 
 type CapacityTrigger = RamPoliceStatus["policy"]["trigger"];
+export const IMAGE_MODEL_MEMORY_MESSAGE = 'Imagine couldn’t confirm enough free memory to load this model. If Models shows a previous image model, choose Unload. You can also close unused apps or choose a smaller model, then try again.';
 export class OptionalModelCapacityError extends Error {
-  constructor(message: string, readonly trigger?: CapacityTrigger | "image-size") {
+  constructor(message: string, readonly trigger?: CapacityTrigger | "image-size" | "image-model") {
     super(message);
   }
 }
@@ -475,6 +478,7 @@ function ensureProcess() {
         if (!selected || !(control instanceof Writable) || control.destroyed || control.writableEnded) throw new Error('Choose an available media model in Settings → Models.');
         selected.check();
         const selection = {profile:selected.profile, name:selected.name, modelPath:selected.modelPath,
+          ...(role === 'image' && selected.localTransformer ? {localTransformer:selected.localTransformer} : {}),
           modelFingerprint:selected.modelFingerprint};
         control.write(JSON.stringify({id,op:payload.op,role,selection})+'\n');
       }
@@ -711,9 +715,21 @@ async function loadCapability(capability: AIRuntimeCapability, personal?: Person
   if ((!selected || previous?.id===selected.id && previous?.modelFingerprint===selected.modelFingerprint &&
       previous?.modelPath===selected.modelPath) && (capability === "vision" ? status.visionLoaded : status.imageLoaded)) {
     selected?.check();
+    if (selected) resident[capability] = selected;
     return { ...status, capability };
   }
+  const previewBytes = capability === 'image' && selected ? previewImageMemoryBytes(selected.profile, !!selected.localTransformer) : undefined;
   const checkPolicy = async () => {
+    if (previewBytes !== undefined) {
+      const reading = await (deps.sampleImageMemory ?? sample)();
+      assertOptionalBoundary(operationEpoch);
+      personal?.check();
+      selected?.check();
+      if (!reading.policy.heavyWorkAllowed || modelLoadAdmission(reading, previewBytes / 1024 ** 3) !== 'fits') {
+        throw new OptionalModelCapacityError(IMAGE_MODEL_MEMORY_MESSAGE, 'image-model');
+      }
+      return;
+    }
     const policy = await (deps.sampleOptionalPolicy ?? (async () => (await sample()).policy))();
     assertOptionalBoundary(operationEpoch);
     personal?.check();
@@ -1475,6 +1491,19 @@ function cancelCurrentGeneration() {
 function getAIRuntimeStatus() {
   if (!liveMedia) return status;
   const selected = getSelectedMediaModels();
+  // A folder ID can be reused after replacing its weights. The old grant
+  // cannot describe the new selection, including after a memory refusal.
+  let currentImage = false, sameWorkspace = false;
+  if (resident.image) {
+    try {
+      resident.image.checkWorkspace();
+      sameWorkspace = true;
+      if (resident.image.id === selected.image?.id) {
+        resident.image.check();
+        currentImage = true;
+      }
+    } catch { /* A removed model can still occupy memory. Never disclose another workspace. */ }
+  }
   const libraries = {vision:false,image:false};
   if (selected.vision || selected.image) {
     try {
@@ -1485,8 +1514,10 @@ function getAIRuntimeStatus() {
   }
   return {...status, visionAvailable:selected.vision?.available === true && libraries.vision, imageAvailable:selected.image?.available === true && libraries.image,
     visionModel:selected.vision?.name, imageModel:selected.image?.name, imageProfile:selected.image?.profile,
+    // A replacement can be refused before dispatch. Only the worker-confirmed resident counts, never the pending grant.
+    previousImageLoaded:status.state === 'ready' && status.imageLoaded === true && sameWorkspace && !currentImage,
     visionLoaded:selected.vision?.available === true && libraries.vision && resident.vision?.id === selected.vision.id && status.visionLoaded === true,
-    imageLoaded:selected.image?.available === true && libraries.image && resident.image?.id === selected.image.id && status.imageLoaded === true};
+    imageLoaded:selected.image?.available === true && libraries.image && currentImage && status.imageLoaded === true};
 }
 function getCodingModelIdentity() {
   const pin = codingSnapshot;

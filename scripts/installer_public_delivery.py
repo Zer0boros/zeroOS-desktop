@@ -273,13 +273,14 @@ def _read_only(held):
 
 
 @contextmanager
-def verified_enrolled_delivery(official_signing, sealed_members, volume):
+def verified_enrolled_delivery(official_signing, sealed_members, volume, *, fresh_only=False):
     from installer_official_package import verify_held_package
     from installer_production_issuer import _AuthenticatedEnrolledDelivery
     with _held_delivery(official_signing) as held:
         admitted_stamps = []
         remember_stamp = admitted_stamps.append if _read_only(held) else None
-        _, package, running = verify_held_package(held, sealed_members, remember_stamp=remember_stamp)
+        _, package, running = verify_held_package(held, sealed_members, remember_stamp=remember_stamp,
+                                                   fresh_only=fresh_only)
         home, applications = _account_home(), Path('/Applications')
         _system_directory(held.held, home, volume, owner=os.getuid())
         apps_fd = _system_directory(held.held, applications, volume)
@@ -295,6 +296,8 @@ def verified_enrolled_delivery(official_signing, sealed_members, volume):
         delivery.sealed_members = MappingProxyType(dict(sealed_members))
         delivery.issuer = MappingProxyType(dict(running))
         delivery._admission_stamp = admitted_stamps[0] if admitted_stamps and _read_only(held) else None
+        if fresh_only and admitted_stamps and delivery._admission_stamp is None:
+            raise SigningTrustError(_UNVERIFIED)
         try:
             yield delivery
         finally:

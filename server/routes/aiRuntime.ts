@@ -66,6 +66,8 @@ function mediaCapacityMessage(error: unknown, feature: "Imagine" | "Vision"): st
   const cause = error instanceof Error ? error.cause : undefined;
   if (!(cause instanceof mlxRuntime.OptionalModelCapacityError)) return;
   switch (cause.trigger) {
+    case "image-model":
+      return mlxRuntime.IMAGE_MODEL_MEMORY_MESSAGE;
     case "image-size":
       return "Imagine couldn’t confirm enough free memory for this image size. Choose a smaller size or wait for other work to finish, then try again.";
     case "swap-trend":

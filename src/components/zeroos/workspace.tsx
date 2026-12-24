@@ -1979,7 +1979,11 @@ export function ModelsView() {
       const resident = capability === "vision" ? confirmed.visionLoaded : confirmed.imageLoaded;
       if (resident !== (action === "load")) throw new Error("The model operation could not be confirmed.");
       busyModelOperation.current += 1;
-      setSupervisor(previous => previous && { ...previous, runtime: { ...previous.runtime, ...confirmed } });
+      // The control reply describes the worker. Keep the Supervisor's selection and the other role's status.
+      setSupervisor(previous => previous && { ...previous, runtime: {
+        ...previous.runtime, state: confirmed.state,
+        ...(capability === "image" ? { imageLoaded: resident, previousImageLoaded: false } : { visionLoaded: resident }),
+      } });
       toast.success(`${capability === "vision" ? "Vision" : "Image Generation"} ${action === "load" ? "loaded" : "unloaded"}.`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Model operation failed.");
@@ -2040,6 +2044,10 @@ export function ModelsView() {
       { name: "Coding", model: codingModel, residency: codingResidency, detail: "ZER0 Coding default", capability: null },
       mediaRole("Vision", runtime?.visionModel, authority.visionAvailable, runtime?.visionLoaded, "vision"),
       mediaRole("Image Generation", runtime?.imageModel, authority.imageAvailable, runtime?.imageLoaded, "image"),
+      ...(runtimeReady && runtime.previousImageLoaded && !runtime.imageLoaded ? [{
+        name: "Previous image model", model: undefined, residency: "hot", capability: "image" as const,
+        detail: access === "admin" ? "Unload to free memory." : "Still loaded.",
+      }] : []),
     ];
     return <Panel className="mb-4" padded={false}>
       <div className="border-b border-border px-5 py-4">
