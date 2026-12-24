@@ -12,7 +12,7 @@
 [![Status](https://img.shields.io/badge/desktop-build%20224-b45309)](docs/BUILD.md)
 [![License](https://img.shields.io/badge/license-MIT-15803d)](LICENSE)
 
-[Features](docs/FEATURES.md) · [Getting started](docs/INSTALL.md) · [Models](docs/MODELS.md) · [ZER0 Coding](docs/ZER0-CODING.md) · [Known issues](KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md)
+[User manual](docs/MANUAL.md) · [Install](docs/INSTALL.md) · [Network setup](docs/NETWORK.md) · [FAQ](docs/FAQ.md) · [Models](docs/MODELS.md) · [ZER0 Coding](docs/ZER0-CODING.md) · [Known issues](KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md)
 
 </div>
 
@@ -50,6 +50,9 @@ Build 224 adds three experimental [Imagine packages](docs/MODELS.md#imagine-in-b
 
 | Guide | What you’ll find |
 | --- | --- |
+| [User manual](docs/MANUAL.md) | From first launch to your first chat, document, picture and code edit |
+| [Network setup](docs/NETWORK.md) | Connect a second computer, check access and troubleshoot connection problems |
+| [Frequently asked questions](docs/FAQ.md) | Models, memory, privacy, permissions and startup messages |
 | [Features](docs/FEATURES.md) | Things to try with your own files, conversations and images |
 | [Install and set up](docs/INSTALL.md) | Requirements, first launch, recovery and current download status |
 | [Choosing models](docs/MODELS.md) | Tested models, image formats and memory limits |

@@ -1,6 +1,72 @@
-# zeroOS FAQ: installer and start-up messages
+# zeroOS FAQ
 
-This page explains every message the zeroOS installer can show when something is wrong, and the one message zeroOS shows when it cannot start. Each entry gives the words as you see them, what they mean, an example of why it happens, and what to do.
+[User manual](MANUAL.md) · [Network setup](NETWORK.md) · [Known issues](../KNOWN_ISSUES.md) · [Installer messages](#messages-while-checking-this-computer)
+
+## Getting started
+
+### Which file do I download?
+
+Choose the **.dmg** and matching **.sha256** under [v0.1 release assets](https://github.com/Zer0boros/zeroOS-desktop/releases/tag/v0.1). GitHub’s ZIP and tar.gz are source code. The [install guide](INSTALL.md) shows how to verify the download and start the apps.
+
+### Does zeroOS need internet or a subscription to chat?
+
+Local inference uses models on your Mac. Once you have the software and compatible weights, local Chat can run offline without a cloud AI subscription. Downloads and optional remote access use network services. Check each model’s license separately.
+
+### Why does READY still ask me to choose a model?
+
+READY tells you the service has started. Open **Settings → Models**, choose a folder, approve a compatible model and assign it to Chat. The installer includes Recall’s search model. You choose the generative models.
+
+### Why does the app open in a browser?
+
+The web interface talks to a local server on your Mac. An address beginning with `127.0.0.1` stays on that computer. Closing the tab leaves the server running. Choose **Shut down** in zeroOS to stop it.
+
+## Models and memory
+
+### How much memory do I need?
+
+We tested on an M5 MacBook Pro with 24 GB of unified memory. That is one tested configuration. The model, conversation length, image size and other loaded models all affect memory use. Start with one role and try a short prompt before loading more.
+
+### Can Chat and Imagine run together?
+
+Sometimes. On the test Mac, Chat failed when Vision and an image model were both loaded. After generation finishes, unload the idle image model in **Models** and retry. If the same request works locally but fails remotely, check [device access](NETWORK.md).
+
+### Can I use any image model if I have enough RAM?
+
+No. The loader must understand the architecture and files. Build 224 recognizes five packages and certain compatible fine-tunes. Three packages are experimental. Check the [model guide](MODELS.md) before downloading. Larger memory alone cannot add format support.
+
+### What is the difference between Vision and Imagine?
+
+Vision reads a picture you attach to Chat. Imagine generates a picture from a prompt. They have separate model choices. Editing part of an existing image is [planned work](ROADMAP.md).
+
+## Connectivity and permissions
+
+### Why does Permissions show Network access blocked?
+
+That label describes the default policy for project actions. It does not report the Mac’s internet connection or a phone’s pairing status. Open **Network** to check device access. You can use zeroOS on one Mac without configuring Tailscale.
+
+### Can I use another computer or my iPhone?
+
+See [browser setup](NETWORK.md) for a second computer. The Mac includes server-side phone controls. The native iPhone app is private and unavailable in this download. Skip phone setup unless you already have the client.
+
+### Does ZER0 need pairing every time?
+
+First use can show two comparison codes. Only approve a match. After a normal restart, wait for zeroOS to reach **READY**, then try **Reconnect**. Avoid **Clear client** as a routine fix. It removes local pairing information.
+
+### Will ZER0 edit files without asking?
+
+Keep **Review first** selected to inspect changes before applying them. **Approve for me** affects eligible work across projects. Check the project folder before granting access. See [ZER0 Coding](ZER0-CODING.md).
+
+## Results and troubleshooting
+
+### Why did Recall miss something or a PDF fail to appear?
+
+Recall can miss facts when other messages intervene. Check the cited conversation. For a PDF, ask for conversion immediately after generating the Word document and confirm the attachment opens. See [workarounds](../KNOWN_ISSUES.md) and [all 78 desktop checks](TESTING.md).
+
+### How do I report a problem?
+
+Follow the [contribution guide](../CONTRIBUTING.md). Include the build, macOS version, chip, memory, model, exact steps and what you expected. Reproduce with invented data. Remove personal content, paths, codes, keys and invitation links from screenshots and logs.
+
+## Installation and startup
 
 **v0.1 preview** · See the [signed installer and checksum](INSTALL.md#the-installer). This preview supports fresh installations only. Keep your current apps and workspace.
 
