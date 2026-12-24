@@ -8,6 +8,8 @@ We tested build 224 on an Apple M5 MacBook Pro with 24 GB of unified memory and 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 78 | 54 | 3 | 11 | 4 | 1 | 5 |
 
+[See all 78 installed checks and how we tested them](docs/TESTING.md).
+
 ### What to watch for
 
 - **Recall.** A new chat missed one of two facts after other messages intervened. Rephrasing the question helped find the conversation but did not reliably recover both facts. Open the cited conversation to verify the answer.
@@ -43,7 +45,7 @@ Nine checks moved to pass, including Word creation, project ownership on reopen,
 
 A partial result means only some scenarios passed or the evidence was incomplete. A blocked check needed a test environment we did not have. The 78 checks exclude 14 phone checks, two unsupported update checks and two proposed features.
 
-## Models and hardware
+### Models and hardware
 
 **MacBook Pro · Apple M5 · 24 GB unified memory · macOS 27.2.1.** Results are specific to this machine. A successful short answer does not establish model quality or the ability to run multiple models together.
 
@@ -57,11 +59,11 @@ A partial result means only some scenarios passed or the evidence was incomplete
 
 Both verified Imagine packages rendered locally. Only one Vision package was available for switching tests. We have no results for a 256 GB machine. The two-model Imagine limit in 222 is a software restriction independent of RAM.
 
-## Distribution
+### Build 222 installer history
 
-The signed test installer passed Apple’s checks. A later review found internal documents and development cache files in that package. We are publishing the reviewed source separately and withholding that disk image. This distribution finding is outside the 78 installed workflow checks. [Why the installer needs a rebuild](docs/INSTALL.md#the-installer).
+We withheld the **build 222** disk image after finding internal documents and development cache files. We changed the packaging rules and checked the new payload. The [public v0.1 installer](docs/INSTALL.md#the-installer) is **build 224**.
 
-## Seven failed checks
+### Seven failed checks
 
 | Check | Observed behavior | What we tried and what helps |
 | --- | --- | --- |
@@ -72,7 +74,7 @@ The signed test installer passed Apple’s checks. A later review found internal
 | 87 · Memory pressure | Chat could not start while Vision and Imagine were both loaded. | Waiting more than a minute and retrying failed. Releasing the idle image model allowed the same prompt to finish. We have not isolated the effect of RAM from model scheduling. |
 | 88 · Recall | Some natural requests for the same recorded facts returned no citations, including questions about both options. | The original test wording retrieved sources. Naming the topic and asking for one detail at a time can help. Check the cited conversation before relying on a result. |
 
-## Ten partial checks
+### Ten partial checks
 
 | Check | Remaining uncertainty |
 | --- | --- |
@@ -87,12 +89,12 @@ The signed test installer passed Apple’s checks. A later review found internal
 | 91 · Client recovery | Reconnection passed. The response to a rejected client still needs an isolated test. |
 | 93 · Browser settings | Evidence for a failed save and its corresponding diagnostic is incomplete. |
 
-## Two blocked checks
+### Two blocked checks
 
 - **8 · Installer recovery.** Testing destination, space and integrity failures needs a disposable installation target to protect the active workspace.
 - **25 · Removable storage.** Unplugging and reconnecting a model drive requires a physical external drive.
 
-## Build 222 source testing
+### Build 222 source testing
 
 The complete engineering run across 574 test files recorded **6,365 passes, 3 failures, 5 skips and 1 pending**. All three failures require the same unavailable historical receipt. They remain visible. Rerunning current tests cannot recover that original evidence. The pending case belongs to phone testing.
 

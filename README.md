@@ -42,7 +42,7 @@ Developers can [build the web interface from source](docs/BUILD.md). The native 
 
 ## 🧪 How did it run?
 
-On an **Apple M5 MacBook Pro with 24 GB of unified memory**, build 224 passed **54 of 78** installed desktop checks. Three failed, 11 were partial, four had mixed results, one was blocked and five remain untested. See [known issues and workarounds](KNOWN_ISSUES.md) before trying this preview.
+On an **Apple M5 MacBook Pro with 24 GB of unified memory**, build 224 passed **54 of 78** installed desktop checks. Three failed, 11 were partial, four had mixed results, one was blocked and five remain untested. Browse [all 78 checks and how we tested them](docs/TESTING.md) or jump to [known issues and workarounds](KNOWN_ISSUES.md).
 
 Build 224 adds three experimental [Imagine packages](docs/MODELS.md#imagine-in-build-224) and recognizes some local fine-tunes. It also simplifies the Admin badge and removes build-only files from installer inputs. On the test Mac, unloading an idle Imagine model freed enough memory for Chat to respond again.
 
@@ -57,6 +57,7 @@ Build 224 adds three experimental [Imagine packages](docs/MODELS.md#imagine-in-b
 | [Architecture](docs/ARCHITECTURE.md) | How the two apps, local server and model engines fit together |
 | [Security and privacy](docs/SECURITY-PRIVACY.md) | Permissions, private access and where data lives |
 | [Build from source](docs/BUILD.md) | Offline setup, public tests and native prerequisites |
+| [How we tested](docs/TESTING.md) | Test setup, individual results and what changed on retry |
 | [Known issues](KNOWN_ISSUES.md) | Test results, workarounds and incomplete checks |
 | [Roadmap](docs/ROADMAP.md) | Planned fixes and the tests they need to pass |
 | [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) | Development history and how to report a problem |
