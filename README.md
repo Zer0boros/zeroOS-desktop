@@ -1,10 +1,8 @@
+[![zeroOS for Apple silicon with a sample hardware dashboard](docs/images/tour/hero.png)](docs/TOUR.md)
+
 <div align="center">
 
-<img src="public/favicon.svg" width="68" height="68" alt="">
-
-# zeroOS
-
-**Your own private AI system, running on your own Mac.**
+**[Download v0.1 for Apple silicon](https://github.com/Zer0boros/zeroOS-desktop/releases/tag/v0.1) · [Take the visual tour](docs/TOUR.md) · [Read the manual](docs/MANUAL.md)**
 
 [![Apple silicon](https://img.shields.io/badge/macOS-Apple%20silicon-181b22?logo=apple&logoColor=white)](docs/INSTALL.md)
 [![Local models](https://img.shields.io/badge/models-local%20MLX-6f42c1)](docs/MODELS.md)
@@ -12,11 +10,25 @@
 [![Status](https://img.shields.io/badge/desktop-build%20224-b45309)](docs/BUILD.md)
 [![License](https://img.shields.io/badge/license-MIT-15803d)](LICENSE)
 
-[User manual](docs/MANUAL.md) · [Install](docs/INSTALL.md) · [Network setup](docs/NETWORK.md) · [FAQ](docs/FAQ.md) · [Models](docs/MODELS.md) · [ZER0 Coding](docs/ZER0-CODING.md) · [Known issues](KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md)
+[Install](docs/INSTALL.md) · [Network setup](docs/NETWORK.md) · [FAQ](docs/FAQ.md) · [Models](docs/MODELS.md) · [ZER0 Coding](docs/ZER0-CODING.md) · [Known issues](KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md)
 
 </div>
 
-Turn an Apple silicon Mac into a personal AI server. Ask questions about your files, turn a table into a chart, generate an image or review a code change. Choose local models for each job and keep your workspace on your Mac.
+Run Chat, image generation and coding on your own Mac. Choose a model for each task, watch memory and power use, and decide who can use each feature.
+
+**Desktop preview · Fresh installs only · macOS 26.2 or later.** Bring your own generative model weights. [Check compatibility and known issues](KNOWN_ISSUES.md) before installing.
+
+## Inside zeroOS
+
+Select a preview to see the whole window. These examples use sample data, including the hardware readings.
+
+| [Check RAM and swap](docs/TOUR.md#memory) | [Load and switch models](docs/TOUR.md#models) |
+| --- | --- |
+| [![RAM Police](docs/images/tour/ram-detail.png)](docs/TOUR.md#memory) | [![Model roles and defaults](docs/images/tour/models-detail.png)](docs/TOUR.md#models) |
+| [Manage user access](docs/TOUR.md#users-and-access) | [Review code in ZER0](docs/TOUR.md#zer0-coding) |
+| [![Users and Access](docs/images/tour/users-detail.png)](docs/TOUR.md#users-and-access) | [![Code review](docs/images/tour/coding-detail.png)](docs/TOUR.md#zer0-coding) |
+
+[**Explore all 11 screens →**](docs/TOUR.md)
 
 ## ✨ Highlights
 
